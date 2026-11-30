@@ -35,6 +35,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.45** : révision de fond : termes définis avant leur emploi, enchaînements logiques, phrases complètes, redites retirées, registre soutenu.
 - **v1.44** : définition sommaire de la différenciation pédagogique (introduction et diapo 2).
 - **v1.43** : phrase d'accueil de Pixel reformulée.
 - **v1.42** : paragraphe d'introduction reformulé.
