@@ -99,11 +99,11 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 12. Imager : NALDOM
 
-- **Pixel** : Terminons par un exemple en sciences : l'eutrophisation d'un lac. Puce, comment l'élève retient-il les six étapes?
-- **Puce** : Il s'appuie sur l'acronyme NALDOM, dont chaque lettre est un bouton. À chaque clic, le lac se transforme : les nutriments arrivent, puis les algues prolifèrent.
-- **Puce** : Viennent ensuite la lumière bloquée, puis la décomposition de la matière morte.
-- **Puce** : Enfin, l'oxygène diminue, et les poissons meurent.
-- **Pixel** : L'élève voit ainsi les liens de cause à effet, et l'acronyme l'aide à retenir l'ordre des étapes. Voilà la force de ces pages : rendre la matière visible, concrète et mémorable.
+- **Pixel** : Terminons par un exemple en sciences, qui montre comment un acronyme aide à mémoriser une suite d'étapes. Puce, comment l'élève retient-il les six étapes de l'eutrophisation d'un lac?
+- **Puce** : Il s'appuie sur l'acronyme NALDOM, dont chaque lettre est un bouton. À chaque clic, une étape s'ajoute, et le lac se transforme sous ses yeux.
+- **Puce** : Lettre après lettre, l'élève associe chaque étape à une image.
+- **Puce** : À la dernière lettre, l'animation montre la conséquence : les poissons manquent d'oxygène.
+- **Pixel** : Un acronyme et une animation suffisent ainsi à rendre une suite d'étapes facile à retenir. Voilà la force de ces pages : rendre la matière visible, concrète et mémorable.
 
 ## 13. Des idées pour chaque matière
 
@@ -124,8 +124,8 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 ## 15. Créer, tester, améliorer
 
 - **Pixel** : Votre demande est faite. Comment passer du code de l'IA à une page fonctionnelle? Voici le cycle de création : trois étapes, à répéter au besoin.
-- **Pixel** : D'abord, la demande. Pour une première version, décrivez la notion, l'objectif, le besoin et le format. L'IA vous répond avec du code.
-- **Pixel** : Ensuite, copiez ce code dans le Bloc-notes et enregistrez-le avec l'extension point HTML, par exemple activité, tiret, v1. Un double-clic, et la page s'ouvre dans votre navigateur.
+- **Pixel** : D'abord, la demande. Pour une première version, décrivez la notion, l'objectif, le besoin et le format. L'IA vous répond avec la page, sous forme de code ou de fichier à télécharger.
+- **Pixel** : Ensuite, enregistrez la page. Si l'IA offre un bouton de téléchargement, utilisez-le : vous obtenez directement le fichier HTML. Sinon, retenez ceci : une page HTML, c'est simplement du texte. Copiez ce texte dans le Bloc-notes et enregistrez-le sous un nom qui se termine par point HTML. Un double-clic, et la page s'ouvre dans votre navigateur.
 - **Pixel** : Puis, vérifiez : faites l'activité comme un élève, validez le contenu et les réponses. Quelque chose à changer? Décrivez les modifications à l'IA, puis enregistrez le nouveau code sous une nouvelle version.
 - **Puce** : Soyez précis dans vos demandes de modification. Plutôt que « ce n'est pas beau », dites « agrandis le texte des questions et mets les boutons en vert ». Une demande précise donne plus vite une meilleure version.
 - **Pixel** : Chaque tour donne une version améliorée : v1, v2, v3. Conservez-les toutes pour pouvoir revenir en arrière. C'est ainsi qu'on peaufine une page, une version à la fois.

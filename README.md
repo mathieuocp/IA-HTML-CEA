@@ -42,6 +42,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.57** : diapo 12 centrée sur l'acronyme NALDOM et l'animation; diapo 15, enregistrement simplifié (bouton de téléchargement de l'IA, sinon le HTML est du texte à coller dans le Bloc-notes).
 - **v1.56** : diapos 6 à 12 allégées : Pixel interroge Puce, qui décrit ce qu'on voit pendant la démonstration (et non la matière), puis Pixel conclut sur l'intérêt du format HTML; Puce répond dans le panneau de Pixel pour ne rien cacher des activités; durée annoncée simplifiée (une vingtaine de minutes).
 - **v1.55** : diapo 11, intervention de Puce simplifiée (moins d'alternance entre les voix française et anglaise).
 - **v1.54** : diapos 6 à 12, mots de liaison pour introduire chaque exemple (« Voici un premier exemple… », « Passons maintenant à… », « Terminons par… »).
