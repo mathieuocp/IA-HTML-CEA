@@ -636,7 +636,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.38</span>
+      <span class="pill ver" title="Version de la présentation">v1.39</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -1667,9 +1667,17 @@ const Voice = (() => {
       const want = main && MASC.test(main.name) ? FEM : main && FEM.test(main.name) ? MASC : null;
       const best = score(r[0]);
       const good = r.filter(v => score(v) >= best - 80);   // même niveau de qualité que la meilleure restante
+      const pref = good.find(v => /thierry/i.test(v.name)) || good.find(v => /\bjean\b/i.test(v.name));
+      if (pref) return pref;
       return (want && good.find(v => want.test(v.name))) || good[0];
     },
     setUserAlt(u) { userAlt = u; }, getUserAlt() { return userAlt; },
+    pickEn() {
+      if (!synth) return null;
+      const sc = v => { const n = v.name.toLowerCase(), l = norm(v.lang); let x = /natural|neural/.test(n) ? 1000 : /(premium|enhanced|siri)/.test(n) ? 880 : /google/.test(n) ? 740 : 300; return x + (l === 'en-ca' ? 80 : l === 'en-us' ? 40 : 0); };
+      const en = (synth.getVoices() || []).filter(v => /^en/i.test(v.lang) && !failed.has(v.voiceURI) && (navigator.onLine || v.localService));
+      return en.sort((a, b) => sc(b) - sc(a))[0] || null;
+    },
     fail(v) { failed.add(v.voiceURI); }, resetFails() { failed.clear(); },
     setUser(u) { userURI = u; }, getUser() { return userURI; },
     stop() { if (synth) { try { synth.cancel(); } catch (e) { } } }
@@ -1797,6 +1805,33 @@ function splitChunks(text) {
   }
   return out.filter(c => c.text.length);
 }
+/* ---------- Texte de diction : la bulle affiche le texte normal, la voix lit une version adaptée ---------- */
+const DICTION = [
+  [/H₂O|H2O/g, 'H deux O'], [/CO₂/g, 'C O deux'], [/CH₄/g, 'C H quatre'], [/O₂/g, 'O deux'],
+  [/\bCÉA\b/g, 'C É A'], [/\bNALDOM\b/g, 'Naldom'],
+  [/\bv([1-3])\b/g, (m, d) => 'v ' + ['', 'un', 'deux', 'trois'][d]],
+  [/\bOneDrive\b/g, 'Ouane-Draïve'], [/\bTeams\b/g, 'Tîmz'], [/\bEdge\b/g, 'Èdje'], [/\bFirefox\b/g, 'Faïeur-fox'],
+  [/\bGmail\b/g, 'Gé-mèïl'], [/\bChatGPT\b/g, 'Tchatte G P T'], [/\bGemini\b/g, 'Djèmini'], [/\bCopilot\b/g, 'Copaïlotte'],
+  [/\bl'IA\b/g, "l'I-A"], [/\bIA\b/g, 'I-A'],
+  [/(\d)\s?%/g, '$1 pour cent'],
+  [/[«»]/g, '']
+];
+const EN_W = '(?:since|for|ever|never|already|yet|yesterday|ago|last week|simple past|present perfect)';
+const EN_RE = new RegExp('I have lived in Rivière-du-Loup since 2015|I lived in Montréal in 2015|I have lived|\\bsince 2015\\b|\\bin 2015\\b|\\b' + EN_W + '(?:,? ' + EN_W + ')*\\b', 'g');
+const Diction = {
+  fr(t) { return DICTION.reduce((a, [re, r]) => a.replace(re, r), t).replace(/\s{2,}/g, ' ').trim(); },
+  // Découpe en parties françaises et anglaises (l'anglais est lu par une voix anglaise)
+  split(t) {
+    const out = []; let last = 0, m; EN_RE.lastIndex = 0;
+    while ((m = EN_RE.exec(t))) {
+      if (m.index > last) out.push({ t: t.slice(last, m.index), en: false });
+      out.push({ t: m[0], en: true }); last = m.index + m[0].length;
+    }
+    if (last < t.length) out.push({ t: t.slice(last), en: false });
+    return out.filter(x => /[\p{L}\d]/u.test(x.t)).map(x => ({ t: x.t.trim(), en: x.en }));
+  }
+};
+
 const VoiceSpeed = { cps: 14, learn(chars, ms, rate) { if (ms < 400) return; const c = chars / (ms / 1000) / rate; if (c > 6 && c < 30) this.cps = this.cps * .6 + c * .4; } };
 const readTime = (text, rate) => Math.max(900, text.length / (15 * rate) * 1000);
 const Run = { token: 0, auto: false, running: false, paused: false, beat: 0 };
@@ -1818,20 +1853,36 @@ const Narr = {
           const v = (Settings.voice && Voice.supported) ? (who === Puce ? Voice.pickAlt() : Voice.pick()) : null;
           const useDefault = !v && Settings.voice && Voice.supported && !window.__voixDefautKO; // iOS : voix par defaut si aucune voix fr listee
           if (!v && !useDefault) { who.speaking(true); await wait(readTime(ch.text, Settings.rate)); who.speaking(false); break; }
-          // Bouche synchronisée : elle s'ouvre au premier son et se ferme à la fin de la phrase,
-          // estimée d'après la vitesse réelle de la voix si l'événement de fin tarde.
-          const core = ch.text.replace(/[\s.!?…»"”)]+$/, '').length;
-          let t0 = 0, closeT = 0, lbI = 0, lbT = 0;
-          const res = await speakOne(ch.text, v, Settings.rate, e => {
-            if (typeof e.charIndex !== 'number' || e.name === 'sentence') return;
-            B.bump(ch.start + e.charIndex + (e.charLength || 0));
-            who.boundary(ch.text, e.charIndex);
-            if (t0) { lbI = e.charIndex; lbT = performance.now(); }
-            const w = e.charLength || ((ch.text.slice(e.charIndex).match(/^\S+/) || [''])[0].length);
-            if (e.charIndex + w >= core) { clearTimeout(closeT); closeT = setTimeout(() => who.speaking(false), 1000 * (w + 1) / (VoiceSpeed.cps * Settings.rate)); }
-          }, () => { t0 = performance.now(); who.speaking(true); }, who === Puce ? (Voice.pickAlt() === Voice.pick() ? 1.15 : 1) : 1);
-          clearTimeout(closeT); who.speaking(false);
-          if (res.ok && t0) { if (lbI > 15) VoiceSpeed.learn(lbI, lbT - t0, Settings.rate); else VoiceSpeed.learn(ch.text.length, performance.now() - t0, Settings.rate); }
+          // Texte de diction : la voix lit une version adaptée, la bulle garde le texte normal.
+          const spoken = Diction.fr(ch.text), parts = Diction.split(spoken);
+          const pitch = who === Puce ? (Voice.pickAlt() === Voice.pick() ? 1.15 : 1) : 1;
+          let res = { ok: true }, t0 = 0, closeT = 0, lbI = 0, lbT = 0;
+          if (parts.length <= 1 && !(parts[0] && parts[0].en)) {
+            // Bouche synchronisée : elle s'ouvre au premier son et se ferme à la fin de la phrase,
+            // estimée d'après la vitesse réelle de la voix si l'événement de fin tarde.
+            const ratio = ch.text.length / Math.max(1, spoken.length);
+            const core = spoken.replace(/[\s.!?…»"”)]+$/, '').length;
+            res = await speakOne(spoken, v, Settings.rate, e => {
+              if (typeof e.charIndex !== 'number' || e.name === 'sentence') return;
+              B.bump(ch.start + Math.round((e.charIndex + (e.charLength || 0)) * ratio));
+              who.boundary(spoken, e.charIndex);
+              if (t0) { lbI = e.charIndex; lbT = performance.now(); }
+              const w = e.charLength || ((spoken.slice(e.charIndex).match(/^\S+/) || [''])[0].length);
+              if (e.charIndex + w >= core) { clearTimeout(closeT); closeT = setTimeout(() => who.speaking(false), 1000 * (w + 1) / (VoiceSpeed.cps * Settings.rate)); }
+            }, () => { t0 = performance.now(); who.speaking(true); }, pitch);
+            clearTimeout(closeT); who.speaking(false);
+            if (res.ok && t0) { if (lbI > 15) VoiceSpeed.learn(lbI, lbT - t0, Settings.rate); else VoiceSpeed.learn(spoken.length, performance.now() - t0, Settings.rate); }
+          } else {
+            // Phrase avec de l'anglais : chaque partie est lue par la voix de sa langue.
+            const enV = Voice.pickEn();
+            for (const part of parts) {
+              if (token !== Run.token) return false;
+              const useEn = part.en && enV;
+              res = await speakOne(part.t, useEn ? enV : v, Settings.rate, null, () => who.speaking(true), useEn ? 1 : pitch);
+              if (!res.ok) break;
+            }
+            who.speaking(false);
+          }
           if (token !== Run.token) return false;
           if (res.ok) done = true;
           else if (res.reason === 'not-allowed') return 'blocked';

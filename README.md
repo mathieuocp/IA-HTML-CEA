@@ -27,12 +27,15 @@ Ouvrez `index.html` dans un navigateur. Edge est recommandé pour ses voix natur
 
 ## Modifier le texte
 
+Pour corriger une prononciation, ajoutez une règle dans la liste `DICTION` : la bulle garde le texte normal, la voix lit la version adaptée.
+
 Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du script dans `index.html`. Le texte affiché dans la bulle est exactement celui qui est lu.
 
 ## Versions
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.39** : nouvelle voix par défaut pour Puce (Thierry, puis Jean); texte de diction (sigles, formules, noms anglais, pourcentages) et passages en anglais lus par une voix anglaise.
 - **v1.38** : diapo 3, le HTML présenté comme une valeur ajoutée qui complète le papier, sans le remplacer.
 - **v1.37** : diapo 3, passage sur le papier et la page animée reformulé.
 - **v1.36** : retrait des gros boutons de l'accueil (la présentation démarre seule).
