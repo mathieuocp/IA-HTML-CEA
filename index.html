@@ -247,6 +247,9 @@ input[type=range]{width:100%;accent-color:var(--teal);height:1.4rem;cursor:point
 .idea h3{font-size:.92rem;color:var(--head)}
 .idea p{font-size:.78rem;color:var(--muted);line-height:1.35}
 .idea.lit{border-color:var(--teal);background:var(--teal-soft)}
+.adapt{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:center;font-size:.8rem}
+.adapt b{color:var(--head);width:100%;text-align:center;font-size:.88rem}
+.adapt span{background:var(--teal-soft);border:1px solid var(--teal-border);border-radius:999px;padding:.2rem .7rem;font-weight:700;color:var(--head)}
 .think{background:var(--amber-bg);border:2px solid var(--amber-line);border-radius:var(--radius-md);padding:.6rem 1rem;color:var(--amber-ink);font-weight:700;text-align:center;font-size:.95rem}
 
 /* ==========================================================================
@@ -410,7 +413,8 @@ input[type=range]{width:100%;accent-color:var(--teal);height:1.4rem;cursor:point
       </div>
     </div>
     <h1 class="hero-title" id="heroTitle">L'IA et une page HTML :<br><span>un allié pour différencier</span></h1>
-    <p class="hero-sub">Créer des activités interactives, avec rétroaction, manipulations et indications adaptées au besoin de chaque élève, au moment où il est rendu.</p>
+    <p class="hero-sub">Une possibilité offerte par l'IA : créer des activités interactives, avec rétroaction, manipulations et indications adaptées au besoin de chaque élève, pour l'aider à s'approprier les notions qui lui donnent le plus de difficulté.</p>
+    <div class="think rv" id="think1" style="max-width:38rem;font-size:.88rem">🤔 Avant de débuter : pensez à une notion difficile pour l'un de vos élèves. Qu'est-ce qui l'aiderait à comprendre? Une image, une animation, un jeu-questionnaire, une manipulation?</div>
     <div class="orbit" aria-hidden="true">
       <div class="file">📄 activite.html</div>
       <span class="bub b1">✅ Rétroaction</span><span class="bub b2">💡 Indications</span><span class="bub b3">🖐️ Manipulations</span><span class="bub b4">🧭 Parcours</span>
@@ -477,7 +481,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:1.4rem;cursor:point
         <div class="fb" id="liveFb" aria-live="polite"></div>
       </div>
     </div>
-    <div class="perks rv" id="perks"><span>🔓 Format ouvert, non propriétaire</span><span>💻 S'ouvre sur tout ordinateur muni d'un navigateur web</span><span>✅ Rien à installer</span><span>☁️ Se dépose dans Teams ou OneDrive</span></div>
+    <div class="perks rv" id="perks"><span>🔓 Format ouvert, non propriétaire</span><span>💻 S'ouvre sur tout ordinateur muni d'un navigateur web</span><span>✅ Rien à installer</span><span>☁️ S'enregistre dans OneDrive et s'envoie par Teams</span></div>
   </div>
 </section>
 
@@ -486,7 +490,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:1.4rem;cursor:point
   <div class="slide-header">
     <span class="kicker">Aucun code à écrire</span>
     <h2 class="slide-title">Vous décrivez, l'IA construit</h2>
-    <p class="slide-lead">Vous écrivez votre demande en français, comme à un collègue. L'IA produit la page en quelques secondes.</p>
+    <p class="slide-lead">Le HTML demandait des compétences en programmation. Aujourd'hui, l'IA code pour vous : vous décrivez en français la matière et les besoins de vos élèves, comme à un collègue.</p>
   </div>
   <div class="slide-body">
     <div class="build">
@@ -504,6 +508,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:1.4rem;cursor:point
       <div class="role you rv" id="roleYou"><span class="emo">👩‍🏫</span><div><b>Vous</b>Votre connaissance des élèves et de votre matière.</div></div>
       <div class="role ai rv" id="roleAi"><span class="emo">🤖</span><div><b>L'IA</b>Le code de la page, ajusté par simple conversation.</div></div>
     </div>
+    <div class="adapt rv" id="adapt4"><b>🎯 Vous pouvez même préciser à qui s'adresse l'activité :</b><span>🧩 un élève avec une difficulté d'apprentissage précise</span><span>🌍 un élève qui vient d'un autre pays (adaptations culturelles et linguistiques)</span><span>📶 un niveau soutien, régulier ou défi</span></div>
   </div>
 </section>
 
@@ -655,7 +660,7 @@ input[type=range]{width:100%;accent-color:var(--teal);height:1.4rem;cursor:point
       <div class="idea rv"><span class="emo">🔬</span><h3>Sciences</h3><p>Laboratoire virtuel : on fait varier une donnée et on observe.</p></div>
       <div class="idea rv"><span class="emo">🧰</span><h3>Cours optionnels</h3><p>Mises en situation : budget, curriculum vitæ, entrevue d'emploi.</p></div>
     </div>
-    <div class="think rv" id="think9">🤔 Pensez à une notion où vos élèves bloquent souvent. C'est votre point de départ.</div>
+    <div class="think rv" id="think9">🤔 Repensez à la notion difficile choisie au début. Image, animation, jeu-questionnaire, manipulation : quel format aiderait le plus votre élève? C'est votre point de départ.</div>
   </div>
 </section>
 
@@ -668,10 +673,10 @@ input[type=range]{width:100%;accent-color:var(--teal);height:1.4rem;cursor:point
   <div class="slide-body">
     <div class="start">
       <div class="steps4" id="steps4">
-        <div class="s4 rv"><i>1</i>Décrivez à l'IA le besoin de vos élèves.</div>
+        <div class="s4 rv"><i>1</i>Décrivez à l'IA la notion, le besoin et le profil de votre élève.</div>
         <div class="s4 rv"><i>2</i>Enregistrez le fichier reçu en « .html ».</div>
         <div class="s4 rv"><i>3</i>Ouvrez-le, testez-le, ajustez-le en conversation.</div>
-        <div class="s4 rv"><i>4</i>Déposez-le dans Teams ou OneDrive.</div>
+        <div class="s4 rv"><i>4</i>Enregistrez-le dans OneDrive et partagez-le par Teams.</div>
       </div>
       <div class="start-side">
         <div class="keep rv" id="keep">
@@ -757,9 +762,10 @@ const CONTENU = {
   accueil: "Bonjour! Je suis Pixel. Cliquez sur « Lancer la présentation automatique » et je m'occupe du reste. Vous préférez avancer à votre rythme? Choisissez « Avancer manuellement ».",
   narration: [
     [ // 1
-      "Bonjour et bienvenue! Je m'appelle Pixel, et je vous accompagne pendant quelques minutes.",
-      "Aujourd'hui, une idée simple : avec l'aide de l'intelligence artificielle, vous pouvez créer une activité interactive, sous forme de page web, conçue pour soutenir vos élèves pendant qu'ils travaillent.",
-      "Pas besoin de savoir programmer. Vous apportez votre expertise, et l'IA s'occupe du code."
+      "Bonjour à toutes et à tous, et bienvenue! Je m'appelle Pixel, et je vous accompagne pendant quelques minutes.",
+      "Aujourd'hui, nous allons découvrir l'une des possibilités que l'intelligence artificielle met à notre disposition : créer des activités interactives, sous forme de page web, pour aider nos élèves à s'approprier les notions avec lesquelles ils ont habituellement de la difficulté.",
+      "Avant de débuter, je vous invite à réfléchir. Pensez à une notion difficile pour l'un de vos élèves. Qu'est-ce qui pourrait l'aider à la comprendre? Une image, une animation, un jeu-questionnaire, une manipulation?",
+      "Gardez cette idée en tête tout au long de la présentation : c'est peut-être votre première activité. Et rassurez-vous, pas besoin de savoir programmer. Vous apportez votre expertise, et l'IA s'occupe du code."
     ],
     [ // 2
       "Au Centre d'éducation des adultes, chaque élève avance à son propre rythme, souvent dans un cours différent de celui de son voisin.",
@@ -770,13 +776,14 @@ const CONTENU = {
       "Une page HTML, c'est un fichier, comme un PDF ou un document Word. Il s'ouvre simplement dans un navigateur web : Edge, Chrome, Firefox ou Safari.",
       "La différence est importante. Un document reste figé : si l'élève bloque, il attend.",
       "Grâce à une page HTML, l'élève a devant lui une activité interactive, conçue spécifiquement pour lui. Il essaie, et la rétroaction que vous avez prévue s'affiche aussitôt.",
-      "Et surtout, c'est un format ouvert, non propriétaire : n'importe quel ordinateur muni d'un navigateur web peut afficher la page et permettre à l'élève de faire l'activité. Rien à installer, et le fichier se dépose dans Teams ou OneDrive, comme n'importe quel document. C'est d'ailleurs une des raisons pour lesquelles nous nous dirigeons vers ce format pour créer des supports dynamiques qui aident nos élèves à comprendre."
+      "Et surtout, c'est un format ouvert, non propriétaire : n'importe quel ordinateur muni d'un navigateur web peut afficher la page et permettre à l'élève de faire l'activité. Rien à installer, et le fichier s'enregistre dans OneDrive et s'envoie par Teams, comme n'importe quel document. C'est d'ailleurs une des raisons pour lesquelles nous nous dirigeons vers ce format pour créer des supports dynamiques qui aident nos élèves à comprendre."
     ],
     [ // 4
-      "Avant, créer une page interactive demandait de savoir programmer. Ce n'était pas notre métier.",
-      "Aujourd'hui, vous écrivez votre demande en français, comme si vous parliez à un collègue.",
+      "Le HTML existe depuis des décennies. Pourtant, on l'utilisait très peu pour créer des activités, parce qu'il fallait des compétences particulières en programmation. Ce n'était pas notre métier.",
+      "Aujourd'hui, l'IA sait coder en HTML. Il suffit d'identifier les besoins de vos élèves et la matière, puis de les décrire en français, comme si vous parliez à un collègue.",
       "En quelques secondes, l'IA produit la page. Vous la testez, puis vous demandez des ajustements, toujours en conversation.",
-      "Et vous gardez le rôle le plus important : c'est vous qui connaissez vos élèves et votre matière."
+      "Et vous gardez le rôle le plus important : c'est vous qui connaissez vos élèves et votre matière.",
+      "Vous pouvez même préciser, dès votre demande, à qui s'adresse l'activité : un élève qui a une difficulté particulière dans son apprentissage, ou un élève qui vient d'un autre pays, pour faire des adaptations culturelles ou linguistiques."
     ],
     [ // 5
       "Concrètement, grâce à une activité interactive en HTML, vos élèves profitent de quatre choses. D'abord, une rétroaction immédiate : l'élève sait tout de suite s'il est sur la bonne voie.",
@@ -806,10 +813,10 @@ const CONTENU = {
       "Chaque matière peut en profiter. En mathématiques, des problèmes de la vie courante avec des indications étape par étape.",
       "En français, des accords ou des homophones avec rétroaction immédiate. En anglais, du vocabulaire à associer, avec lecture à voix haute.",
       "En sciences, un laboratoire virtuel où l'on fait varier une donnée. Et dans les cours optionnels, des mises en situation concrètes, comme un budget ou une entrevue d'emploi.",
-      "Pensez à une notion où vos élèves bloquent souvent. Ce sera votre point de départ."
+      "Repensez maintenant à la notion difficile à laquelle vous avez réfléchi au début. Quel format aiderait le plus votre élève : une image, une animation, un jeu-questionnaire ou une manipulation? Ce sera votre point de départ."
     ],
     [ // 10
-      "Pour commencer, quatre petits pas : décrivez le besoin de vos élèves à l'IA, enregistrez le fichier en point HTML, testez-le et ajustez-le, puis déposez-le dans Teams ou OneDrive.",
+      "Pour commencer, quatre petits pas : décrivez à l'IA la notion, le besoin et le profil de votre élève, enregistrez le fichier en point HTML, testez-le et ajustez-le, puis enregistrez-le dans OneDrive et partagez-le par Teams.",
       "Gardez quelques réflexes : vérifiez toujours le contenu, n'inscrivez aucun renseignement personnel, et rappelez-vous que vous restez l'expert pédagogique.",
       "Un modèle de demande est prêt à copier, juste ici.",
       "Commencez petit : une notion, une page. Avec bienveillance, pour vos élèves et pour vous-mêmes. Merci de votre attention!"
@@ -817,10 +824,13 @@ const CONTENU = {
   ]
 };
 
-const DEMANDE_IA = "Crée une page web autonome, en un seul fichier HTML, pour mes élèves adultes en mathématiques. Notion : les rabais en pourcentage. Si l'élève se trompe, affiche une rétroaction bienveillante. S'il le demande, affiche des indications progressives, une à la fois. Ton encourageant, phrases courtes.";
+const DEMANDE_IA = "Crée une page web autonome, en un seul fichier HTML, pour mes élèves adultes en mathématiques. Notion : les rabais en pourcentage. Mon élève vient d'arriver au Québec : utilise des exemples du quotidien d'ici et un vocabulaire simple. Si l'élève se trompe, affiche une rétroaction bienveillante. S'il le demande, affiche des indications progressives, une à la fois. Ton encourageant, phrases courtes.";
 
 const STARTER_PROMPT = `Agis comme un enseignant expérimenté à l'éducation des adultes.
 Crée une page web autonome en un seul fichier HTML (HTML, CSS et JavaScript intégrés), en français, pour mes élèves adultes en [matière] sur la notion suivante : [notion].
+Cette notion est difficile pour mon élève parce que [difficulté observée].
+Profil de l'élève : [ex. difficulté d'apprentissage précise, élève issu de l'immigration, besoin d'adaptations culturelles ou linguistiques].
+Format souhaité : [image, animation, jeu-questionnaire, manipulation, etc.].
 
 L'activité doit comprendre :
 - [nombre] questions ou manipulations liées à la vie courante;
@@ -1201,7 +1211,7 @@ const RESETS = [
    6. SCRIPT AUTOMATIQUE (une entrée par phrase de narration)
    ========================================================================== */
 const BEATS = [
-  /* 1 */ [{ pose: 'wave' }, { pose: 'point' }, { pose: 'celebrate' }],
+  /* 1 */ [{ pose: 'wave' }, { pose: 'point' }, { pose: 'think', act: async () => { lit($id('think1')); } }, { pose: 'celebrate' }],
   /* 2 */ [
     { pose: 'point', act: async () => { lit($id('track')); Track.move(); } },
     { pose: 'point', act: async ctx => { await litSeq($$('#subjects .subject'), ctx, 1100); } },
@@ -1217,7 +1227,8 @@ const BEATS = [
     { pose: 'think', act: async () => { } },
     { pose: 'point', act: async ctx => { lit($id('chatWrap')); await Prompt.type(ctx); } },
     { pose: 'point', act: async ctx => { lit($id('browserWrap')); await Prompt.build(ctx); } },
-    { pose: 'celebrate', act: async ctx => { lit($id('roleYou')); if (!await ctx.sleep(900)) return; lit($id('roleAi')); } }
+    { pose: 'celebrate', act: async ctx => { lit($id('roleYou')); if (!await ctx.sleep(900)) return; lit($id('roleAi')); } },
+    { pose: 'point', act: async () => { const el = $id('adapt4'); lit(el); try { el.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); } catch (e) { } } }
   ],
   /* 5 */ [
     { pose: 'point', act: async () => { lit($$('#forces .force')[0]); } },
