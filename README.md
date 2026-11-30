@@ -35,6 +35,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.42** : paragraphe d'introduction reformulé.
 - **v1.41** : pause plus longue aux deux-points dans la narration.
 - **v1.40** : révision linguistique complète (titre « des alliées pour différencier », narration resserrée, registre soutenu, formulations épicènes).
 - **v1.39** : nouvelle voix par défaut pour Puce (Thierry, puis Jean); texte de diction (sigles, formules, noms anglais, pourcentages) et passages en anglais lus par une voix anglaise.
