@@ -521,6 +521,8 @@ svg.cycle{width:100%;height:16rem;display:block}
 .n-toggle{display:flex;gap:.35rem;align-items:center;font-size:.75rem;font-weight:700;color:var(--head);cursor:pointer}
 .n-toggle input{width:1rem;height:1rem;accent-color:var(--teal)}
 .sel{background:var(--surface);border:1.5px solid var(--border);border-radius:.5rem;padding:.2rem .35rem;font-size:.72rem;font-weight:600;color:var(--head);max-width:100%}
+#voiceSel,#voiceSel2{flex:1;min-width:0}
+#rateSel{flex:none}
 .voice-status{font-size:.65rem;color:var(--muted);line-height:1.3}
 .drawer-backdrop{position:fixed;inset:0;background:rgba(6,46,82,.45);z-index:50;display:none;justify-content:flex-end}
 .drawer-backdrop.open{display:flex}
@@ -562,7 +564,7 @@ svg.cycle{width:100%;height:16rem;display:block}
   .narrator-side{position:sticky;bottom:0;z-index:20;max-height:none;grid-template-columns:3.6rem 1fr;padding:.4rem .6rem;gap:.35rem .6rem;box-shadow:0 -6px 18px rgba(6,46,82,.1);background:var(--teal-soft)}
   .mascot{width:3.6rem}
   .bubble{max-height:5.6rem;min-height:3.2rem;font-size:.82rem;padding:.45rem .6rem}
-  .n-extra .n-row:nth-of-type(3),.voice-status{display:none}
+  .n-extra .n-row:nth-of-type(3),.n-extra .n-row:nth-of-type(4),.voice-status{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -633,7 +635,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.30</span>
+      <span class="pill ver" title="Version de la présentation">v1.32</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -666,7 +668,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       <div class="file">📄 activite.html</div>
       <span class="bub b1">✅ Rétroaction</span><span class="bub b2">💡 Indications</span><span class="bub b3">🖐️ Manipulations</span><span class="bub b4">🧭 Parcours</span>
     </div>
-    <p class="hero-meta" id="heroMeta">🎯 À la fin : créer vos propres explications animées et activités interactives avec l'IA<br>⏱️ Environ 20 minutes (de 16 à 25, selon la vitesse de Pixel) · ensuite, questions et accompagnement avec Mathieu</p>
+    <p class="hero-meta" id="heroMeta">🎯 À la fin : créer vos propres explications animées et activités interactives avec l'IA<br>⏱️ Environ 25 minutes (de 20 à 30, selon la vitesse de Pixel) · ensuite, questions et accompagnement avec Mathieu</p>
     <div class="hero-actions">
       <button class="btn btn-primary btn-lg" id="startAutoBtn" type="button">▶ Lancer la présentation automatique</button>
       <button class="btn btn-outline btn-lg" id="startManualBtn" type="button">Avancer manuellement →</button>
@@ -758,7 +760,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       <div class="role ai rv" id="roleAi"><span class="emo">🤖</span><div><b>L'IA</b>Le code de la page, ajusté par simple conversation.</div></div>
     </div>
     <div class="adapt-row"><div class="adapt rv" id="adapt4"><b>🎯 Vous pouvez même préciser à qui s'adresse votre création :</b><span>🧩 un élève avec une difficulté d'apprentissage précise</span><span>🌍 un élève qui vient d'un autre pays (adaptations culturelles et linguistiques)</span><span>📶 un niveau soutien, régulier ou défi</span></div>
-    <div class="adapt rv" id="trucs4"><b>💡 Trois trucs pour bien demander :</b><span>❓ « Pose-moi des questions si tu en as besoin »</span><span>🤖 Faites rédiger la demande par l'IA</span><span>🎙️ Dictez votre demande à voix haute</span></div></div>
+    <div class="adapt rv" id="trucs4"><b>💡 Trois trucs pour créer de bonnes requêtes :</b><span>❓ « Pose-moi des questions si tu en as besoin »</span><span>🤖 Demandez à l'IA de rédiger la requête</span><span>🎙️ Dictez votre demande à voix haute</span></div></div>
   </div>
 </section>
 
@@ -1423,7 +1425,7 @@ const CONTENU = {
       "Bonjour à toutes et à tous, et bienvenue! Aujourd'hui, j'animerai cette présentation : « L'IA et une page HTML : un allié pour différencier ».",
       "Permettez-moi de me présenter : je m'appelle Pixel, et c'est moi qui vous accompagnerai tout au long de la présentation. Je suis une voix de synthèse : performante, mais sans les émotions ni l'intonation des voix plus évoluées. Ma voix peut sembler un peu étrange, mais l'important, c'est le concept. Et dans le futur, les voix comme la mienne auront certainement plus d'intonation.",
       "Aujourd'hui, grâce aux nouvelles possibilités que nous offre l'intelligence artificielle, nous pouvons créer des pages web animées. Des documents explicatifs, pour présenter une notion autrement ou démontrer une démarche, étape par étape. Et des activités interactives, pour que l'élève s'exerce et reçoive une rétroaction. Le but : aider nos élèves à s'approprier les notions avec lesquelles ils ont habituellement de la difficulté. Et le but de cette présentation : qu'à la fin, vous soyez prêts à créer vos propres explications animées et activités interactives avec l'IA.",
-      "La présentation n'est pas très longue : environ vingt minutes. Enfin… tout dépend de la vitesse de ma voix : seize minutes si je parle vite, vingt-cinq si je prends mon temps. Vous pouvez d'ailleurs choisir ma vitesse juste en dessous de ma bulle. Pour l'instant, je vais faire la présentation en entier. Par la suite, Mathieu répondra à vos questions et vous guidera pour mettre en application ce que vous apprendrez aujourd'hui.",
+      "La présentation n'est pas très longue : environ vingt-cinq minutes. Enfin… tout dépend de la vitesse de ma voix : vingt minutes si je parle vite, une demi-heure si je prends mon temps. Vous pouvez d'ailleurs choisir ma vitesse juste en dessous de ma bulle. Pour l'instant, je vais faire la présentation en entier. Par la suite, Mathieu répondra à vos questions et vous guidera pour mettre en application ce que vous apprendrez aujourd'hui.",
       "Avant de débuter, je vous invite à réfléchir. Pensez à une notion difficile pour l'un de vos élèves. Qu'est-ce qui pourrait l'aider à la comprendre? Une image, une animation, un jeu-questionnaire, une manipulation?",
       "Gardez cette idée en tête tout au long de la présentation : c'est peut-être votre première création. Et rassurez-vous, pas besoin de savoir programmer. Vous apportez votre expertise, et l'IA s'occupe du code."
     ],
@@ -1446,14 +1448,16 @@ const CONTENU = {
       "Le HTML existe depuis des décennies. Pourtant, on l'utilisait très peu pour créer des documents animés ou des activités, parce qu'il fallait des compétences particulières en programmation. Ce n'était pas notre métier.",
       "Aujourd'hui, l'IA sait coder en HTML. Vous décrivez votre demande en français, comme à un collègue : la notion à l'étude, l'objectif, le besoin de l'élève, la différenciation, le format souhaité, la consigne et le mode d'emploi. Et demandez à l'IA de vous poser des questions : elle comprendra mieux votre besoin.",
       "En quelques secondes, l'IA produit la page. Vous la testez, puis vous demandez des ajustements, toujours en conversation.",
+      "Puce : Un conseil : l'IA peut se tromper, même avec beaucoup d'assurance. Une réponse fausse dans une activité, c'est une erreur apprise par l'élève. D'où l'importance de toujours tester la page vous-même avant de la donner.",
       "Et vous gardez le rôle le plus important : c'est vous qui connaissez vos élèves et votre matière.",
       "Vous pouvez même préciser, dès votre demande, à qui s'adresse le document ou l'activité : un élève qui a une difficulté particulière dans son apprentissage, ou un élève qui vient d'un autre pays, pour faire des adaptations culturelles ou linguistiques.",
-      "Trois petits trucs pour bien demander. Un : ajoutez « Pose-moi des questions si tu en as besoin ». Deux : faites rédiger la demande par l'IA elle-même. Décrivez votre idée en vrac, et demandez-lui d'en faire une requête claire et complète. Trois : dictez votre demande à voix haute, avec le microphone de l'IA ou l'enregistreur vocal. C'est rapide, et on en dit souvent plus qu'à l'écrit."
+      "Trois petits trucs pour créer de bonnes requêtes. Numéro un : ajoutez à votre requête cette phrase : « Pose-moi des questions si tu en as besoin ». Deuxième truc : demandez à l'IA de rédiger la requête. Décrivez votre idée en vrac, et demandez-lui d'en faire une requête claire et complète. Finalement, truc numéro trois : dictez votre demande à voix haute, avec le microphone de l'IA ou l'enregistreur vocal. C'est rapide, et on en dit souvent plus qu'à l'écrit."
     ],
     [ // 5
       "Concrètement, une page HTML peut prendre deux formes. D'abord, un document explicatif animé, pour présenter une notion autrement ou démontrer une démarche, étape par étape. L'élève peut le revoir autant de fois qu'il le souhaite.",
       "Ensuite, une activité interactive, pour s'exercer. La rétroaction est immédiate : l'élève sait tout de suite s'il est sur la bonne voie.",
       "Et c'est le cœur de l'idée : des indications préparées à l'avance sont accessibles selon le besoin de l'élève, au moment où il est rendu.",
+      "Puce : Pourquoi des indications plutôt que la réponse? Parce qu'un élève qui trouve lui-même, avec un petit coup de pouce, retient beaucoup mieux que celui qui lit la solution. L'indice garde l'élève actif.",
       "L'élève peut aussi manipuler : déplacer, ajuster, observer.",
       "Enfin, la page peut comprendre des parcours différenciés, pour que chacun avance à sa mesure.",
       "Des indications au bon moment, c'est une manière efficace de favoriser l'apprentissage. Voyons quelques exemples."
@@ -1461,6 +1465,7 @@ const CONTENU = {
     [ // 6
       "Premier exemple, en mathématiques : un problème de rabais, comme on en rencontre au magasin. Remarquez l'encadré en haut de l'activité : la notion à l'étude et la consigne, en une phrase. Pour chaque exercice, l'élève doit savoir pourquoi il le fait et comment le réaliser.",
       "L'élève répond vingt dollars. Cette réponse partielle a été prévue : un message lui indique qu'il a trouvé le montant du rabais, et l'encourage à poursuivre.",
+      "Puce : Remarquez : dans le message prévu, on reconnaît d'abord ce que l'élève a bien fait, puis on indique la prochaine étape. Prévoir les erreurs fréquentes, c'est là que votre expertise fait toute la différence.",
       "S'il bloque, il demande un indice. Une indication apparaît alors, selon son besoin, au moment où il est rendu, une étape à la fois.",
       "Quand la réponse est exacte, un message de félicitations s'affiche. L'élève qui comprend avance, et celui qui bloque reçoit un coup de pouce, sans attendre."
     ],
@@ -1468,12 +1473,14 @@ const CONTENU = {
       "Deuxième exemple, en sciences : changement physique ou changement chimique? Une distinction difficile, parce qu'on ne voit pas les molécules.",
       "Quand on chauffe l'eau, l'élève voit les molécules : rangées dans la glace, elles glissent dans l'eau liquide, puis s'éloignent dans la vapeur. Mais chaque molécule reste du H2O. C'est un changement physique.",
       "Quand le méthane brûle, c'est différent : les liaisons se brisent, et les atomes se réarrangent en dioxyde de carbone et en eau. De nouvelles molécules apparaissent : c'est un changement chimique. Et le compteur le montre, aucun atome ne disparaît.",
+      "Puce : C'est ce qu'on appelle la loi de conservation de la masse : pendant une réaction chimique, rien ne se perd, rien ne se crée, tout se transforme. Les atomes se réarrangent, mais leur nombre reste le même. C'est aussi pour cette raison qu'on équilibre les équations chimiques.",
       "Ensuite, une question vérifie la compréhension. En cas d'erreur, un message invite l'élève à retourner observer les molécules."
     ],
     [ // 8
       "Troisième exemple, en anglais : le même objectif, offert en trois parcours.",
       "Au parcours soutien, une banque de mots et un indice sont visibles dès le départ.",
       "Au parcours régulier, l'élève répond seul, et les indications s'affichent seulement s'il en a besoin.",
+      "Puce : Un détail important : l'élève peut changer de parcours en tout temps. Commencer au parcours soutien, puis oser le défi, c'est aussi une belle façon de bâtir sa confiance.",
       "Au parcours défi, un verbe irrégulier, sans aide visible. Chaque élève avance à sa mesure, et personne n'est laissé de côté."
     ],
     [ // 9 Imager · Français
@@ -1482,18 +1489,21 @@ const CONTENU = {
       "Pour retenir la règle, voici une petite histoire. Quand on écrit une phrase, l'auxiliaire avoir connaît seulement les mots déjà écrits, ceux qui sont derrière lui. Au moment d'accorder le participe, il regarde donc en arrière. S'il voit le complément direct, il sait avec quoi accorder. S'il ne le voit pas encore, il ne peut pas accorder. D'où le truc : avoir regarde en arrière.",
       "Dans « J'ai mangé les pommes », le complément direct vient après le verbe. Avoir regarde en arrière et ne voit rien : mangé reste invariable.",
       "Maintenant, plaçons le complément devant : « Les pommes que j'ai mangées ». Avoir regarde en arrière, voit « les pommes », au féminin pluriel, et le participe s'accorde : mangées, avec e, s. Prenez un instant pour observer la flèche et la terminaison.",
+      "Puce : Petite nuance utile : avec l'auxiliaire être, c'est différent. Le participe passé s'accorde avec le sujet : elles sont parties. Le truc du regard en arrière s'applique seulement à l'auxiliaire avoir.",
       "Ensuite, l'élève met le truc en pratique avec une nouvelle phrase. Une explication claire, puis une image simple, valent souvent mieux qu'une longue leçon."
     ],
     [ // 10 Imager · Mathématiques
       "En mathématiques, résoudre une équation reste abstrait pour beaucoup d'élèves. Imaginons-la plutôt comme une balance en équilibre : deux boîtes x et trois unités d'un côté, onze unités de l'autre.",
       "Que se passe-t-il si l'élève enlève trois unités d'un seul côté? La balance penche. L'erreur devient visible, d'un seul coup d'œil.",
       "S'il enlève plutôt trois unités des deux côtés, la balance reste en équilibre : deux x égale huit. Puis, en partageant chaque côté en deux, il découvre que x vaut quatre.",
+      "Puce : Et c'est l'idée même d'une équation : le signe égal veut dire que les deux côtés ont la même valeur. L'image de la balance rend ce signe concret.",
       "À droite, la démarche apparaît étape par étape, chacune avec son explication, jusqu'à la vérification. Le truc à retenir : ce qu'on fait d'un côté, on le fait de l'autre. L'image de la balance accompagne ensuite l'élève dans tous ses exercices."
     ],
     [ // 11 Imager · Anglais
       "En anglais, choisir entre le simple past et le present perfect est un casse-tête pour bien des francophones. En français, on dit simplement « j'ai habité », dans les deux cas.",
       "Sur la ligne du temps, l'élève choisit un repère et observe ce qui change. Prenons « in 2015 », qui veut dire « en 2015 » : l'action s'est passée à ce moment précis, puis elle s'est terminée. Elle n'a plus de lien avec aujourd'hui. On utilise donc le simple past : I lived in Montréal in 2015.",
       "Comparons avec « since 2015 », qui veut dire « depuis 2015 » : l'action a commencé en 2015 et elle dure encore aujourd'hui. La phrase se transforme : I have lived in Rivière-du-Loup since 2015. Le truc : le present perfect est un pont entre le passé et maintenant.",
+      "Puce : Un repère utile : les mots since, for, ever, never, already et yet accompagnent souvent le present perfect. Les mots yesterday, ago, last week ou une date précise annoncent plutôt le simple past.",
       "L'élève explore ensuite les autres repères de temps, puis vérifie sa compréhension. Le truc du pont l'aide à choisir, phrase après phrase."
     ],
     [ // 12 Imager · Sciences
@@ -1501,18 +1511,21 @@ const CONTENU = {
       "Un acronyme aide la mémoire : NALDOM. N pour nutriments : les engrais et les eaux usées apportent du phosphore et de l'azote au lac. A pour algues : nourries par ces nutriments, elles prolifèrent à la surface.",
       "L pour lumière : la couche d'algues bloque la lumière, et les plantes du fond meurent. D pour décomposition : des bactéries décomposent toute cette matière morte.",
       "O pour oxygène : en décomposant, les bactéries consomment l'oxygène de l'eau. Et M pour mort : privés d'oxygène, les poissons meurent.",
+      "Puce : Et la bonne nouvelle : on peut agir. Réduire les engrais et garder une bande de végétation au bord de l'eau limitent les nutriments qui arrivent au lac. On s'attaque ainsi à la lettre N, la source du problème.",
       "À chaque lettre, l'élève voit le lac se transformer. Il comprend les liens de cause à effet, et l'acronyme l'aide à retenir l'ordre des étapes. Voilà la force pédagogique de l'IA : rendre la matière visible, concrète et mémorable."
     ],
     [ // 13
       "Chaque matière peut en profiter. En mathématiques, des problèmes de la vie courante avec des indications étape par étape.",
       "En français, des accords ou des homophones avec rétroaction immédiate. En anglais, du vocabulaire à associer, avec lecture à voix haute.",
       "En sciences, un laboratoire virtuel où l'on fait varier une donnée. Et dans les cours optionnels, des mises en situation concrètes, comme un budget ou une entrevue d'emploi.",
+      "Puce : Un conseil : commencez par la notion qui revient le plus souvent dans les questions de vos élèves. C'est souvent là qu'une page bien faite vous fera gagner le plus de temps.",
       "Repensez maintenant à la notion difficile à laquelle vous avez réfléchi au début. Quel format aiderait le plus votre élève : une image, une animation, un jeu-questionnaire ou une manipulation? Ce sera votre point de départ."
     ],
     [ // 13 Quelle IA?
       "Une question revient souvent : quelle IA utiliser? Au centre de services scolaire, on nous encourage à utiliser Copilot, avec notre compte scolaire.",
       "Les autres IA, comme Claude, ChatGPT ou Gemini, ne sont pas interdites. Vous pouvez les utiliser avec un compte personnel, mais jamais avec votre adresse courriel scolaire. Pas encore de compte personnel? Un petit guide optionnel est offert : il suffit de cliquer sur le bouton au bas de la diapositive.",
       "Une règle est essentielle : n'y versez jamais de documents confidentiels, ni de renseignements qui permettraient d'identifier un élève. Aucun examen, aucune note. Et en tout temps, respectez les droits d'auteur : ne versez pas de manuels, de cahiers d'exercices ou d'images protégés sans autorisation.",
+      "Puce : Un exemple concret pour les droits d'auteur : ne copiez pas les exercices d'un cahier publié. Demandez plutôt à l'IA de créer des exercices originaux sur la même notion, adaptés à vos élèves.",
       "Et voici un autre avantage du format HTML : comme il n'est pas propriétaire, toutes les IA peuvent le modifier. Si vous manquez de crédits, vous passez simplement d'une IA à l'autre, avec le même fichier."
     ],
     [ // 15 Cycle de création
@@ -1520,12 +1533,14 @@ const CONTENU = {
       "D'abord, vous faites votre demande. Pour une première version, décrivez la notion, l'objectif, le besoin et le format. L'IA vous répond avec du code.",
       "Ensuite, vous copiez ce code dans le Bloc-notes et vous l'enregistrez avec l'extension point HTML, par exemple activité, tiret, v1. Un double-clic, et la page s'ouvre dans votre navigateur.",
       "Puis, vous vérifiez : vous faites l'activité comme un élève, vous validez le contenu et les réponses. Quelque chose à changer? Retournez à l'IA et décrivez les modifications. Vous recevez un nouveau code, que vous enregistrez sous une nouvelle version.",
+      "Puce : Un truc de pro : quand vous demandez une modification, soyez précis. Plutôt que « ce n'est pas beau », dites « agrandis le texte des questions et mets les boutons en vert ». Une demande précise donne une meilleure version, plus vite.",
       "Chaque tour donne une version améliorée : v1, v2, v3. Gardez-les toutes : vous pourrez revenir en arrière au besoin. C'est ainsi qu'on peaufine une page, une itération à la fois."
     ],
     [ // 16
       "Vous voilà prêts à passer à l'action et à créer vos propres explications animées et activités interactives. Pour commencer, quatre petits pas : décrivez à l'IA la notion, le besoin et le profil de votre élève, enregistrez le fichier en point HTML, testez-le et ajustez-le, puis enregistrez-le dans OneDrive et partagez-le par Teams.",
       "Gardez quelques réflexes : vérifiez toujours le contenu, n'inscrivez aucun renseignement personnel, respectez en tout temps les droits d'auteur, et rappelez-vous que vous restez l'expert pédagogique.",
       "Un modèle de demande est prêt à copier, juste ici.",
+      "Puce : Et si vous bloquez, pas de panique : demandez à l'IA de vous expliquer son propre code, ou montrez votre page à un collègue. On apprend aussi ensemble!",
       "Commencez petit : une notion, une page. Avec bienveillance, pour vos élèves et pour vous-mêmes. Merci de votre attention! Mathieu répondra maintenant à vos questions et vous accompagnera dans la mise en application.",
       "Au revoir, et bonne création!"
     ]
@@ -2441,13 +2456,13 @@ const GuideModal = {
 const PAUSES = {
   '0:4': 3500,                              // penser à une notion difficile
   '2:1': 1200,                              // document statique ou page interactive
-  '5:2': 1500,                              // indices progressifs
+  '5:3': 1500,                              // indices progressifs
   '6:1': 2000, '6:2': 2500,                 // molécules : physique, puis chimique
   '8:1': 2000, '8:2': 2000, '8:4': 3000,    // participe passé : règle, histoire, observation
   '9:1': 2000, '9:2': 2500,                 // balance : erreur, résolution
   '10:1': 2000, '10:2': 2500,               // ligne du temps
   '11:1': 1500, '11:2': 1500, '11:3': 2000, // NALDOM
-  '12:3': 3500,                             // repenser à sa notion difficile
+  '12:4': 3500,                             // repenser à sa notion difficile
   '14:3': 1500                              // cycle de création
 };
 
@@ -2547,6 +2562,7 @@ const BEATS = [
     { pose: 'think', act: async () => { } },
     { pose: 'point', act: async ctx => { lit($id('chatWrap')); await Prompt.type(ctx); } },
     { pose: 'point', act: async ctx => { lit($id('browserWrap')); await Prompt.build(ctx); } },
+    { pose: 'idle' },
     { pose: 'celebrate', act: async ctx => { lit($id('roleYou')); if (!await ctx.sleep(900)) return; lit($id('roleAi')); } },
     { pose: 'point', act: async () => { const el = $id('adapt4'); lit(el); try { el.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); } catch (e) { } } },
     { pose: 'think', act: async () => { const el = $id('trucs4'); lit(el); try { el.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); } catch (e) { } } }
@@ -2555,6 +2571,7 @@ const BEATS = [
     { pose: 'point', act: async () => { lit($$('#forces .force')[0]); } },
     { pose: 'point', act: async () => { lit($$('#forces .force')[1]); } },
     { pose: 'point', act: async () => { lit($$('#forces .force')[2]); } },
+    { pose: 'idle' },
     { pose: 'point', act: async () => { lit($$('#forces .force')[3]); } },
     { pose: 'point', act: async () => { lit($$('#forces .force')[4]); } },
     { pose: 'celebrate', act: async () => { lit($id('msg5')); } }
@@ -2562,6 +2579,7 @@ const BEATS = [
   /* 6 */ [
     { pose: 'point', act: async () => { } },
     { pose: 'think', act: async ctx => { lit($id('m6a')); if (!await typeInto($id('mIn'), '20', ctx, 4)) return; await ghost($id('mCheck'), ctx, { wait: 600 }); } },
+    { pose: 'idle' },
     { pose: 'point', act: async ctx => {
       lit($id('m6b'));
       for (let n = 0; n < 3; n++) { if (Math6.level > n) continue; if (!await ghost($id('mHint'), ctx, { wait: 700 })) return; if (!await ctx.sleep(1700)) return; } } },
@@ -2571,12 +2589,14 @@ const BEATS = [
     { pose: 'point', act: async () => { lit($id('l7a')); } },
     { pose: 'think', act: async ctx => { Mol.setMode('water'); if (!await Mol.sweep(ctx, -10, 50, 3500)) return; if (!await ctx.sleep(1500)) return; await Mol.sweep(ctx, 50, 110, 3000); } },
     { pose: 'point', act: async ctx => { lit($id('l7b')); if (!await ghost($('#moModes [data-m="ch4"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(1200)) return; await ghost($id('moRun'), ctx, { wait: 700 }); } },
+    { pose: 'idle' },
     { pose: 'celebrate', act: async ctx => { lit($id('l7c')); if (!await ghost($('#moOpts [data-v="bout"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2800)) return; await ghost($('#moOpts [data-v="brule"]'), ctx, { wait: 700 }); } }
   ],
   /* 8 */ [
     { pose: 'point', act: async () => { } },
     { pose: 'point', act: async ctx => { lit($id('p8a')); if (!await ghost($('#parcours [data-p="soutien"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(900)) return; await ghost($('#pBank [data-w="walked"]'), ctx, { wait: 700 }); } },
     { pose: 'think', act: async ctx => { lit($id('p8b')); if (!await ghost($('#parcours [data-p="regulier"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(1200)) return; await ghost($id('pHint'), ctx, { wait: 700 }); } },
+    { pose: 'idle' },
     { pose: 'celebrate', act: async ctx => { lit($id('p8c')); if (!await ghost($('#parcours [data-p="defi"]'), ctx, { wait: 600 })) return; if (!await typeInto($id('pIn'), 'went', ctx, 4)) return; await ghost($id('pCheck'), ctx, { wait: 600 }); } }
   ],
   /* 9 Imager · Français */ [
@@ -2585,18 +2605,21 @@ const BEATS = [
     { pose: 'think' },
     { pose: 'point', act: async ctx => { await ghost($id('ppAux'), ctx, { click: false, wait: 1400 }); } },
     { pose: 'point', act: async ctx => { lit($id('frB')); if (!await ctx.sleep(1500)) return; await ghost($id('ppMove'), ctx, { wait: 800 }); } },
+    { pose: 'idle' },
     { pose: 'celebrate', act: async ctx => { lit($id('frC')); if (!await ghost($('#ppOpts [data-v="écrit"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2800)) return; await ghost($('#ppOpts [data-v="écrites"]'), ctx, { wait: 700 }); } }
   ],
   /* 10 Imager · Mathématiques */ [
     { pose: 'point', act: async () => { lit($id('mSteps')); } },
     { pose: 'think', act: async ctx => { await ghost($id('eqTrap'), ctx, { wait: 800 }); } },
     { pose: 'point', act: async ctx => { if (!await ghost($id('eqMinus'), ctx, { wait: 800 })) return; if (!await ctx.sleep(3800)) return; await ghost($id('eqDiv'), ctx, { wait: 700 }); } },
+    { pose: 'idle' },
     { pose: 'celebrate' }
   ],
   /* 11 Imager · Anglais */ [
     { pose: 'think' },
     { pose: 'point', act: async ctx => { lit($id('enB')); await ghost($('#enChips [data-k="y2015"]'), ctx, { wait: 800 }); } },
     { pose: 'point', act: async ctx => { lit($id('enC')); if (!await ghost($('#enChips [data-k="since"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(3500)) return; lit($id('enA')); } },
+    { pose: 'idle' },
     { pose: 'celebrate', act: async ctx => { if (!await ghost($('#enChips [data-k="ever"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(2200)) return; if (!await ghost($('#enOpts [data-v="worked"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(2600)) return; await ghost($('#enOpts [data-v="has worked"]'), ctx, { wait: 700 }); } }
   ],
   /* 12 Imager · Sciences */ [
@@ -2604,18 +2627,21 @@ const BEATS = [
     { pose: 'point', act: async ctx => { lit($id('euSa')); if (!await ghost($('#euLetters [data-s="1"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(7500)) return; await ghost($('#euLetters [data-s="2"]'), ctx, { wait: 600 }); } },
     { pose: 'think', act: async ctx => { lit($id('euSb')); if (!await ghost($('#euLetters [data-s="3"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(5500)) return; await ghost($('#euLetters [data-s="4"]'), ctx, { wait: 600 }); } },
     { pose: 'point', act: async ctx => { if (!await ghost($('#euLetters [data-s="5"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(5000)) return; await ghost($('#euLetters [data-s="6"]'), ctx, { wait: 600 }); } },
+    { pose: 'idle' },
     { pose: 'celebrate', act: async () => { lit($id('euSc')); } }
   ],
   /* 13 */ [
     { pose: 'point', act: async () => { lit($$('#ideas .idea')[0]); } },
     { pose: 'point', act: async ctx => { lit($$('#ideas .idea')[1]); if (!await ctx.sleep(3400)) return; lit($$('#ideas .idea')[2]); } },
     { pose: 'point', act: async ctx => { lit($$('#ideas .idea')[3]); if (!await ctx.sleep(3200)) return; lit($$('#ideas .idea')[4]); } },
+    { pose: 'idle' },
     { pose: 'think', act: async () => { lit($id('think9')); } }
   ],
   /* 13 Quelle IA? */ [
     { pose: 'point', act: async () => { lit($('#aiRow [data-ai="copilot"]')); } },
     { pose: 'point', act: async ctx => { if (!await litSeq($$('#aiRow .ai-card').slice(1), ctx, 700)) return; lit($id('ruleOk')); } },
     { pose: 'think', act: async () => { lit($id('ruleNo')); } },
+    { pose: 'idle' },
     { pose: 'celebrate', act: async ctx => { lit($id('aiHopWrap')); for (let k = 0; k < 3; k++) { if (!await ghost($id('aiHop'), ctx, { wait: 900 })) return; if (!await ctx.sleep(1800)) return; } } }
   ],
   /* 15 Cycle de création */ [
@@ -2623,12 +2649,14 @@ const BEATS = [
     { pose: 'point', act: async () => { lit($id('cyCard')); Cycle.set(0); } },
     { pose: 'point', act: async () => { await Cycle.step(Cycle.tok); } },
     { pose: 'think', act: async ctx => { await Cycle.step(Cycle.tok); if (!await ctx.sleep(5500)) return; await Cycle.step(Cycle.tok); if (!await ctx.sleep(1200)) return; await Cycle.step(Cycle.tok); } },
+    { pose: 'idle' },
     { pose: 'celebrate', act: async ctx => { lit($id('cyTip')); if (!await ctx.sleep(600)) return; await Cycle.tour(); } }
   ],
   /* 16 */ [
     { pose: 'point', act: async ctx => { await litSeq($$('#steps4 .s4'), ctx, 2300); } },
     { pose: 'think', act: async () => { lit($id('keep')); } },
     { pose: 'point', act: async ctx => { lit($id('starterCopy')); await ghost($id('starterCopy'), ctx, { click: false, wait: 1600 }); } },
+    { pose: 'idle' },
     { pose: 'celebrate', act: async () => { lit($id('final')); confetti($id('final')); } },
     { pose: 'wave', act: async ctx => { await Mascot.leave(ctx); } }
   ]
