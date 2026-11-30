@@ -33,6 +33,9 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.27** : durée recalculée : environ 20 minutes (de 16 à 25 selon la vitesse de la voix).
+- **v1.26** : trois trucs pour bien demander (« Pose-moi des questions », faire rédiger la demande par l'IA, dicter à voix haute).
+- **v1.25** : but de la présentation annoncé au début et repris à la fin (passer à l'action).
 - **v1.24** : Pixel fait la présentation en entier; Mathieu répond ensuite aux questions et guide la mise en application.
 - **v1.23** : participe passé : la règle et l'histoire sont expliquées avant le truc; pauses de réflexion plus longues aux moments d'observation.
 - **v1.22** : chaque exemple affiche la notion à l'étude et une consigne simple; molécules plus grandes.
