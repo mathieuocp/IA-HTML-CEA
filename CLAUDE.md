@@ -30,7 +30,7 @@ Lire aussi `SUIVI.md` (état du projet, historique, points en suspens) avant tou
 
 ## Architecture du code (dans `index.html`)
 
-- `CONTENU.narration` : un tableau par diapositive, une chaîne par phrase. Une phrase qui commence par `Puce : ` est dite par Puce (co-animatrice, coin inférieur gauche, autre voix).
+- `CONTENU.narration` : un tableau par diapositive, une chaîne par phrase. Une phrase qui commence par `Puce : ` est dite par Puce (co-animatrice : elle entre à côté de Pixel et parle dans la même carte, orangée; autre voix).
 - `BEATS` : script automatique, **une entrée par phrase**, dans le même ordre. Ajouter ou retirer une phrase exige d'ajouter ou de retirer l'entrée correspondante (une phrase de Puce : `{ pose: 'idle' }`).
 - `PAUSES` : pauses de réflexion `'diapositive:phrase': millisecondes` (indices à partir de 0). Décaler les clés si on insère une phrase avant.
 - `RESETS` : remise à zéro de chaque diapositive.
@@ -38,7 +38,7 @@ Lire aussi `SUIVI.md` (état du projet, historique, points en suspens) avant tou
 - Voix : Pixel prend la meilleure voix française (Antoine dans Edge); Puce préfère Thierry, puis Jean (`Voice.pickAlt`).
 - Curseur virtuel (`Cursor`, `point()`, `ghost()`, `typeInto()`) : désigne l'élément présenté. Chaque phrase de Puce doit faire bouger le curseur : dans son `act`, ou dans `PUCE_CURSEUR` pour les compléments hors exemples.
 - `Fit` : ajuste la taille du texte si une diapositive dépasse (fenêtres plus petites).
-- Fenêtres optionnelles (hors présentation principale) : guide Gmail (`#gModal`) et annexe Moodle (`#mModal`).
+- Fenêtres optionnelles (hors présentation principale) : guide Gmail et guide « Enregistrer et partager » (même fenêtre `#gModal`, données `GUIDE` et `GUIDE_SAVE`), annexe Moodle (`#mModal`), galerie d'exemples (`#xModal`, sections `.xslide`).
 
 ## Procédure à chaque modification
 

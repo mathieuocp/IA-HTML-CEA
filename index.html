@@ -389,6 +389,12 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
 .ai-card.here{border-color:var(--teal);background:var(--teal-soft)}
 .ai-file{position:absolute;top:.2rem;left:12%;transform:translateX(-50%);background:var(--dark);color:#fff;font-family:var(--font-mono);font-weight:700;font-size:.75rem;padding:.3rem .65rem;border-radius:.5rem;border:2px solid var(--teal);white-space:nowrap;transition:left .9s cubic-bezier(.3,1.3,.5,1);box-shadow:var(--shadow-card)}
 .guide-link{display:flex;justify-content:center}
+.xslide{display:none;flex-direction:column;gap:.6rem}
+.xslide.on{display:flex}
+.end-btns{display:flex;flex-wrap:wrap;gap:.4rem}
+.end-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:stretch}
+.end-row .think{display:flex;align-items:center;font-size:.88rem;text-align:left}
+.end-row .final{padding:.6rem .9rem}
 .hop{display:flex;gap:.6rem;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.85rem;color:var(--head);font-weight:600;border-radius:var(--radius-sm);padding:.2rem}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .rule{border-radius:var(--radius-md);padding:.45rem .9rem}
@@ -485,8 +491,8 @@ svg.cycle{width:100%;height:16rem;display:block}
 .duo{display:flex;justify-content:center;align-items:flex-end;flex-shrink:0}
 .duo .mascot{margin:0}
 /* Puce entre par la droite et se place à côté de Pixel, qui se tasse vers la gauche. */
-.mascot.puce{width:5.2rem;margin:0 -5.2rem 0 0;flex-shrink:0;opacity:0;transform:translateX(18rem);transition:margin 1.1s ease,transform 1.6s cubic-bezier(.45,0,.8,.6),opacity .3s 1.4s}
-.duo.with-puce .mascot.puce{margin:0 0 0 .5rem;opacity:1;transform:none;transition:margin 1.1s ease,transform 1.3s cubic-bezier(.25,.8,.35,1),opacity .2s}
+.mascot.puce{width:5.2rem;margin:0 -5.2rem 0 0;flex-shrink:0;opacity:0;transform:translateX(18rem);transition:margin .7s ease,transform 1s cubic-bezier(.45,0,.8,.6),opacity .25s .85s}
+.duo.with-puce .mascot.puce{margin:0 0 0 .5rem;opacity:1;transform:none;transition:margin .7s ease,transform .8s cubic-bezier(.25,.8,.35,1),opacity .2s}
 /* La carte de narration prend la couleur de Puce quand elle parle. */
 .bubble{transition:border-color .4s,background .4s}
 .bubble::before{transition:left .6s,background .4s,border-color .4s}
@@ -675,7 +681,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.61</span>
+      <span class="pill ver" title="Version de la présentation">v1.62</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -707,7 +713,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       <div class="file">📄 activite.html</div>
       <span class="bub b1">✅ Rétroaction</span><span class="bub b2">💡 Indications</span><span class="bub b3">🖐️ Manipulations</span><span class="bub b4">🧭 Parcours</span>
     </div>
-    <p class="hero-meta" id="heroMeta">🎯 Objectif : créer vos propres explications animées et activités interactives avec l'IA<br>⏱️ Une vingtaine de minutes · ensuite, questions et accompagnement avec Mathieu</p>
+    <p class="hero-meta" id="heroMeta">🎯 Objectif : créer vos propres explications animées et activités interactives avec l'IA<br>⏱️ Une quinzaine de minutes · ensuite, questions et accompagnement avec Mathieu</p>
     <p class="hero-hint">Touches : ← → pour naviguer · Espace pour pause ou reprise · F pour le plein écran</p>
   </div>
 </section>
@@ -767,7 +773,7 @@ svg.cycle{width:100%;height:16rem;display:block}
         <div class="fb" id="liveFb" aria-live="polite"></div>
       </div>
     </div>
-    <div class="perks rv" id="perks"><span>🔓 Format ouvert, non propriétaire</span><span>💻 S'ouvre sur tout ordinateur muni d'un navigateur web</span><span>✅ Rien à installer</span><span>☁️ S'enregistre dans OneDrive et s'envoie par Teams</span></div>
+    <div class="perks rv" id="perks"><span>🔓 Format ouvert, non propriétaire</span><span>💻 S'ouvre sur tout ordinateur muni d'un navigateur web</span><span>✅ Rien à installer</span><span>☁️ Se partage par OneDrive ou Teams (l'élève télécharge le fichier)</span></div>
     <div class="key-msg rv" id="selfHtml">🎬 D'ailleurs, la présentation que vous regardez est elle-même <b>une page HTML</b>, créée avec l'IA pour vous montrer ce que ce format permet.</div>
   </div>
 </section>
@@ -795,8 +801,6 @@ svg.cycle{width:100%;height:16rem;display:block}
       <div class="role you rv" id="roleYou"><span class="emo">👩‍🏫</span><div><b>Vous</b>Votre connaissance des élèves et de votre matière.</div></div>
       <div class="role ai rv" id="roleAi"><span class="emo">🤖</span><div><b>L'IA</b>Le code de la page, ajusté par simple conversation.</div></div>
     </div>
-    <div class="adapt-row"><div class="adapt rv" id="adapt4"><b>🎯 Vous pouvez même préciser à qui s'adresse votre création :</b><span>🧩 un élève avec une difficulté d'apprentissage précise</span><span>🌍 un élève arrivé d'un autre pays (adaptations culturelles et linguistiques)</span><span>📶 un niveau soutien, régulier ou défi</span></div>
-    <div class="adapt rv" id="trucs4"><b>💡 Trois conseils pour formuler de bonnes demandes :</b><span>❓ « Pose-moi des questions si tu en as besoin »</span><span>🤖 Demandez à l'IA de rédiger la demande</span><span>🎙️ Dictez votre demande à voix haute</span></div></div>
   </div>
 </section>
 
@@ -818,10 +822,10 @@ svg.cycle{width:100%;height:16rem;display:block}
   </div>
 </section>
 
-<!-- ================= 6 : EXEMPLE MATHS ================= -->
-<section class="slide" data-title="Exemple 1 : rétroaction et indications">
+<!-- ================= 6 : ACTIVITÉ 1 : MATHÉMATIQUES ================= -->
+<section class="slide" data-title="Activité 1 : rétroaction et indications">
   <div class="slide-header">
-    <span class="kicker">Exemple 1 · Mathématiques</span>
+    <span class="kicker">Activité interactive · Mathématiques</span>
     <h2 class="slide-title">Rétroaction et indications, une étape à la fois</h2>
   </div>
   <div class="slide-body">
@@ -854,10 +858,85 @@ svg.cycle{width:100%;height:16rem;display:block}
   </div>
 </section>
 
-<!-- ================= 7 : EXEMPLE SCIENCES (MOLÉCULES) ================= -->
-<section class="slide" data-title="Exemple 2 : voir les molécules">
+<!-- ================= 7 : ACTIVITÉ 2 : ANGLAIS, TROIS PARCOURS ================= -->
+<section class="slide" data-title="Activité 2 : un objectif, trois parcours">
   <div class="slide-header">
-    <span class="kicker">Exemple 2 · Sciences</span>
+    <span class="kicker">Activité interactive · Anglais</span>
+    <h2 class="slide-title">Un même objectif, trois parcours</h2>
+  </div>
+  <div class="slide-body">
+    <div class="demo-grid">
+      <div class="activity">
+        <div class="why"><span><b>📚 Notion :</b> le simple past, verbes réguliers et irréguliers (raconter au passé)</span><span><b>🛠️ Consigne :</b> Choisis ton parcours et écris le verbe au passé.</span></div>
+        <div class="parcours" id="parcours" role="group" aria-label="Choix du parcours">
+          <button class="chip" type="button" data-p="soutien" aria-pressed="false">🌱 Soutien</button>
+          <button class="chip" type="button" data-p="regulier" aria-pressed="true">🚶 Régulier</button>
+          <button class="chip" type="button" data-p="defi" aria-pressed="false">🚀 Défi</button>
+        </div>
+        <div class="lvl-desc" id="pDesc"></div>
+        <div class="problem" id="pQ"></div>
+        <div class="wordbank" id="pBank"></div>
+        <div class="controls">
+          <input class="num-in text-in" id="pIn" placeholder="your answer" aria-label="Votre réponse" autocomplete="off" spellcheck="false">
+          <button class="btn btn-teal" id="pCheck" type="button">Check</button>
+          <button class="btn btn-amber" id="pHint" type="button">💡 Hint</button>
+        </div>
+        <div class="hints"><div class="hint" id="pHintBox"></div></div>
+        <div class="fb" id="pFb" aria-live="polite"></div>
+      </div>
+      <div class="side">
+        <div class="side-card rv" id="p8a"><b>🌱 Soutien</b><br>Une banque de mots et un indice sont visibles dès le départ.</div>
+        <div class="side-card rv" id="p8b"><b>🚶 Régulier</b><br>L'élève répond seul; les indications s'affichent seulement au besoin.</div>
+        <div class="side-card rv" id="p8c"><b>🚀 Défi</b><br>Un verbe irrégulier, sans aide visible au départ.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8 : DOCUMENT 1 : FRANÇAIS ================= -->
+<section class="slide" data-title="Document 1 : le participe passé">
+  <div class="slide-header">
+    <span class="kicker">Document explicatif animé · Français</span>
+    <h2 class="slide-title">Le participe passé avec avoir : regarder en arrière</h2>
+  </div>
+  <div class="slide-body">
+    <div class="demo-grid">
+      <div class="activity">
+        <div class="why"><span><b>📚 Notion :</b> l'accord du participe passé employé avec avoir (savoir quand accorder)</span><span><b>🛠️ Consigne :</b> Déplace le CD (complément direct), observe, puis choisis la bonne réponse.</span></div>
+        <div class="truc">📖 <b>Règle :</b> avec avoir, le participe passé s'accorde avec le complément direct (qui? quoi?) seulement s'il est placé avant le verbe.<br>🧠 <b>Astuce :</b> imagine que le verbe avoir puisse regarder en arrière, vers les mots déjà écrits. S'il y voit le CD, le participe s'accorde avec lui. Retiens : avoir regarde en arrière.</div>
+        <div class="pp-stage" id="ppStage">
+          <svg class="pp-arc" aria-hidden="true"><defs><marker id="ppHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#F59E0B"/></marker></defs><path id="ppArcPath" d="M0 0" marker-end="url(#ppHead)"/></svg>
+          <div class="pp-row" id="ppRow">
+            <span class="tile" id="ppJe">J'</span>
+            <span class="tile aux" id="ppAux"><span class="eye" aria-hidden="true">👀</span>ai</span>
+            <span class="tile" id="ppPp">mangé<span class="ending">es</span></span>
+            <span class="tile cod" id="ppCod">les pommes<small>CD · fém. plur.</small></span>
+            <span class="tile que" id="ppQue">que</span>
+          </div>
+          <div class="pp-verdict" id="ppVerdict"></div>
+        </div>
+        <div class="controls"><button class="btn btn-teal" id="ppMove" type="button">🔀 Placer le CD avant</button></div>
+        <div class="quiz-row"><div class="problem" style="font-size:.9rem">✍️ Les lettres que tu as écrit___ sont magnifiques.</div>
+        <div class="opts" id="ppOpts">
+          <button class="opt" type="button" data-v="écrit">écrit</button>
+          <button class="opt" type="button" data-v="écrite">écrite</button>
+          <button class="opt" type="button" data-v="écrites">écrites</button>
+        </div></div>
+        <div class="fb" id="ppFb" aria-live="polite"></div>
+      </div>
+      <div class="side">
+        <div class="side-card rv" id="frA"><b>📖 La règle, puis l'astuce</b><br>D'abord la règle expliquée, ensuite une image pour la retenir : avoir regarde en arrière.</div>
+        <div class="side-card rv" id="frB"><b>👁️ La règle devient visible</b><br>Le CD se déplace, une flèche apparaît, la terminaison s'ajoute.</div>
+        <div class="side-card rv" id="frC"><b>✍️ Mettre l'astuce en pratique</b><br>Une nouvelle phrase pour vérifier la compréhension.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9 : DOCUMENT 2 : SCIENCES, MOLÉCULES ================= -->
+<section class="slide" data-title="Document 2 : voir les molécules">
+  <div class="slide-header">
+    <span class="kicker">Document explicatif animé · Sciences</span>
     <h2 class="slide-title">Changement physique ou chimique? Voir les molécules</h2>
   </div>
   <div class="slide-body">
@@ -899,264 +978,11 @@ svg.cycle{width:100%;height:16rem;display:block}
         <div class="side-card rv" id="l7c"><b>✍️ Une question pour vérifier</b><br>En cas d'erreur, un message invite l'élève à retourner observer les molécules.</div>
       </div>
     </div>
+    <div class="guide-link"><button class="btn btn-outline btn-sm" id="openGallery" type="button">🔎 Voir plus d'exemples, à explorer librement : balance, ligne du temps, NALDOM</button></div>
   </div>
 </section>
 
-<!-- ================= 8 : EXEMPLE ANGLAIS / PARCOURS ================= -->
-<section class="slide" data-title="Exemple 3 : un objectif, trois parcours">
-  <div class="slide-header">
-    <span class="kicker">Exemple 3 · Anglais</span>
-    <h2 class="slide-title">Un même objectif, trois parcours</h2>
-  </div>
-  <div class="slide-body">
-    <div class="demo-grid">
-      <div class="activity">
-        <div class="why"><span><b>📚 Notion :</b> le simple past, verbes réguliers et irréguliers (raconter au passé)</span><span><b>🛠️ Consigne :</b> Choisis ton parcours et écris le verbe au passé.</span></div>
-        <div class="parcours" id="parcours" role="group" aria-label="Choix du parcours">
-          <button class="chip" type="button" data-p="soutien" aria-pressed="false">🌱 Soutien</button>
-          <button class="chip" type="button" data-p="regulier" aria-pressed="true">🚶 Régulier</button>
-          <button class="chip" type="button" data-p="defi" aria-pressed="false">🚀 Défi</button>
-        </div>
-        <div class="lvl-desc" id="pDesc"></div>
-        <div class="problem" id="pQ"></div>
-        <div class="wordbank" id="pBank"></div>
-        <div class="controls">
-          <input class="num-in text-in" id="pIn" placeholder="your answer" aria-label="Votre réponse" autocomplete="off" spellcheck="false">
-          <button class="btn btn-teal" id="pCheck" type="button">Check</button>
-          <button class="btn btn-amber" id="pHint" type="button">💡 Hint</button>
-        </div>
-        <div class="hints"><div class="hint" id="pHintBox"></div></div>
-        <div class="fb" id="pFb" aria-live="polite"></div>
-      </div>
-      <div class="side">
-        <div class="side-card rv" id="p8a"><b>🌱 Soutien</b><br>Une banque de mots et un indice sont visibles dès le départ.</div>
-        <div class="side-card rv" id="p8b"><b>🚶 Régulier</b><br>L'élève répond seul; les indications s'affichent seulement au besoin.</div>
-        <div class="side-card rv" id="p8c"><b>🚀 Défi</b><br>Un verbe irrégulier, sans aide visible au départ.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 9 : IMAGER · FRANÇAIS ================= -->
-<section class="slide" data-title="Imager : le participe passé">
-  <div class="slide-header">
-    <span class="kicker">Imager la matière · Français</span>
-    <h2 class="slide-title">Le participe passé avec avoir : regarder en arrière</h2>
-  </div>
-  <div class="slide-body">
-    <div class="demo-grid">
-      <div class="activity">
-        <div class="why"><span><b>📚 Notion :</b> l'accord du participe passé employé avec avoir (savoir quand accorder)</span><span><b>🛠️ Consigne :</b> Déplace le CD (complément direct), observe, puis choisis la bonne réponse.</span></div>
-        <div class="truc">📖 <b>Règle :</b> avec avoir, le participe passé s'accorde avec le complément direct (qui? quoi?) seulement s'il est placé avant le verbe.<br>🧠 <b>Astuce :</b> imagine que le verbe avoir puisse regarder en arrière, vers les mots déjà écrits. S'il y voit le CD, le participe s'accorde avec lui. Retiens : avoir regarde en arrière.</div>
-        <div class="pp-stage" id="ppStage">
-          <svg class="pp-arc" aria-hidden="true"><defs><marker id="ppHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#F59E0B"/></marker></defs><path id="ppArcPath" d="M0 0" marker-end="url(#ppHead)"/></svg>
-          <div class="pp-row" id="ppRow">
-            <span class="tile" id="ppJe">J'</span>
-            <span class="tile aux" id="ppAux"><span class="eye" aria-hidden="true">👀</span>ai</span>
-            <span class="tile" id="ppPp">mangé<span class="ending">es</span></span>
-            <span class="tile cod" id="ppCod">les pommes<small>CD · fém. plur.</small></span>
-            <span class="tile que" id="ppQue">que</span>
-          </div>
-          <div class="pp-verdict" id="ppVerdict"></div>
-        </div>
-        <div class="controls"><button class="btn btn-teal" id="ppMove" type="button">🔀 Placer le CD avant</button></div>
-        <div class="quiz-row"><div class="problem" style="font-size:.9rem">✍️ Les lettres que tu as écrit___ sont magnifiques.</div>
-        <div class="opts" id="ppOpts">
-          <button class="opt" type="button" data-v="écrit">écrit</button>
-          <button class="opt" type="button" data-v="écrite">écrite</button>
-          <button class="opt" type="button" data-v="écrites">écrites</button>
-        </div></div>
-        <div class="fb" id="ppFb" aria-live="polite"></div>
-      </div>
-      <div class="side">
-        <div class="side-card rv" id="frA"><b>📖 La règle, puis l'astuce</b><br>D'abord la règle expliquée, ensuite une image pour la retenir : avoir regarde en arrière.</div>
-        <div class="side-card rv" id="frB"><b>👁️ La règle devient visible</b><br>Le CD se déplace, une flèche apparaît, la terminaison s'ajoute.</div>
-        <div class="side-card rv" id="frC"><b>✍️ Mettre l'astuce en pratique</b><br>Une nouvelle phrase pour vérifier la compréhension.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 10 : IMAGER · MATHÉMATIQUES ================= -->
-<section class="slide" data-title="Imager : l'équation-balance">
-  <div class="slide-header">
-    <span class="kicker">Imager la matière · Mathématiques</span>
-    <h2 class="slide-title">Résoudre une équation : garder la balance en équilibre</h2>
-  </div>
-  <div class="slide-body">
-    <div class="demo-grid">
-      <div class="activity">
-        <div class="why"><span><b>📚 Notion :</b> la résolution d'une équation (isoler x)</span><span><b>🛠️ Consigne :</b> Isole x en gardant la balance en équilibre.</span></div>
-        <div class="truc">⚖️ L'astuce : <b>l'équation est une balance.</b> Ce qu'on fait d'un côté, on le fait de l'autre, pour garder l'équilibre.</div>
-        <svg class="balance" id="balSvg" viewBox="0 0 400 235" role="img" aria-label="Balance : deux boîtes x et trois unités d'un côté, onze unités de l'autre">
-          <rect x="150" y="214" width="100" height="12" rx="5" fill="#062E52"/>
-          <path d="M200 72 L188 214 h24 Z" fill="#0B3E6B"/>
-          <g id="balL" stroke-linecap="round"><line x1="0" y1="0" x2="-60" y2="95" stroke="#44566A" stroke-width="2"/><line x1="0" y1="0" x2="60" y2="95" stroke="#44566A" stroke-width="2"/><g class="bal-items"></g><path d="M-66 95 h132 q-8 16 -24 16 h-84 q-16 0 -24 -16z" fill="#007B93"/></g>
-          <g id="balR" stroke-linecap="round"><line x1="0" y1="0" x2="-60" y2="95" stroke="#44566A" stroke-width="2"/><line x1="0" y1="0" x2="60" y2="95" stroke="#44566A" stroke-width="2"/><g class="bal-items"></g><path d="M-66 95 h132 q-8 16 -24 16 h-84 q-16 0 -24 -16z" fill="#007B93"/></g>
-          <line id="balBeam" x1="60" y1="70" x2="340" y2="70" stroke="#062E52" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="200" cy="70" r="9" fill="#F59E0B" stroke="#062E52" stroke-width="3"/>
-          <rect x="6" y="213" width="14" height="14" rx="3" fill="#062E52"/><text x="25" y="225" font-size="12" font-weight="700" fill="#44566A">= x</text>
-          <circle cx="66" cy="220" r="7" fill="#F59E0B" stroke="#7A3A06" stroke-width="1.5"/><text x="78" y="225" font-size="12" font-weight="700" fill="#44566A">= 1 unité</text>
-        </svg>
-        <div class="eq" id="eqTxt">2x + 3 = 11</div>
-        <div class="controls" style="justify-content:center">
-          <button class="btn btn-teal btn-sm" id="eqMinus" type="button">− 3 des deux côtés</button>
-          <button class="btn btn-teal btn-sm" id="eqDiv" type="button">÷ 2 des deux côtés</button>
-          <button class="btn btn-amber btn-sm" id="eqTrap" type="button">− 3 à gauche seulement</button>
-          <button class="btn btn-outline btn-sm" id="eqReset" type="button" aria-label="Recommencer">↺</button>
-          <button class="btn btn-primary btn-sm" id="eqDemo" type="button">▶ Démonstration pas à pas</button>
-        </div>
-                <div class="fb" id="balFb" aria-live="polite"></div>
-      </div>
-      <div class="side">
-        <div class="side-card rv" id="mSteps"><b>🪜 Démarche étape par étape</b>
-          <ol class="demarche" id="eqSteps">
-            <li><i>1</i><div><b>2x + 3 = 11</b><span>Départ : les deux plateaux pèsent autant. La balance est en équilibre.</span></div></li>
-            <li><i>2</i><div><b>2x + 3 − 3 = 11 − 3<br>2x = 8</b><span>On enlève 3 unités des deux côtés pour garder seulement les x à gauche.</span></div></li>
-            <li><i>3</i><div><b>2x ÷ 2 = 8 ÷ 2<br>x = 4</b><span>On partage chaque côté en 2 pour trouver la valeur d'une seule boîte x.</span></div></li>
-            <li><i>4</i><div><b>2 × 4 + 3 = 11 ✔</b><span>Vérification : on remplace x par 4 dans l'équation de départ. Les deux côtés sont égaux.</span></div></li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 11 : IMAGER · ANGLAIS ================= -->
-<section class="slide" data-title="Imager : le pont du temps">
-  <div class="slide-header">
-    <span class="kicker">Imager la matière · Anglais</span>
-    <h2 class="slide-title">Simple past ou present perfect? Le pont du temps</h2>
-  </div>
-  <div class="slide-body">
-    <div class="demo-grid">
-      <div class="activity">
-        <div class="why"><span><b>📚 Notion :</b> simple past ou present perfect (choisir le bon temps)</span><span><b>🛠️ Consigne :</b> Choisis un repère de temps, observe, puis réponds.</span></div>
-        <div class="truc">🌉 L'astuce : <b>le present perfect est un pont</b> entre le passé et maintenant.</div>
-        <div class="en-chips" id="enChips" role="group" aria-label="Repères de temps">
-          <button class="chip" type="button" data-k="yesterday" aria-pressed="false">yesterday</button>
-          <button class="chip" type="button" data-k="y2015" aria-pressed="false">in 2015</button>
-          <button class="chip" type="button" data-k="since" aria-pressed="false">since 2015</button>
-          <button class="chip" type="button" data-k="for3" aria-pressed="false">for three years</button>
-          <button class="chip" type="button" data-k="ever" aria-pressed="false">ever</button>
-        </div>
-        <div class="tl" aria-hidden="true">
-          <div class="tl-line"></div>
-          <span class="tl-end" style="left:4%">PAST</span>
-          <div class="tl-now">NOW</div>
-          <div class="tl-bar" id="tlBar"></div>
-          <span class="tl-dot" id="tlD0"></span><span class="tl-dot" id="tlD1"></span><span class="tl-dot" id="tlD2"></span>
-          <span class="tl-tag" id="tlTag"></span>
-          <span class="tl-cut" id="tlCut">✂️<small>terminé</small></span>
-        </div>
-        <div class="problem en-sent" id="enSent"></div>
-        <div class="en-rule" id="enRule"></div>
-        <div class="quiz-row"><div class="problem" style="font-size:.9rem">✍️ She ______ (work) here since 2019.</div>
-        <div class="opts" id="enOpts">
-          <button class="opt" type="button" data-v="worked">worked</button>
-          <button class="opt" type="button" data-v="has worked">has worked</button>
-        </div></div>
-        <div class="fb" id="enFb" aria-live="polite"></div>
-      </div>
-      <div class="side">
-        <div class="side-card rv" id="enA"><b>🌉 Une astuce pour retenir</b><br>Le present perfect est un pont entre le passé et maintenant.</div>
-        <div class="side-card rv" id="enB"><b>📏 Le temps devient visible</b><br>Chaque repère se place sur la ligne : terminé, ou relié au présent.</div>
-        <div class="side-card rv" id="enC"><b>🔄 La phrase se transforme</b><br>Le verbe change selon le repère de temps choisi.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 12 : IMAGER · SCIENCES ================= -->
-<section class="slide" data-title="Imager : NALDOM">
-  <div class="slide-header">
-    <span class="kicker">Imager la matière · Sciences</span>
-    <h2 class="slide-title">L'eutrophisation d'un lac : retenir NALDOM</h2>
-  </div>
-  <div class="slide-body">
-    <div class="demo-grid">
-      <div class="activity">
-        <div class="why"><span><b>📚 Notion :</b> l'eutrophisation d'un lac (les étapes, dans l'ordre)</span><span><b>🛠️ Consigne :</b> Clique sur chaque lettre, de N à M, et observe le lac.</span></div>
-        <svg class="lake" id="euSvg" viewBox="-90 0 545 200" role="img" aria-label="Coupe d'un lac qui se transforme selon les étapes de l'eutrophisation">
-          <circle cx="305" cy="28" r="15" fill="#F59E0B"/>
-          <path d="M-90 58 L104 58 L160 186 L-90 186 Z" fill="#9CC57C"/>
-          <text x="-40" y="50" font-size="22">🚜</text><text x="30" y="50" font-size="20">🏠</text>
-          <text x="-30" y="76" font-size="10" font-weight="700" fill="#3D5A1E">engrais · eaux usées</text>
-          <path id="euWater" d="M106 68 L455 68 L455 186 L158 186 Z" fill="#6FB8DE"/>
-          <rect x="-90" y="186" width="545" height="14" fill="#8B6B3E"/>
-          <g id="euPlants" fill="none" stroke="#2F855A" stroke-width="4" stroke-linecap="round">
-            <path d="M205 186 q-8 -18 0 -36 q8 -16 0 -30"/><path d="M222 186 q7 -16 0 -30 q-7 -14 0 -24"/><path d="M318 186 q-8 -18 0 -38 q8 -16 0 -30"/><path d="M338 186 q7 -14 0 -28"/><path d="M392 186 q-8 -18 0 -36 q8 -16 0 -28"/><path d="M430 186 q7 -16 0 -32"/>
-          </g>
-          <rect id="euDead" x="160" y="177" width="295" height="9" fill="#6B4F2A"/>
-          <g id="euBact" fill="#7C3AED">
-            <circle class="bact" cx="185" cy="173" r="2.6"/><circle class="bact" cx="228" cy="171" r="2.6" style="animation-delay:.3s"/><circle class="bact" cx="262" cy="174" r="2.6" style="animation-delay:.6s"/><circle class="bact" cx="300" cy="171" r="2.6" style="animation-delay:.2s"/><circle class="bact" cx="338" cy="173" r="2.6" style="animation-delay:.5s"/><circle class="bact" cx="380" cy="171" r="2.6" style="animation-delay:.1s"/><circle class="bact" cx="425" cy="173" r="2.6" style="animation-delay:.4s"/>
-          </g>
-          <g font-size="18">
-            <text class="fish" x="196" y="128">🐟</text><text class="fish" x="258" y="148" style="animation-delay:.8s">🐟</text><text class="fish" x="300" y="112" style="animation-delay:1.4s">🐟</text><text class="fish" x="390" y="135" style="animation-delay:.4s">🐟</text>
-          </g>
-          <g fill="#FFFFFF" opacity=".85">
-            <circle class="bub" cx="215" cy="176" r="3.5"/><circle class="bub" cx="240" cy="178" r="3" style="animation-delay:.5s"/><circle class="bub" cx="275" cy="176" r="3.5" style="animation-delay:1.1s"/><circle class="bub" cx="292" cy="178" r="3" style="animation-delay:1.6s"/><circle class="bub" cx="325" cy="176" r="3.5" style="animation-delay:.8s"/><circle class="bub" cx="345" cy="178" r="3" style="animation-delay:2s"/><circle class="bub" cx="405" cy="176" r="3.5" style="animation-delay:1.3s"/><circle class="bub" cx="438" cy="178" r="3" style="animation-delay:.3s"/>
-          </g>
-          <g id="euRaysLong" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round">
-            <line x1="305" y1="28" x2="235" y2="160"/><line x1="305" y1="28" x2="272" y2="170"/><line x1="305" y1="28" x2="318" y2="165"/>
-          </g>
-          <g id="euRaysShort" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round">
-            <line x1="305" y1="28" x2="284" y2="68"/><line x1="305" y1="28" x2="296" y2="68"/><line x1="305" y1="28" x2="309" y2="68"/>
-          </g>
-          <g id="euAlgae" fill="#3F9B4A">
-            <rect x="106" y="66" width="349" height="8" rx="3"/><ellipse cx="140" cy="70" rx="16" ry="6"/><ellipse cx="190" cy="71" rx="20" ry="6"/><ellipse cx="245" cy="70" rx="18" ry="6"/><ellipse cx="300" cy="71" rx="22" ry="6"/><ellipse cx="345" cy="70" rx="16" ry="6"/><ellipse cx="392" cy="71" rx="20" ry="6"/><ellipse cx="438" cy="70" rx="17" ry="6"/>
-          </g>
-          <g id="euNut">
-            <circle class="nut" cx="28" cy="58" r="3.2" fill="#B45309"/><circle class="nut" cx="46" cy="60" r="3.2" fill="#7C3AED" style="animation-delay:.6s"/><circle class="nut" cx="66" cy="58" r="3.2" fill="#B45309" style="animation-delay:1.2s"/><circle class="nut" cx="38" cy="62" r="3.2" fill="#7C3AED" style="animation-delay:1.8s"/><circle class="nut" cx="82" cy="60" r="3.2" fill="#B45309" style="animation-delay:2.4s"/>
-          </g>
-          <text id="euZone" x="300" y="166" text-anchor="middle" font-size="12" font-weight="900" fill="#B45309">ZONE MORTE</text>
-        </svg>
-        <div class="naldom" id="euLetters">
-          <button type="button" data-s="1"><b>N</b><small>Nutriments</small></button>
-          <button type="button" data-s="2"><b>A</b><small>Algues</small></button>
-          <button type="button" data-s="3"><b>L</b><small>Lumière</small></button>
-          <button type="button" data-s="4"><b>D</b><small>Décomposition</small></button>
-          <button type="button" data-s="5"><b>O</b><small>Oxygène</small></button>
-          <button type="button" data-s="6"><b>M</b><small>Mort</small></button>
-        </div>
-        <div class="problem" id="euCap" style="font-size:.88rem;min-height:3.1rem"></div>
-        <div class="n-row">
-          <div class="o2">O₂ dans l'eau<div class="o2-track"><div class="o2-fill" id="euO2"></div></div><span id="euO2v">élevé</span></div>
-          <div class="controls">
-            <button class="btn btn-outline btn-sm" id="euPrev" type="button" aria-label="Étape précédente">◀</button>
-            <button class="btn btn-teal btn-sm" id="euNext" type="button" aria-label="Étape suivante">▶</button>
-            <button class="btn btn-outline btn-sm" id="euReset" type="button" aria-label="Revenir au lac en santé">↺</button>
-          </div>
-        </div>
-      </div>
-      <div class="side">
-        <div class="side-card rv" id="euSa"><b>🔤 Un acronyme pour retenir</b><br>NALDOM : six lettres, six étapes, dans le bon ordre.</div>
-        <div class="side-card rv" id="euSb"><b>🎞️ Le lac se transforme</b><br>À chaque lettre, l'élève voit l'effet de l'étape sur le lac.</div>
-        <div class="side-card rv" id="euSc"><b>🔗 Des liens de cause à effet</b><br>Chaque étape entraîne la suivante : l'élève comprend le pourquoi, pas seulement le quoi.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 13 : IDÉES ================= -->
-<section class="slide" data-title="Des idées pour chaque matière">
-  <div class="slide-header">
-    <span class="kicker">Pour toutes les matières</span>
-    <h2 class="slide-title">Des idées pour chaque matière</h2>
-  </div>
-  <div class="slide-body">
-    <div class="ideas" id="ideas">
-      <div class="idea rv"><span class="emo">🔢</span><h3>Mathématiques</h3><p>Problèmes de la vie courante, avec des indications étape par étape.</p></div>
-      <div class="idea rv"><span class="emo">📖</span><h3>Français</h3><p>Accords et homophones avec rétroaction immédiate; texte à remettre en ordre.</p></div>
-      <div class="idea rv"><span class="emo">🇬🇧</span><h3>Anglais</h3><p>Vocabulaire et dialogues à associer, avec lecture à voix haute.</p></div>
-      <div class="idea rv"><span class="emo">🔬</span><h3>Sciences</h3><p>Laboratoire virtuel : on fait varier une donnée et on observe.</p></div>
-      <div class="idea rv"><span class="emo">🧰</span><h3>Cours optionnels</h3><p>Mises en situation : budget, curriculum vitæ, entrevue d'emploi.</p></div>
-    </div>
-    <div class="think rv" id="think9">🤔 Repensez à la notion difficile choisie au début. Image, animation, jeu-questionnaire, manipulation : quel format aiderait le plus votre élève? C'est votre point de départ.</div>
-  </div>
-</section>
-
-<!-- ================= 13 : QUELLE IA? ================= -->
+<!-- ================= 10 : QUELLE IA? ================= -->
 <section class="slide" data-title="Quelle IA utiliser?">
   <div class="slide-header">
     <span class="kicker">Sans parti pris</span>
@@ -1193,12 +1019,11 @@ svg.cycle{width:100%;height:16rem;display:block}
   </div>
 </section>
 
-<!-- ================= 15 : CYCLE DE CRÉATION ================= -->
-<section class="slide" data-title="Créer, tester, améliorer">
+<!-- ================= 11 : CRÉER, TESTER, PARTAGER ================= -->
+<section class="slide" data-title="Créer, tester, partager">
   <div class="slide-header">
-    <span class="kicker">Le cycle de création</span>
-    <h2 class="slide-title">Créer, tester, améliorer : une version à la fois</h2>
-    <p class="slide-lead">Une page HTML se construit en quelques allers-retours avec l'IA. Chaque tour donne une nouvelle version, un peu meilleure.</p>
+    <span class="kicker">À vous de jouer</span>
+    <h2 class="slide-title">Créer, tester, partager : une version à la fois</h2>
   </div>
   <div class="slide-body">
     <div class="demo-grid">
@@ -1221,41 +1046,21 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
       <div class="side">
         <div class="side-card rv" id="cyCard"><b id="cyTitle"></b><ol class="cy-list" id="cyList"></ol></div>
-        <div class="truc rv" id="cyTip">🗂️ Gardez chaque version : activite-v1.html, activite-v2.html, activite-v3.html… Vous pourrez toujours revenir à une version précédente.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 16 : POUR COMMENCER ================= -->
-<section class="slide" data-title="Pour commencer">
-  <div class="slide-header">
-    <span class="kicker">À vous de jouer</span>
-    <h2 class="slide-title">Pour commencer : quatre petits pas</h2>
-  </div>
-  <div class="slide-body">
-    <div class="start">
-      <div class="steps4" id="steps4">
-        <div class="s4 rv"><i>1</i>Décrivez à l'IA la notion, le besoin et le profil de votre élève.</div>
-        <div class="s4 rv"><i>2</i>Sauvegardez le code reçu dans un fichier « .html ».</div>
-        <div class="s4 rv"><i>3</i>Ouvrez-le, testez-le, ajustez-le en conversation.</div>
-        <div class="s4 rv"><i>4</i>Enregistrez-le dans OneDrive et partagez-le par Teams.</div>
-      </div>
-      <div class="start-side">
-        <div class="keep rv" id="keep">
-          <h3>🛡️ À garder en tête</h3>
-          <ul><li>✔ Vérifiez toujours le contenu et les réponses.</li><li>✔ N'inscrivez aucun renseignement personnel.</li><li>✔ Respectez les droits d'auteur en tout temps.</li><li>✔ Indiquez à l'élève pourquoi et comment faire chaque activité.</li><li>✔ L'expertise pédagogique, c'est vous.</li></ul>
+        <div class="end-btns">
+          <button class="btn btn-teal btn-sm rv" id="starterCopy" type="button">📋 Copier le modèle de demande</button>
+          <button class="btn btn-outline btn-sm rv" id="openSave" type="button">💾 Guide : enregistrer et partager</button>
+          <button class="btn btn-outline btn-sm" id="openMoodle" type="button">🎓 Annexe : vos pages dans Moodle</button>
         </div>
-        <button class="btn btn-teal rv" id="starterCopy" type="button">📋 Copier un modèle de demande</button>
-        <button class="btn btn-outline btn-sm" id="openMoodle" type="button">🎓 Annexe : vos pages HTML dans Moodle</button>
-        <div class="note" style="text-align:left">💡 Astuces : faites rédiger la demande par l'IA, ou dictez-la à voix haute. Et ajoutez « Pose-moi des questions ».</div>
+        <div class="truc rv" id="shareTip">📤 <b>Partage :</b> déposez le fichier dans OneDrive ou Teams. L'élève le télécharge, puis l'ouvre dans son navigateur. La page n'enregistre pas ses résultats et ne vous les transmet pas.</div>
       </div>
     </div>
-    <div class="final rv" id="final">
-      <b>Commencez petit : une notion, une page.</b>
-      <span>Avec bienveillance, pour vos élèves… et pour vous.</span>
-      <span>🙋 Place aux questions et à la mise en application avec Mathieu.</span>
-      <button class="btn btn-outline btn-sm" id="restartBtn" type="button">↺ Revoir la présentation</button>
+    <div class="end-row">
+      <div class="think rv" id="thinkEnd">🤔 Repensez à la notion difficile choisie au début. Image, animation, jeu-questionnaire, manipulation : quel format aiderait le plus votre élève? C'est votre point de départ.</div>
+      <div class="final rv" id="final">
+        <b>Commencez petit : une notion, une page.</b>
+        <span>L'expertise pédagogique, c'est vous. 🙋 Place aux questions et à la mise en application avec Mathieu.</span>
+        <button class="btn btn-outline btn-sm" id="restartBtn" type="button">↺ Revoir la présentation</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1336,19 +1141,183 @@ svg.cycle{width:100%;height:16rem;display:block}
     <div id="drawerList"></div>
   </aside>
 </div>
+<div class="modal-bg" id="xModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="xModalTitle">
+    <div class="modal-head"><span class="kicker" id="xModalTitle">Plus d'exemples, à explorer librement</span><button class="icon-btn" id="xClose" type="button" aria-label="Fermer la galerie">✕ Fermer</button></div>
+    <div class="m-tabs" id="xTabs" role="group" aria-label="Exemples">
+      <button class="chip" type="button" data-x="0" aria-pressed="true">⚖️ Mathématiques : l'équation-balance</button>
+      <button class="chip" type="button" data-x="1" aria-pressed="false">🌉 Anglais : le pont du temps</button>
+      <button class="chip" type="button" data-x="2" aria-pressed="false">🔤 Sciences : NALDOM</button>
+    </div>
+<section class="xslide" data-title="Imager : l'équation-balance">
+  <div class="slide-header">
+    <span class="kicker">Document explicatif animé · Mathématiques</span>
+    <h2 class="slide-title">Résoudre une équation : garder la balance en équilibre</h2>
+  </div>
+  <div class="slide-body">
+    <div class="demo-grid">
+      <div class="activity">
+        <div class="why"><span><b>📚 Notion :</b> la résolution d'une équation (isoler x)</span><span><b>🛠️ Consigne :</b> Isole x en gardant la balance en équilibre.</span></div>
+        <div class="truc">⚖️ L'astuce : <b>l'équation est une balance.</b> Ce qu'on fait d'un côté, on le fait de l'autre, pour garder l'équilibre.</div>
+        <svg class="balance" id="balSvg" viewBox="0 0 400 235" role="img" aria-label="Balance : deux boîtes x et trois unités d'un côté, onze unités de l'autre">
+          <rect x="150" y="214" width="100" height="12" rx="5" fill="#062E52"/>
+          <path d="M200 72 L188 214 h24 Z" fill="#0B3E6B"/>
+          <g id="balL" stroke-linecap="round"><line x1="0" y1="0" x2="-60" y2="95" stroke="#44566A" stroke-width="2"/><line x1="0" y1="0" x2="60" y2="95" stroke="#44566A" stroke-width="2"/><g class="bal-items"></g><path d="M-66 95 h132 q-8 16 -24 16 h-84 q-16 0 -24 -16z" fill="#007B93"/></g>
+          <g id="balR" stroke-linecap="round"><line x1="0" y1="0" x2="-60" y2="95" stroke="#44566A" stroke-width="2"/><line x1="0" y1="0" x2="60" y2="95" stroke="#44566A" stroke-width="2"/><g class="bal-items"></g><path d="M-66 95 h132 q-8 16 -24 16 h-84 q-16 0 -24 -16z" fill="#007B93"/></g>
+          <line id="balBeam" x1="60" y1="70" x2="340" y2="70" stroke="#062E52" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="200" cy="70" r="9" fill="#F59E0B" stroke="#062E52" stroke-width="3"/>
+          <rect x="6" y="213" width="14" height="14" rx="3" fill="#062E52"/><text x="25" y="225" font-size="12" font-weight="700" fill="#44566A">= x</text>
+          <circle cx="66" cy="220" r="7" fill="#F59E0B" stroke="#7A3A06" stroke-width="1.5"/><text x="78" y="225" font-size="12" font-weight="700" fill="#44566A">= 1 unité</text>
+        </svg>
+        <div class="eq" id="eqTxt">2x + 3 = 11</div>
+        <div class="controls" style="justify-content:center">
+          <button class="btn btn-teal btn-sm" id="eqMinus" type="button">− 3 des deux côtés</button>
+          <button class="btn btn-teal btn-sm" id="eqDiv" type="button">÷ 2 des deux côtés</button>
+          <button class="btn btn-amber btn-sm" id="eqTrap" type="button">− 3 à gauche seulement</button>
+          <button class="btn btn-outline btn-sm" id="eqReset" type="button" aria-label="Recommencer">↺</button>
+          <button class="btn btn-primary btn-sm" id="eqDemo" type="button">▶ Démonstration pas à pas</button>
+        </div>
+                <div class="fb" id="balFb" aria-live="polite"></div>
+      </div>
+      <div class="side">
+        <div class="side-card rv" id="mSteps"><b>🪜 Démarche étape par étape</b>
+          <ol class="demarche" id="eqSteps">
+            <li><i>1</i><div><b>2x + 3 = 11</b><span>Départ : les deux plateaux pèsent autant. La balance est en équilibre.</span></div></li>
+            <li><i>2</i><div><b>2x + 3 − 3 = 11 − 3<br>2x = 8</b><span>On enlève 3 unités des deux côtés pour garder seulement les x à gauche.</span></div></li>
+            <li><i>3</i><div><b>2x ÷ 2 = 8 ÷ 2<br>x = 4</b><span>On partage chaque côté en 2 pour trouver la valeur d'une seule boîte x.</span></div></li>
+            <li><i>4</i><div><b>2 × 4 + 3 = 11 ✔</b><span>Vérification : on remplace x par 4 dans l'équation de départ. Les deux côtés sont égaux.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="xslide" data-title="Imager : le pont du temps">
+  <div class="slide-header">
+    <span class="kicker">Document explicatif animé · Anglais</span>
+    <h2 class="slide-title">Simple past ou present perfect? Le pont du temps</h2>
+  </div>
+  <div class="slide-body">
+    <div class="demo-grid">
+      <div class="activity">
+        <div class="why"><span><b>📚 Notion :</b> simple past ou present perfect (choisir le bon temps)</span><span><b>🛠️ Consigne :</b> Choisis un repère de temps, observe, puis réponds.</span></div>
+        <div class="truc">🌉 L'astuce : <b>le present perfect est un pont</b> entre le passé et maintenant.</div>
+        <div class="en-chips" id="enChips" role="group" aria-label="Repères de temps">
+          <button class="chip" type="button" data-k="yesterday" aria-pressed="false">yesterday</button>
+          <button class="chip" type="button" data-k="y2015" aria-pressed="false">in 2015</button>
+          <button class="chip" type="button" data-k="since" aria-pressed="false">since 2015</button>
+          <button class="chip" type="button" data-k="for3" aria-pressed="false">for three years</button>
+          <button class="chip" type="button" data-k="ever" aria-pressed="false">ever</button>
+        </div>
+        <div class="tl" aria-hidden="true">
+          <div class="tl-line"></div>
+          <span class="tl-end" style="left:4%">PAST</span>
+          <div class="tl-now">NOW</div>
+          <div class="tl-bar" id="tlBar"></div>
+          <span class="tl-dot" id="tlD0"></span><span class="tl-dot" id="tlD1"></span><span class="tl-dot" id="tlD2"></span>
+          <span class="tl-tag" id="tlTag"></span>
+          <span class="tl-cut" id="tlCut">✂️<small>terminé</small></span>
+        </div>
+        <div class="problem en-sent" id="enSent"></div>
+        <div class="en-rule" id="enRule"></div>
+        <div class="quiz-row"><div class="problem" style="font-size:.9rem">✍️ She ______ (work) here since 2019.</div>
+        <div class="opts" id="enOpts">
+          <button class="opt" type="button" data-v="worked">worked</button>
+          <button class="opt" type="button" data-v="has worked">has worked</button>
+        </div></div>
+        <div class="fb" id="enFb" aria-live="polite"></div>
+      </div>
+      <div class="side">
+        <div class="side-card rv" id="enA"><b>🌉 Une astuce pour retenir</b><br>Le present perfect est un pont entre le passé et maintenant.</div>
+        <div class="side-card rv" id="enB"><b>📏 Le temps devient visible</b><br>Chaque repère se place sur la ligne : terminé, ou relié au présent.</div>
+        <div class="side-card rv" id="enC"><b>🔄 La phrase se transforme</b><br>Le verbe change selon le repère de temps choisi.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="xslide" data-title="Imager : NALDOM">
+  <div class="slide-header">
+    <span class="kicker">Document explicatif animé · Sciences</span>
+    <h2 class="slide-title">L'eutrophisation d'un lac : retenir NALDOM</h2>
+  </div>
+  <div class="slide-body">
+    <div class="demo-grid">
+      <div class="activity">
+        <div class="why"><span><b>📚 Notion :</b> l'eutrophisation d'un lac (les étapes, dans l'ordre)</span><span><b>🛠️ Consigne :</b> Clique sur chaque lettre, de N à M, et observe le lac.</span></div>
+        <svg class="lake" id="euSvg" viewBox="-90 0 545 200" role="img" aria-label="Coupe d'un lac qui se transforme selon les étapes de l'eutrophisation">
+          <circle cx="305" cy="28" r="15" fill="#F59E0B"/>
+          <path d="M-90 58 L104 58 L160 186 L-90 186 Z" fill="#9CC57C"/>
+          <text x="-40" y="50" font-size="22">🚜</text><text x="30" y="50" font-size="20">🏠</text>
+          <text x="-30" y="76" font-size="10" font-weight="700" fill="#3D5A1E">engrais · eaux usées</text>
+          <path id="euWater" d="M106 68 L455 68 L455 186 L158 186 Z" fill="#6FB8DE"/>
+          <rect x="-90" y="186" width="545" height="14" fill="#8B6B3E"/>
+          <g id="euPlants" fill="none" stroke="#2F855A" stroke-width="4" stroke-linecap="round">
+            <path d="M205 186 q-8 -18 0 -36 q8 -16 0 -30"/><path d="M222 186 q7 -16 0 -30 q-7 -14 0 -24"/><path d="M318 186 q-8 -18 0 -38 q8 -16 0 -30"/><path d="M338 186 q7 -14 0 -28"/><path d="M392 186 q-8 -18 0 -36 q8 -16 0 -28"/><path d="M430 186 q7 -16 0 -32"/>
+          </g>
+          <rect id="euDead" x="160" y="177" width="295" height="9" fill="#6B4F2A"/>
+          <g id="euBact" fill="#7C3AED">
+            <circle class="bact" cx="185" cy="173" r="2.6"/><circle class="bact" cx="228" cy="171" r="2.6" style="animation-delay:.3s"/><circle class="bact" cx="262" cy="174" r="2.6" style="animation-delay:.6s"/><circle class="bact" cx="300" cy="171" r="2.6" style="animation-delay:.2s"/><circle class="bact" cx="338" cy="173" r="2.6" style="animation-delay:.5s"/><circle class="bact" cx="380" cy="171" r="2.6" style="animation-delay:.1s"/><circle class="bact" cx="425" cy="173" r="2.6" style="animation-delay:.4s"/>
+          </g>
+          <g font-size="18">
+            <text class="fish" x="196" y="128">🐟</text><text class="fish" x="258" y="148" style="animation-delay:.8s">🐟</text><text class="fish" x="300" y="112" style="animation-delay:1.4s">🐟</text><text class="fish" x="390" y="135" style="animation-delay:.4s">🐟</text>
+          </g>
+          <g fill="#FFFFFF" opacity=".85">
+            <circle class="bub" cx="215" cy="176" r="3.5"/><circle class="bub" cx="240" cy="178" r="3" style="animation-delay:.5s"/><circle class="bub" cx="275" cy="176" r="3.5" style="animation-delay:1.1s"/><circle class="bub" cx="292" cy="178" r="3" style="animation-delay:1.6s"/><circle class="bub" cx="325" cy="176" r="3.5" style="animation-delay:.8s"/><circle class="bub" cx="345" cy="178" r="3" style="animation-delay:2s"/><circle class="bub" cx="405" cy="176" r="3.5" style="animation-delay:1.3s"/><circle class="bub" cx="438" cy="178" r="3" style="animation-delay:.3s"/>
+          </g>
+          <g id="euRaysLong" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round">
+            <line x1="305" y1="28" x2="235" y2="160"/><line x1="305" y1="28" x2="272" y2="170"/><line x1="305" y1="28" x2="318" y2="165"/>
+          </g>
+          <g id="euRaysShort" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round">
+            <line x1="305" y1="28" x2="284" y2="68"/><line x1="305" y1="28" x2="296" y2="68"/><line x1="305" y1="28" x2="309" y2="68"/>
+          </g>
+          <g id="euAlgae" fill="#3F9B4A">
+            <rect x="106" y="66" width="349" height="8" rx="3"/><ellipse cx="140" cy="70" rx="16" ry="6"/><ellipse cx="190" cy="71" rx="20" ry="6"/><ellipse cx="245" cy="70" rx="18" ry="6"/><ellipse cx="300" cy="71" rx="22" ry="6"/><ellipse cx="345" cy="70" rx="16" ry="6"/><ellipse cx="392" cy="71" rx="20" ry="6"/><ellipse cx="438" cy="70" rx="17" ry="6"/>
+          </g>
+          <g id="euNut">
+            <circle class="nut" cx="28" cy="58" r="3.2" fill="#B45309"/><circle class="nut" cx="46" cy="60" r="3.2" fill="#7C3AED" style="animation-delay:.6s"/><circle class="nut" cx="66" cy="58" r="3.2" fill="#B45309" style="animation-delay:1.2s"/><circle class="nut" cx="38" cy="62" r="3.2" fill="#7C3AED" style="animation-delay:1.8s"/><circle class="nut" cx="82" cy="60" r="3.2" fill="#B45309" style="animation-delay:2.4s"/>
+          </g>
+          <text id="euZone" x="300" y="166" text-anchor="middle" font-size="12" font-weight="900" fill="#B45309">ZONE MORTE</text>
+        </svg>
+        <div class="naldom" id="euLetters">
+          <button type="button" data-s="1"><b>N</b><small>Nutriments</small></button>
+          <button type="button" data-s="2"><b>A</b><small>Algues</small></button>
+          <button type="button" data-s="3"><b>L</b><small>Lumière</small></button>
+          <button type="button" data-s="4"><b>D</b><small>Décomposition</small></button>
+          <button type="button" data-s="5"><b>O</b><small>Oxygène</small></button>
+          <button type="button" data-s="6"><b>M</b><small>Mort</small></button>
+        </div>
+        <div class="problem" id="euCap" style="font-size:.88rem;min-height:3.1rem"></div>
+        <div class="n-row">
+          <div class="o2">O₂ dans l'eau<div class="o2-track"><div class="o2-fill" id="euO2"></div></div><span id="euO2v">élevé</span></div>
+          <div class="controls">
+            <button class="btn btn-outline btn-sm" id="euPrev" type="button" aria-label="Étape précédente">◀</button>
+            <button class="btn btn-teal btn-sm" id="euNext" type="button" aria-label="Étape suivante">▶</button>
+            <button class="btn btn-outline btn-sm" id="euReset" type="button" aria-label="Revenir au lac en santé">↺</button>
+          </div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="side-card rv" id="euSa"><b>🔤 Un acronyme pour retenir</b><br>NALDOM : six lettres, six étapes, dans le bon ordre.</div>
+        <div class="side-card rv" id="euSb"><b>🎞️ Le lac se transforme</b><br>À chaque lettre, l'élève voit l'effet de l'étape sur le lac.</div>
+        <div class="side-card rv" id="euSc"><b>🔗 Des liens de cause à effet</b><br>Chaque étape entraîne la suivante : l'élève comprend le pourquoi, pas seulement le quoi.</div>
+      </div>
+    </div>
+  </div>
+</section>
+  </div>
+</div>
 <div class="modal-bg" id="gModal">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="gModalTitle">
     <div class="modal-head"><span class="kicker" id="gModalTitle">Guide optionnel</span><button class="icon-btn" id="gClose" type="button" aria-label="Fermer le guide">✕ Fermer</button></div>
 
   <div class="slide-header">
-    <h2 class="slide-title">Créer un compte Google personnel</h2>
-    <p class="slide-lead">Une méthode d'authentification simple pour accéder gratuitement à plusieurs IA. Ce n'est pas de la publicité : d'autres méthodes existent.</p>
+    <h2 class="slide-title" id="gH">Créer un compte Google personnel</h2>
+    <p class="slide-lead" id="gLead">Une méthode d'authentification simple pour accéder gratuitement à plusieurs IA. Ce n'est pas de la publicité : d'autres méthodes existent.</p>
   </div>
   <div class="slide-body">
     <div class="demo-grid">
       <div class="activity">
         <div class="gdots" id="gDots" role="group" aria-label="Étapes du guide">
-          <button type="button" data-g="0">1</button><button type="button" data-g="1">2</button><button type="button" data-g="2">3</button><button type="button" data-g="3">4</button><button type="button" data-g="4">5</button><button type="button" data-g="5">6</button><button type="button" data-g="6">7</button><button type="button" data-g="7">8</button>
         </div>
         <div class="mock" aria-hidden="true">
           <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span id="gUrl"></span></div>
@@ -1460,7 +1429,7 @@ const CONTENU = {
       "Bonjour à tous et à toutes, et bienvenue! La présentation d'aujourd'hui s'intitule « L'IA et les pages HTML : des alliées pour différencier ». Différencier renvoie ici à la différenciation pédagogique : adapter nos interventions aux besoins, au rythme et aux capacités de chaque élève, afin que chacun puisse progresser.",
       "Je m'appelle Pixel et je vous accompagnerai tout au long de la présentation. Ma voix de synthèse manque un peu d'émotion, mais l'important, c'est le contenu que nous allons explorer ensemble.",
       "Grâce à l'intelligence artificielle, nous pouvons maintenant créer des pages web animées, appelées pages HTML. Elles peuvent être utilisées pour expliquer une notion autrement, démontrer une démarche étape par étape ou permettre à l'élève de s'exercer avec un retour immédiat sur ses réponses. À la fin de cette présentation, vous pourrez créer les vôtres avec l'IA.",
-      "La présentation dure une vingtaine de minutes, et la vitesse de la narration se règle sous ma bulle. Ensuite, Mathieu répondra à vos questions et vous guidera dans la mise en application.",
+      "La présentation dure une quinzaine de minutes, et la vitesse de la narration se règle sous ma bulle. Ensuite, Mathieu répondra à vos questions et vous guidera dans la mise en application.",
       "Avant de commencer, une réflexion : pensez à une notion difficile pour l'un de vos élèves. Qu'est-ce qui l'aiderait à la comprendre? Une image, une animation, un jeu-questionnaire, une manipulation?",
       "Gardez cette idée en tête : ce sera peut-être votre première création. Et rassurez-vous, nul besoin de savoir programmer. Vous apportez votre expertise; l'IA s'occupe du code."
     ],
@@ -1475,7 +1444,7 @@ const CONTENU = {
       "Le papier demeure un excellent support : simple, fiable et familier. C'est toutefois un support statique : le texte est fixe et la correction vient plus tard. Avec l'aide de l'IA, nous pouvons maintenant créer facilement des pages HTML, qui apportent une valeur ajoutée : animations, progression étape par étape, différenciation. C'est un complément au papier, non un remplacement.",
       "Puce : Avec une page interactive, chaque élève reçoit une réponse liée à ce qu'il vient de faire : c'est la rétroaction immédiate. Plus elle est rapide, mieux elle permet de corriger une erreur avant qu'elle s'installe.",
       "L'élève peut ainsi observer une démarche étape par étape, essayer à son tour, recommencer autant de fois qu'il le souhaite et corriger ses erreurs au fur et à mesure.",
-      "Le HTML est aussi un format ouvert, qui n'appartient à aucune entreprise : tout ordinateur muni d'un navigateur peut afficher la page, sans rien installer. Le fichier s'enregistre dans OneDrive et s'envoie par Teams, comme tout autre document. C'est l'une des raisons pour lesquelles nous nous tournons vers ce format.",
+      "Le HTML est aussi un format ouvert, qui n'appartient à aucune entreprise : tout ordinateur muni d'un navigateur peut afficher la page, sans rien installer. Le fichier s'enregistre dans OneDrive et se partage par Teams, comme tout autre document; l'élève le télécharge, puis l'ouvre dans son navigateur. C'est l'une des raisons pour lesquelles nous nous tournons vers ce format.",
       "Puce : En général, la page s'ouvre aussi sur une tablette ou un téléphone, ce qui permet à l'élève de revoir une explication à la maison.",
       "D'ailleurs, la présentation que vous regardez est elle-même une page HTML, créée avec l'IA pour illustrer les possibilités du format : animation, narration, explications étape par étape et activités interactives."
     ],
@@ -1484,9 +1453,7 @@ const CONTENU = {
       "L'IA sait programmer en HTML. Vous lui décrivez votre besoin en français, comme à un collègue : la notion à l'étude, l'objectif, le profil de l'élève, les adaptations souhaitées, le format, la consigne et le mode d'emploi.",
       "En quelques secondes, l'IA produit la page. Vous la testez, puis vous demandez des ajustements, toujours en conversation.",
       "Puce : Attention : l'IA peut se tromper, même avec beaucoup d'assurance. Une erreur dans une activité risque d'être apprise par l'élève. Testez donc toujours la page avant de la donner à vos élèves.",
-      "Votre rôle reste essentiel : vous connaissez vos élèves et votre matière, et c'est ce qui rend la demande pertinente.",
-      "Par exemple, vous pouvez préciser que l'activité s'adresse à un élève ayant une difficulté d'apprentissage particulière, ou à un élève arrivé d'un autre pays, qui a besoin d'adaptations culturelles ou linguistiques.",
-      "Trois conseils pour formuler de bonnes demandes, aussi appelées requêtes. Premièrement, ajoutez cette phrase : « Pose-moi des questions si tu en as besoin. » Deuxièmement, demandez à l'IA de rédiger la demande : décrivez votre idée en vrac, puis demandez-lui d'en faire une demande claire et complète. Troisièmement, dictez-la à voix haute, avec le microphone de l'IA ou un enregistreur vocal. C'est rapide, et on en dit souvent plus qu'à l'écrit."
+      "Votre rôle reste essentiel : vous connaissez vos élèves et votre matière, et c'est ce qui rend la demande pertinente."
     ],
     [ // 5 Ce que vos élèves y gagnent
       "Une page HTML peut prendre deux formes. La première : un document explicatif animé, pour présenter une notion autrement ou démontrer une démarche étape par étape. L'élève peut le revoir aussi souvent qu'il le souhaite.",
@@ -1495,64 +1462,36 @@ const CONTENU = {
       "Puce : Pourquoi une indication plutôt que la réponse? Parce que l'élève qui trouve lui-même, avec un coup de pouce, retient bien mieux que celui qui lit la solution. L'indice le garde actif.",
       "L'élève peut aussi manipuler des objets : les déplacer, les ajuster et observer le résultat.",
       "Enfin, la page peut comporter des parcours différenciés, pour que chacun avance à son rythme. Elle peut aussi présenter, à la fin, un bilan des résultats, avec les notions à retravailler.",
-      "Retenez l'essentiel : une activité interactive met l'élève en action. Il s'exerce, il recommence et il reçoit, au bon moment, les indications dont il a besoin. Voyons maintenant trois exemples."
+      "Retenez l'essentiel : une activité interactive met l'élève en action. Il s'exerce, il recommence et il reçoit, au bon moment, les indications dont il a besoin. Voyons maintenant quatre exemples : deux activités interactives, puis deux documents explicatifs animés."
     ],
     [ // 6 Exemple 1 : rétroaction et indications
-      "Voici un premier exemple, en mathématiques : un problème de rabais. Puce, que fait l'élève dans cette activité?",
+      "Première activité interactive, en mathématiques : un problème de rabais. Puce, que fait l'élève dans cette activité?",
       "Puce : En haut, l'élève trouve la notion à l'étude et la consigne. Il entre d'abord vingt dollars, une réponse partielle. Ce cas a été prévu : un message d'encouragement s'affiche, avec la prochaine étape.",
       "Puce : S'il a besoin d'aide, il demande un indice. Les indications s'affichent une à une, selon son besoin.",
       "Puce : Il entre ensuite la bonne réponse, et un message de félicitations s'affiche.",
       "Voilà l'intérêt du format HTML : chaque réponse reçoit une rétroaction que vous avez prévue, et l'élève peut recommencer autant de fois qu'il le souhaite."
     ],
-    [ // 7 Exemple 2 : voir les molécules
-      "Passons maintenant à un deuxième exemple, en sciences : changement physique ou changement chimique? Je te laisse nous montrer comment ça fonctionne, Puce.",
-      "Puce : L'élève fait monter la température de la glace et voit les molécules d'eau s'éloigner peu à peu. Chacune reste une molécule d'eau : c'est un changement physique.",
-      "Puce : Il lance ensuite la combustion du méthane. Les atomes se réarrangent en nouvelles molécules, et un compteur montre qu'aucun atome ne disparaît.",
-      "Puce : Enfin, il répond à une question. En cas d'erreur, un message l'invite à retourner observer les molécules.",
-      "Le format rend ainsi visible ce que l'œil ne peut pas voir."
-    ],
-    [ // 8 Exemple 3 : un objectif, trois parcours
-      "Voyons ensuite un troisième exemple, en anglais : un même objectif, offert en trois parcours.",
+    [ // 7 Activité 2 : un objectif, trois parcours
+      "Seconde activité interactive, en anglais : un même objectif, offert en trois parcours.",
       "Puce : Au parcours soutien, une banque de mots et un indice sont visibles dès le départ.",
       "Puce : Au parcours régulier, l'élève répond seul et affiche un indice au besoin.",
       "Puce : Au parcours défi, aucune aide n'est visible. L'élève peut changer de parcours en tout temps.",
       "Une seule page suffit donc : chaque élève y avance à sa mesure."
     ],
     [ // 9 Imager : le participe passé
-      "Passons maintenant aux documents explicatifs animés, qui permettent d'imager la matière. Commençons par un exemple en français : l'accord du participe passé employé avec avoir. Puce, que voit l'élève?",
+      "Passons maintenant aux documents explicatifs animés, qui permettent d'imager la matière. Le premier, en français : l'accord du participe passé employé avec avoir. Puce, que voit l'élève?",
       "Puce : En haut, l'élève trouve la notion et la consigne, puis la règle et son astuce, réunies dans un encadré.",
       "Puce : Au centre, la phrase est formée d'étiquettes. Les yeux posés sur « ai » rappellent l'astuce.",
       "Puce : Quand l'élève clique sur ce bouton, le complément passe devant le verbe, une flèche apparaît et la terminaison s'ajoute.",
       "Puce : Enfin, il choisit la bonne réponse dans une nouvelle phrase, et un message de rétroaction s'affiche.",
       "L'animation rend la règle visible, et l'élève peut la revoir aussi souvent qu'il le souhaite."
     ],
-    [ // 10 Imager : l'équation-balance
-      "Poursuivons avec un exemple en mathématiques : une équation représentée par une balance. À toi, Puce.",
-      "Puce : Si l'élève retire trois unités d'un seul côté, la balance penche : l'erreur saute aux yeux.",
-      "Puce : S'il les retire des deux côtés, la balance reste en équilibre. Il partage ensuite chaque côté en deux et trouve la valeur de x.",
-      "Puce : À droite, chaque étape de la démarche s'affiche avec son explication, jusqu'à la vérification.",
-      "En manipulant la balance, l'élève peut se tromper sans conséquence et voir tout de suite l'effet de chaque geste."
-    ],
-    [ // 11 Imager : le pont du temps
-      "Voyons maintenant un exemple en anglais : choisir entre le simple past et le present perfect.",
-      "Puce : L'élève choisit un repère sur la ligne du temps. Avec « en 2015 », un point marque une action terminée, et la phrase s'affiche au temps qui convient.",
-      "Puce : Avec « depuis 2015 », un pont relie le passé à aujourd'hui, et le verbe change sous ses yeux.",
-      "Puce : Il explore ensuite les autres repères, puis répond à une question pour vérifier sa compréhension.",
-      "La différence entre les deux temps devient ainsi visible, au lieu de rester abstraite."
-    ],
-    [ // 12 Imager : NALDOM
-      "Terminons par un exemple en sciences, qui montre comment un acronyme aide à mémoriser une suite d'étapes : l'eutrophisation d'un lac.",
-      "Puce : L'élève s'appuie sur l'acronyme NALDOM, dont chaque lettre est un bouton. À chaque clic, une étape s'ajoute, et le lac se transforme sous ses yeux.",
-      "Puce : Les algues bloquent la lumière, puis les bactéries décomposent les plantes mortes.",
-      "Puce : À la dernière lettre, l'animation montre la conséquence : les poissons manquent d'oxygène.",
-      "Un acronyme et une animation suffisent ainsi à rendre une suite d'étapes facile à retenir. Voilà la force de ces pages : rendre la matière visible, concrète et mémorable."
-    ],
-    [ // 13 Des idées pour chaque matière
-      "Toutes les matières peuvent en profiter. En mathématiques, on peut accompagner la résolution de problèmes par des indications graduelles.",
-      "En langues, les activités interactives facilitent la pratique des accords, des homophones ou du vocabulaire, avec rétroaction immédiate et lecture à voix haute.",
-      "En sciences, on peut simuler un laboratoire virtuel, et dans les cours optionnels, proposer des mises en situation concrètes comme un budget ou une entrevue d'emploi.",
-      "Puce : Commencez par la notion qui revient le plus souvent dans les questions de vos élèves : c'est là qu'une page bien conçue vous fera gagner le plus de temps.",
-      "Repensez maintenant à la notion difficile choisie au début. Quel format aiderait le plus votre élève : une image, une animation, un jeu-questionnaire ou une manipulation? Ce sera votre point de départ."
+    [ // 7 Exemple 2 : voir les molécules
+      "Le second document, en sciences : changement physique ou changement chimique? Je te laisse nous montrer comment cela fonctionne, Puce.",
+      "Puce : L'élève fait monter la température de la glace et voit les molécules d'eau s'éloigner peu à peu. Chacune reste une molécule d'eau : c'est un changement physique.",
+      "Puce : Il lance ensuite la combustion du méthane. Les atomes se réarrangent en nouvelles molécules, et un compteur montre qu'aucun atome ne disparaît.",
+      "Puce : Enfin, il répond à une question. En cas d'erreur, un message l'invite à retourner observer les molécules.",
+      "Le format rend ainsi visible ce que l'œil ne peut pas voir. D'autres exemples, à explorer librement, sont offerts juste ici."
     ],
     [ // 14 Quelle IA utiliser?
       "Une question revient souvent : quelle IA utiliser? Le centre de services scolaire encourage l'utilisation de Copilot, avec le compte scolaire.",
@@ -1561,20 +1500,17 @@ const CONTENU = {
       "Puce : Un exemple concret : plutôt que de copier les exercices d'un cahier publié, demandez à l'IA de créer des exercices originaux sur la même notion, adaptés à vos élèves.",
       "Autre avantage de ce format ouvert : toutes les IA peuvent modifier le même fichier. Si vous atteignez la limite d'utilisation gratuite d'une IA, poursuivez simplement le travail dans une autre."
     ],
-    [ // 15 Créer, tester, améliorer
-      "Votre demande est faite. Comment passer du code de l'IA à une page fonctionnelle? Voici le cycle de création : trois étapes, à répéter au besoin.",
-      "D'abord, la demande. Pour une première version, décrivez la notion, l'objectif, le besoin et le format. L'IA vous répond avec la page, sous forme de code ou de fichier à télécharger.",
-      "Ensuite, enregistrez la page. Si l'IA offre un bouton de téléchargement, utilisez-le : vous obtenez directement le fichier HTML. Sinon, retenez ceci : une page HTML, c'est simplement du texte. Copiez ce texte dans le Bloc-notes et enregistrez-le sous un nom qui se termine par point HTML. Un double-clic, et la page s'ouvre dans votre navigateur.",
-      "Puis, vérifiez : faites l'activité comme un élève, validez le contenu et les réponses. Quelque chose à changer? Décrivez les modifications à l'IA, puis enregistrez le nouveau code sous une nouvelle version.",
-      "Puce : Soyez précis dans vos demandes de modification. Plutôt que « ce n'est pas beau », dites « agrandis le texte des questions et mets les boutons en vert ». Une demande précise donne plus vite une meilleure version.",
-      "Chaque tour donne une version améliorée : v1, v2, v3. Conservez-les toutes pour pouvoir revenir en arrière. C'est ainsi qu'on peaufine une page, une version à la fois."
-    ],
-    [ // 16 Pour commencer
-      "Vous avez maintenant les outils pour créer vos propres explications animées et activités interactives. Pour commencer, quatre étapes : décrivez à l'IA la notion, le besoin et le profil de votre élève; enregistrez le fichier en point HTML; testez-le et ajustez-le; puis enregistrez-le dans OneDrive et partagez-le par Teams.",
-      "Gardez quelques réflexes : vérifiez toujours le contenu, n'inscrivez aucun renseignement personnel, respectez les droits d'auteur, et rappelez-vous que l'expertise pédagogique, c'est vous.",
-      "Un modèle de demande est prêt à copier, juste ici.",
-      "Puce : Et si vous bloquez, pas de panique : décrivez à l'IA ce qui ne fonctionne pas comme prévu, ou montrez votre page à un collègue. On apprend aussi ensemble!",
-      "Commencez petit : une notion, une page. Avec bienveillance, pour vos élèves et pour vous-mêmes. Merci de votre attention! Mathieu répondra maintenant à vos questions et vous accompagnera dans la mise en application.",
+    [ // 11 Créer, tester, partager
+      "Votre demande est prête? Voici le cycle de création : trois étapes, à répéter au besoin.",
+      "D'abord, la demande. Décrivez la notion, l'objectif, le besoin et le format. Un modèle de demande est prêt à copier, juste ici.",
+      "Puce : Trois conseils pour formuler une bonne demande. Ajoutez la phrase « Pose-moi des questions si tu en as besoin ». Faites rédiger la demande par l'IA, à partir de vos idées en vrac. Ou dictez-la à voix haute : on en dit souvent plus qu'à l'écrit.",
+      "Ensuite, enregistrez la page. Si l'IA offre un bouton de téléchargement, utilisez-le. Sinon, retenez ceci : une page HTML, c'est simplement du texte. Copiez-le dans le Bloc-notes et enregistrez-le sous un nom qui se termine par point HTML. Un guide illustré est offert ici.",
+      "Puis, vérifiez : faites l'activité comme un élève, validez le contenu et les réponses, et testez-la sur les appareils de vos élèves. Quelque chose à changer? Décrivez la modification à l'IA, puis enregistrez une nouvelle version.",
+      "Puce : Soyez précis dans vos demandes de modification. Plutôt que « ce n'est pas beau », dites « agrandis le texte des questions et mets les boutons en vert ».",
+      "Une fois la page prête, déposez-la dans OneDrive ou Teams. Demandez à vos élèves de télécharger le fichier, puis de l'ouvrir dans leur navigateur : l'aperçu de Teams ou de OneDrive ne fait pas toujours fonctionner l'activité. Pour Moodle, une annexe est offerte ici.",
+      "Puce : À noter : une page autonome n'enregistre pas les résultats de l'élève et ne vous les transmet pas.",
+      "Repensez maintenant à la notion difficile choisie au début. Quel format aiderait le plus votre élève : une image, une animation, un jeu-questionnaire ou une manipulation? Ce sera votre point de départ.",
+      "Commencez petit : une notion, une page. L'expertise pédagogique, c'est vous. Merci de votre attention! Mathieu répondra maintenant à vos questions et vous accompagnera dans la mise en application.",
       "Au revoir, et bonne création!"
     ]
   ]
@@ -1586,17 +1522,21 @@ const STARTER_PROMPT = `Agis comme un enseignant expérimenté à l'éducation d
 Crée une page web autonome en un seul fichier HTML (HTML, CSS et JavaScript intégrés), en français.
 
 - Notion à l'étude : [matière] — [notion].
+- Niveau : [présecondaire, 1re secondaire, 2e secondaire, etc.].
 - Objectif : à la fin de l'activité, l'élève sera capable de [objectif].
 - Besoin : cette notion est difficile pour mon élève parce que [difficulté observée].
 - Différenciation : [profil de l'élève : difficulté d'apprentissage précise, élève issu de l'immigration, adaptations culturelles ou linguistiques, etc.]. Propose aussi trois parcours : soutien, régulier et défi.
 - Format de sortie : [document explicatif animé, démonstration étape par étape, manipulation, activité interactive, jeu-questionnaire, etc.].
 - Consigne de l'activité : [ce que l'élève doit faire, en une ou deux phrases].
+- Contenu : [nombre] questions ou étapes, de difficulté progressive.
 - Mode d'emploi : en haut de la page, explique en phrases courtes pourquoi l'élève fait cette activité et comment la réaliser.
 - Rétroaction : immédiate et bienveillante à chaque réponse. Indications progressives, une à la fois, seulement si l'élève les demande.
+- Fin de l'activité : affiche un bilan des résultats et les notions à retravailler.
 - Style : ton encourageant, phrases courtes, design simple et lisible.
 
 Ne demande aucun renseignement personnel. Utilise seulement du contenu libre de droits ou créé pour l'occasion.
-Avant de créer la page, pose-moi les questions dont tu as besoin pour bien comprendre ma demande.`;
+Avant de créer la page, pose-moi les questions dont tu as besoin pour bien comprendre ma demande.
+Avant de me remettre la page, vérifie l'exactitude des réponses, des calculs et des explications.`;
 
 /* ==========================================================================
    2. OUTILS
@@ -2511,10 +2451,33 @@ const GUIDE = [
     tip: "🏫 Copilot, lui, s'utilise avec votre compte scolaire Microsoft 365.",
     b: '<h4>Bienvenue</h4><p>Connectez-vous pour continuer</p><div class="msso hl">🔑 Continuer avec Google</div><div class="msso">✉️ Continuer avec un courriel</div><p>✅ Le même compte fonctionne avec plusieurs IA.</p>' }
 ];
+const GUIDE_SAVE = [
+  { url: 'Votre IA', t: "Télécharger le fichier", x: "Le plus simple : si l'IA offre un bouton de téléchargement, cliquez dessus. Le fichier .html arrive dans votre dossier Téléchargements.",
+    tip: "💡 Aucun bouton? Demandez simplement : « Donne-moi la page sous forme de fichier HTML à télécharger. »",
+    b: '<h4>💬 Réponse de l\'IA</h4><div class="mopt">Voici votre activité sur les rabais…</div><div class="msso hl">⬇️ Télécharger activite.html</div><p>Ou : copier le code</p>' },
+  { url: 'Bloc-notes', t: "Sinon : coller le code", x: "Copiez tout le code reçu avec le bouton « Copier ». Ouvrez le Bloc-notes (menu Démarrer, tapez « Bloc-notes »), puis collez.",
+    tip: "📋 Copiez tout, du début à la fin : le code commence par <!DOCTYPE html> et se termine par </html>.",
+    b: '<h4>📝 Bloc-notes</h4><div class="codebox">&lt;!DOCTYPE html&gt;\n&lt;html lang="fr"&gt;\n&lt;head&gt; …\n…\n&lt;/html&gt;</div>' },
+  { url: 'Bloc-notes › Enregistrer sous', t: "Enregistrer en .html", x: "Fichier › Enregistrer sous. Nom : activite-v1.html. Type : Tous les fichiers. Encodage : UTF-8. Cliquez sur « Enregistrer ».",
+    tip: "⚠️ Choisissez bien « Tous les fichiers » : sinon, le fichier risque de s'appeler activite-v1.html.txt et de s'ouvrir comme du texte.",
+    b: '<h4>Enregistrer sous</h4><div class="mf hl"><label>Nom du fichier</label>activite-v1.html</div><div class="mf hl"><label>Type</label>Tous les fichiers (*.*)</div><div class="mf"><label>Encodage</label>UTF-8</div><span class="mbtn">Enregistrer</span>' },
+  { url: 'Explorateur de fichiers', t: "Ouvrir et vérifier", x: "Double-cliquez sur le fichier : la page s'ouvre dans votre navigateur. Si du texte s'affiche plutôt, le nom se termine sans doute par .txt : renommez-le.",
+    tip: "🔍 Pour voir la fin des noms de fichiers : Affichage › Afficher › Extensions de noms de fichiers.",
+    b: '<h4>📁 Téléchargements</h4><div class="mopt hl">🌐 activite-v1.html</div><div class="mopt">📄 activite-v1.html.txt ✗</div><p>La bonne icône est celle du navigateur.</p>' },
+  { url: 'OneDrive ou Teams', t: "Partager avec les élèves", x: "Déposez le fichier dans OneDrive ou dans Teams. Demandez aux élèves de le télécharger, puis de l'ouvrir dans leur navigateur.",
+    tip: "⚠️ Un simple clic ouvre souvent un aperçu qui affiche le code ou bloque l'activité : le téléchargement est essentiel. La page n'enregistre aucun résultat.",
+    b: '<h4>📤 Fichiers de l\'équipe</h4><div class="mopt">🌐 activite-v1.html</div><div class="mrow"><div class="mopt">👁️ Aperçu ✗</div><div class="mopt hl">⬇️ Télécharger</div></div><p>Puis : ouvrir le fichier téléchargé.</p>' }
+];
 const Guide = {
-  n: 0,
+  n: 0, data: null,
+  // Charge un guide (Gmail ou Enregistrer et partager) dans la fenêtre gModal.
+  load(data, title, lead) {
+    this.data = data; $id('gH').textContent = title; $id('gLead').textContent = lead;
+    $id('gDots').innerHTML = data.map((g, i) => '<button type="button" data-g="' + i + '">' + (i + 1) + '</button>').join('');
+  },
   set(n) {
-    n = Math.max(0, Math.min(GUIDE.length - 1, n)); this.n = n; const g = GUIDE[n];
+    const D = this.data || GUIDE;
+    n = Math.max(0, Math.min(D.length - 1, n)); this.n = n; const g = D[n];
     $id('gUrl').textContent = g.url;
     const body = $id('gBody'); body.innerHTML = g.b;
     if (!REDUCED && body.animate) body.animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'ease-out' });
@@ -2522,7 +2485,7 @@ const Guide = {
     $id('gText').textContent = g.x;
     $id('gTip').textContent = g.tip;
     $$('#gDots button').forEach((b, i) => { b.classList.toggle('on', i <= n); b.classList.toggle('cur', i === n); });
-    $id('gPrev').disabled = n === 0; $id('gNext').disabled = n === GUIDE.length - 1;
+    $id('gPrev').disabled = n === 0; $id('gNext').disabled = n === D.length - 1;
   },
   reset() { this.set(0); }
 };
@@ -2581,9 +2544,9 @@ const Fit = {
 
 /* ---------- Cycle de création (itérations) ---------- */
 const CY = [
-  { t: '💬 1. Demander', d: ["Première version : décrivez la notion, l'objectif, le besoin et le format.", "Versions suivantes : décrivez précisément ce qui doit changer.", "L'IA répond avec le code de la page."] },
-  { t: '💾 2. Enregistrer et ouvrir', d: ["Le plus simple : si l'IA offre un bouton de téléchargement, cliquez dessus. Le fichier .html est prêt.", "Sinon : une page HTML, c'est du texte. Copiez le code, collez-le dans le Bloc-notes, puis « Enregistrer sous » : activite-v1.html (type : Tous les fichiers).", "Double-cliquez sur le fichier : la page s'ouvre dans votre navigateur."] },
-  { t: '🔍 3. Vérifier et ajuster', d: ["Faites l'activité comme un élève : contenu, réponses, affichage.", "Notez ce qui doit changer.", "Retournez à l'IA : dans la même conversation, décrivez les modifications. Dans une nouvelle conversation, joignez d'abord votre dernier fichier."] }
+  { t: '💬 1. Demander', d: ["Décrivez la notion, l'objectif, le besoin et le format, ou partez du modèle à copier.", "Conseils : ajoutez « Pose-moi des questions si tu en as besoin »; faites rédiger la demande par l'IA; dictez-la à voix haute.", "Versions suivantes : décrivez précisément ce qui doit changer."] },
+  { t: '💾 2. Enregistrer et ouvrir', d: ["Le plus simple : si l'IA offre un bouton de téléchargement, cliquez dessus. Le fichier .html est prêt.", "Sinon : une page HTML, c'est du texte. Copiez le code, collez-le dans le Bloc-notes, puis « Enregistrer sous » : activite-v1.html (type : Tous les fichiers).", "Double-cliquez sur le fichier : la page s'ouvre dans votre navigateur. Guide illustré : « Enregistrer et partager »."] },
+  { t: '🔍 3. Vérifier et ajuster', d: ["Faites l'activité comme un élève : contenu, réponses, affichage, sur les appareils de vos élèves.", "Notez ce qui doit changer.", "Retournez à l'IA : dans la même conversation, décrivez les modifications. Dans une nouvelle conversation, joignez d'abord votre dernier fichier."] }
 ];
 const Cycle = {
   i: 0, v: 1, loops: 0, tok: 0, P: [[200, 62], [332, 262], [68, 262]],
@@ -2615,8 +2578,25 @@ const Cycle = {
 };
 const GuideModal = {
   isOpen() { return $id('gModal').classList.contains('open'); },
-  open() { if (Run.running) pauseRun(); Guide.reset(); $id('gModal').classList.add('open'); setTimeout(() => $id('gClose').focus(), 50); },
-  close() { $id('gModal').classList.remove('open'); try { $id('openGuide').focus(); } catch (e) { } }
+  from: 'openGuide',
+  open(kind) {
+    if (Run.running) pauseRun();
+    if (kind === 'save') { this.from = 'openSave'; Guide.load(GUIDE_SAVE, 'Enregistrer et partager une page HTML', "Cinq étapes simples, du fichier reçu de l'IA jusqu'aux élèves."); }
+    else { this.from = 'openGuide'; Guide.load(GUIDE, 'Créer un compte Google personnel', "Une méthode d'authentification simple pour accéder gratuitement à plusieurs IA. Ce n'est pas de la publicité : d'autres méthodes existent."); }
+    Guide.reset(); $id('gModal').classList.add('open'); setTimeout(() => $id('gClose').focus(), 50);
+  },
+  close() { $id('gModal').classList.remove('open'); try { $id(this.from).focus(); } catch (e) { } }
+};
+/* ---------- Galerie : autres exemples, en exploration libre ---------- */
+const Gallery = {
+  isOpen() { return $id('xModal').classList.contains('open'); },
+  tab(i) {
+    $$('#xModal .xslide').forEach((x, k) => x.classList.toggle('on', k === i));
+    $$('#xTabs .chip').forEach((c, k) => c.setAttribute('aria-pressed', String(k === i)));
+    [Bal, EnTl, Eu][i].reset();
+  },
+  open() { if (Run.running) pauseRun(); $id('xModal').classList.add('open'); this.tab(0); setTimeout(() => $id('xClose').focus(), 50); },
+  close() { $id('xModal').classList.remove('open'); try { $id('openGallery').focus(); } catch (e) { } }
 };
 
 /* Pauses de réflexion (en ms), après certaines phrases : « diapositive:phrase », à partir de 0 */
@@ -2624,14 +2604,11 @@ const PAUSES = {
   '0:4': 3500,                              // penser à une notion difficile
   '2:1': 1200,                              // document statique ou page interactive
   '5:2': 1500,                              // indices progressifs
-  '6:1': 1500, '6:2': 2000,                 // molécules : physique, puis chimique
-  '8:3': 2500,                              // participe passé : observer la flèche
-  '9:1': 1500, '9:2': 2000,                 // balance : erreur, résolution
-  '10:1': 1500, '10:2': 2000,               // ligne du temps
-  '11:1': 1000, '11:2': 1000, '11:3': 1500, // NALDOM
-  '12:4': 3500,                             // repenser à sa notion difficile
-  '14:3': 1500                              // cycle de création
-};
+  '7:3': 2500,                              // participe passé : observer la flèche
+  '8:1': 1500, '8:2': 2000,                 // molécules : physique, puis chimique
+  '10:4': 1500,                             // cycle : vérifier et ajuster
+  '10:8': 3500                              // repenser à sa notion difficile
+}
 
 /* ---------- Puce : co-animatrice (compléments d'explication) ---------- */
 const Puce = {
@@ -2646,15 +2623,15 @@ const Puce = {
     clearTimeout(this.hideT);
     if (this.st === 'on') return;
     this.st = 'on'; Bubble.set('');
-    if (!REDUCED) { this.shuffle(this.el, 'l', 1300); if (Mascot.st !== 'off') this.shuffle(Mascot.el, 'l', 1000); }
+    if (!REDUCED) { this.shuffle(this.el, 'l', 800); if (Mascot.st !== 'off') this.shuffle(Mascot.el, 'l', 650); }
     $id('duo').classList.add('with-puce'); $id('bubble').classList.add('puce');
-    await wait(REDUCED ? 0 : 1500);
+    await wait(REDUCED ? 0 : 800);
   },
   popOut(delay) {
     clearTimeout(this.hideT);
     this.hideT = setTimeout(() => {
       this.st = 'off'; this.speaking(false); $id('bubble').classList.remove('puce');
-      if (!REDUCED) { this.shuffle(this.el, 'r', 1400); if (Mascot.st !== 'off') this.shuffle(Mascot.el, 'r', 1000); }
+      if (!REDUCED) { this.shuffle(this.el, 'r', 900); if (Mascot.st !== 'off') this.shuffle(Mascot.el, 'r', 650); }
       $id('duo').classList.remove('with-puce');
     }, delay || 0);
   }
@@ -2710,9 +2687,8 @@ const MoodleModal = {
 /* Remise à zéro de chaque diapositive */
 const RESETS = [
   () => Hero.reset(), () => Track.reset(), () => Live.reset(), () => Prompt.reset(), () => { },
-  () => Math6.reset(), () => Mol.reset(), () => Par.reset(),
-  () => FrPP.reset(), () => Bal.reset(), () => EnTl.reset(), () => Eu.reset(),
-  () => { }, () => AiHop.reset(), () => Cycle.reset(), () => { }
+  () => Math6.reset(), () => Par.reset(), () => FrPP.reset(), () => Mol.reset(),
+  () => AiHop.reset(), () => Cycle.reset()
 ];
 
 /* ==========================================================================
@@ -2740,9 +2716,7 @@ const BEATS = [
     { pose: 'point', act: async ctx => { lit($id('chatWrap')); await Prompt.type(ctx); } },
     { pose: 'point', act: async ctx => { lit($id('browserWrap')); await Prompt.build(ctx); } },
     { pose: 'idle' },
-    { pose: 'celebrate', act: async ctx => { lit($id('roleYou')); if (!await ctx.sleep(900)) return; lit($id('roleAi')); } },
-    { pose: 'point', act: async () => { const el = $id('adapt4'); lit(el); try { el.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); } catch (e) { } } },
-    { pose: 'think', act: async () => { const el = $id('trucs4'); lit(el); try { el.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); } catch (e) { } } }
+    { pose: 'celebrate', act: async ctx => { lit($id('roleYou')); if (!await ctx.sleep(900)) return; lit($id('roleAi')); } }
   ],
   /* 5 */ [
     { pose: 'point', act: async () => { lit($$('#forces .force')[0]); } },
@@ -2762,13 +2736,6 @@ const BEATS = [
     { pose: 'idle', act: async ctx => { if (Math6.solved) return; if (!await typeInto($id('mIn'), '60', ctx, 4)) return; await ghost($id('mCheck'), ctx, { wait: 600 }); } },
     { pose: 'celebrate', act: async () => { lit($id('m6c')); } }
   ],
-  /* 7 */ [
-    { pose: 'point', act: async () => { lit($id('l7a')); } },
-    { pose: 'idle', act: async ctx => { Mol.setMode('water'); if (!await Cursor.to($id('moTemp'), ctx, .07, .5)) return; if (!await Mol.sweep(ctx, -10, 50, 3500)) return; if (!await ctx.sleep(1500)) return; await Mol.sweep(ctx, 50, 110, 3000); } },
-    { pose: 'idle', act: async ctx => { lit($id('l7b')); if (!await ghost($('#moModes [data-m="ch4"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(1200)) return; if (!await ghost($id('moRun'), ctx, { wait: 700 })) return; if (!await ctx.sleep(2600)) return; await Cursor.to($id('moCount'), ctx, .3, .5); } },
-    { pose: 'idle', act: async ctx => { lit($id('l7c')); if (!await ghost($('#moOpts [data-v="bout"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2800)) return; await ghost($('#moOpts [data-v="brule"]'), ctx, { wait: 700 }); } },
-    { pose: 'celebrate' }
-  ],
   /* 8 */ [
     { pose: 'point' },
     { pose: 'idle', act: async ctx => { lit($id('p8a')); if (!await ghost($('#parcours [data-p="soutien"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(900)) return; await ghost($('#pBank [data-w="walked"]'), ctx, { wait: 700 }); } },
@@ -2778,39 +2745,18 @@ const BEATS = [
   ],
   /* 9 Imager · Français */ [
     { pose: 'point' },
-    { pose: 'idle', act: async ctx => { lit($id('frA')); if (!await point($('.why', slides[8]), ctx, .3, .5)) return; if (!await ctx.sleep(2000)) return; await point($('.truc', slides[8]), ctx, .3, .5); } },
+    { pose: 'idle', act: async ctx => { lit($id('frA')); if (!await point($('.why', slides[7]), ctx, .3, .5)) return; if (!await ctx.sleep(2000)) return; await point($('.truc', slides[7]), ctx, .3, .5); } },
     { pose: 'idle', act: async ctx => { if (!await point($id('ppStage'), ctx, .5, .45)) return; if (!await ctx.sleep(1800)) return; await ghost($id('ppAux'), ctx, { click: false, wait: 1400 }); } },
     { pose: 'idle', act: async ctx => { lit($id('frB')); await ghost($id('ppMove'), ctx, { wait: 800 }); } },
     { pose: 'idle', act: async ctx => { lit($id('frC')); if (!await ghost($('#ppOpts [data-v="écrit"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2800)) return; await ghost($('#ppOpts [data-v="écrites"]'), ctx, { wait: 700 }); } },
     { pose: 'celebrate' }
   ],
-  /* 10 Imager · Mathématiques */ [
-    { pose: 'point' },
-    { pose: 'idle', act: async ctx => { if (!await ghost($id('eqTrap'), ctx, { click: false, wait: 700 })) return; Cursor.click(); await Bal.trapOne(); } },
-    { pose: 'idle', act: async ctx => { if (!await ghost($id('eqMinus'), ctx, { click: false, wait: 700 })) return; Cursor.click(); await Bal.minus(); if (!await ctx.sleep(1800)) return; if (!await ghost($id('eqDiv'), ctx, { click: false, wait: 700 })) return; Cursor.click(); await Bal.div(); } },
-    { pose: 'idle', act: async ctx => { await point($id('mSteps'), ctx, .3, .3); } },
-    { pose: 'celebrate' }
-  ],
-  /* 11 Imager · Anglais */ [
-    { pose: 'point' },
-    { pose: 'idle', act: async ctx => { lit($id('enB')); if (!await point($('.tl', slides[10]), ctx, .5, .5)) return; await ghost($('#enChips [data-k="y2015"]'), ctx, { wait: 800 }); } },
-    { pose: 'idle', act: async ctx => { lit($id('enC')); if (!await ghost($('#enChips [data-k="since"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2500)) return; lit($id('enA')); } },
-    { pose: 'idle', act: async ctx => { if (!await ghost($('#enChips [data-k="ever"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(2200)) return; if (!await ghost($('#enOpts [data-v="worked"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(2600)) return; await ghost($('#enOpts [data-v="has worked"]'), ctx, { wait: 700 }); } },
-    { pose: 'celebrate' }
-  ],
-  /* 12 Imager · Sciences */ [
-    { pose: 'point' },
-    { pose: 'idle', act: async ctx => { lit($id('euSa')); if (!await ghost($('#euLetters [data-s="1"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(3500)) return; await ghost($('#euLetters [data-s="2"]'), ctx, { wait: 600 }); } },
-    { pose: 'idle', act: async ctx => { lit($id('euSb')); if (!await ghost($('#euLetters [data-s="3"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(2500)) return; await ghost($('#euLetters [data-s="4"]'), ctx, { wait: 600 }); } },
-    { pose: 'idle', act: async ctx => { if (!await ghost($('#euLetters [data-s="5"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(2000)) return; if (!await ghost($('#euLetters [data-s="6"]'), ctx, { wait: 600 })) return; await Cursor.to($('svg.lake', slides[11]), ctx, .55, .7); } },
-    { pose: 'celebrate', act: async () => { lit($id('euSc')); } }
-  ],
-  /* 13 */ [
-    { pose: 'point', act: async () => { lit($$('#ideas .idea')[0]); } },
-    { pose: 'point', act: async ctx => { lit($$('#ideas .idea')[1]); if (!await ctx.sleep(3400)) return; lit($$('#ideas .idea')[2]); } },
-    { pose: 'point', act: async ctx => { lit($$('#ideas .idea')[3]); if (!await ctx.sleep(3200)) return; lit($$('#ideas .idea')[4]); } },
-    { pose: 'idle' },
-    { pose: 'think', act: async () => { lit($id('think9')); } }
+  /* 7 */ [
+    { pose: 'point', act: async () => { lit($id('l7a')); } },
+    { pose: 'idle', act: async ctx => { Mol.setMode('water'); if (!await Cursor.to($id('moTemp'), ctx, .07, .5)) return; if (!await Mol.sweep(ctx, -10, 50, 3500)) return; if (!await ctx.sleep(1500)) return; await Mol.sweep(ctx, 50, 110, 3000); } },
+    { pose: 'idle', act: async ctx => { lit($id('l7b')); if (!await ghost($('#moModes [data-m="ch4"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(1200)) return; if (!await ghost($id('moRun'), ctx, { wait: 700 })) return; if (!await ctx.sleep(2600)) return; await Cursor.to($id('moCount'), ctx, .3, .5); } },
+    { pose: 'idle', act: async ctx => { lit($id('l7c')); if (!await ghost($('#moOpts [data-v="bout"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2800)) return; await ghost($('#moOpts [data-v="brule"]'), ctx, { wait: 700 }); } },
+    { pose: 'celebrate', act: async ctx => { if (!await ctx.sleep(2600)) return; await point($id('openGallery'), ctx, .5, .5); } }
   ],
   /* 13 Quelle IA? */ [
     { pose: 'point', act: async () => { lit($('#aiRow [data-ai="copilot"]')); } },
@@ -2819,19 +2765,16 @@ const BEATS = [
     { pose: 'idle' },
     { pose: 'celebrate', act: async ctx => { lit($id('aiHopWrap')); for (let k = 0; k < 3; k++) { if (!await ghost($id('aiHop'), ctx, { wait: 900 })) return; if (!await ctx.sleep(1800)) return; } } }
   ],
-  /* 15 Cycle de création */ [
+  /* 11 Créer, tester, partager */ [
     { pose: 'think', act: async () => { Cycle.reset(); } },
-    { pose: 'point', act: async () => { lit($id('cyCard')); Cycle.set(0); } },
-    { pose: 'point', act: async () => { await Cycle.step(Cycle.tok); } },
+    { pose: 'point', act: async ctx => { lit($id('cyCard')); Cycle.set(0); if (!await ctx.sleep(3500)) return; await point($id('starterCopy'), ctx, .5, .5); } },
+    { pose: 'idle', act: async ctx => { await Cursor.to($id('cyList'), ctx, .3, .5); } },
+    { pose: 'point', act: async ctx => { await Cycle.step(Cycle.tok); if (!await ctx.sleep(9000)) return; await point($id('openSave'), ctx, .5, .5); } },
     { pose: 'think', act: async ctx => { await Cycle.step(Cycle.tok); if (!await ctx.sleep(5500)) return; await Cycle.step(Cycle.tok); if (!await ctx.sleep(1200)) return; await Cycle.step(Cycle.tok); } },
-    { pose: 'idle' },
-    { pose: 'celebrate', act: async ctx => { lit($id('cyTip')); if (!await ctx.sleep(600)) return; await Cycle.tour(); } }
-  ],
-  /* 16 */ [
-    { pose: 'point', act: async ctx => { await litSeq($$('#steps4 .s4'), ctx, 2300); } },
-    { pose: 'think', act: async () => { lit($id('keep')); } },
-    { pose: 'point', act: async ctx => { lit($id('starterCopy')); await ghost($id('starterCopy'), ctx, { click: false, wait: 1600 }); } },
-    { pose: 'idle' },
+    { pose: 'idle', act: async ctx => { await Cursor.to($id('cyList'), ctx, .3, .6); } },
+    { pose: 'point', act: async ctx => { if (!await point($id('shareTip'), ctx, .3, .5)) return; if (!await ctx.sleep(8000)) return; await Cursor.to($id('openMoodle'), ctx, .5, .5); } },
+    { pose: 'idle', act: async ctx => { await Cursor.to($id('shareTip'), ctx, .6, .8); } },
+    { pose: 'think', act: async () => { lit($id('thinkEnd')); } },
     { pose: 'celebrate', act: async () => { lit($id('final')); confetti($id('final')); } },
     { pose: 'wave', act: async ctx => { await Mascot.leave(ctx); } }
   ]
@@ -2844,10 +2787,7 @@ const PUCE_CURSEUR = {
   '2:5': ctx => Cursor.to($$('#perks span')[1], ctx, .4, .6),               // s'ouvre sur tout appareil
   '3:3': ctx => Cursor.to($id('browserWrap'), ctx, .5, .5),                 // la page produite : à tester
   '4:3': ctx => Cursor.to($$('#forces .force')[2], ctx, .3, .5),            // les indications
-  '12:3': ctx => Cursor.to($id('ideas'), ctx, .5, .5),                      // les idées par matière
-  '13:3': ctx => Cursor.to($id('ruleNo'), ctx, .3, .6),                     // droits d'auteur
-  '14:4': ctx => Cursor.to($id('cyCard'), ctx, .3, .7),                     // décrire les modifications
-  '15:3': ctx => Cursor.to($id('keep'), ctx, .3, .5)                        // réflexes
+  '9:3': ctx => Cursor.to($id('ruleNo'), ctx, .3, .6)                       // droits d'auteur
 };
 Object.keys(PUCE_CURSEUR).forEach(k => { const [d, f] = k.split(':').map(Number), b = BEATS[d] && BEATS[d][f]; if (b && !b.act) b.act = PUCE_CURSEUR[k]; });
 
@@ -3001,6 +2941,11 @@ function wire() {
   window.addEventListener('resize', () => { if (FrPP.before) FrPP.arc(); });
   $id('aiHop').addEventListener('click', () => AiHop.next());
   $id('openGuide').addEventListener('click', () => GuideModal.open());
+  $id('openSave').addEventListener('click', () => GuideModal.open('save'));
+  $id('openGallery').addEventListener('click', () => Gallery.open());
+  $id('xClose').addEventListener('click', () => Gallery.close());
+  $id('xModal').addEventListener('click', e => { if (e.target.id === 'xModal') Gallery.close(); });
+  $id('xTabs').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (b) Gallery.tab(+b.dataset.x); });
   $id('openMoodle').addEventListener('click', () => MoodleModal.open());
   $id('mClose').addEventListener('click', () => MoodleModal.close());
   $id('mModal').addEventListener('click', e => { if (e.target.id === 'mModal') MoodleModal.close(); });
@@ -3025,6 +2970,7 @@ function wire() {
     if (Intro.active) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); Intro.go(); } return; }
     if (GuideModal.isOpen()) { if (e.key === 'Escape') GuideModal.close(); return; }
     if ($id('mModal').classList.contains('open')) { if (e.key === 'Escape') MoodleModal.close(); return; }
+    if (Gallery.isOpen()) { if (e.key === 'Escape') Gallery.close(); return; }
     if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('cy-node')) { Cycle.set(+e.target.dataset.i); return; }
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     const t = e.target, tag = t.tagName;
