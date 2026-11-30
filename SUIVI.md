@@ -1,6 +1,6 @@
 # Document de suivi — « L'IA et les pages HTML : des alliées pour différencier »
 
-État au 30 novembre 2026 · version **v1.62** · page en ligne : https://claude.ai/artifact/4at6xy5XrX4cmF3o3gzyKy
+État au 30 novembre 2026 · version **v1.63** · page en ligne : https://claude.ai/artifact/4at6xy5XrX4cmF3o3gzyKy
 
 ## Objectif de la présentation
 
