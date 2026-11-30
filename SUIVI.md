@@ -1,6 +1,6 @@
 # Document de suivi — « L'IA et les pages HTML : des alliées pour différencier »
 
-État au 30 novembre 2026 · version **v1.55** · page en ligne : https://claude.ai/artifact/4at6xy5XrX4cmF3o3gzyKy
+État au 30 novembre 2026 · version **v1.56** · page en ligne : https://claude.ai/artifact/4at6xy5XrX4cmF3o3gzyKy
 
 ## Objectif de la présentation
 
@@ -9,7 +9,7 @@ Amener les enseignantes et enseignants du CÉA à créer, avec l'IA, leurs propr
 - **documents explicatifs animés** : présenter une notion autrement, démontrer une démarche étape par étape;
 - **activités interactives** : faire pratiquer l'élève, avec rétroaction immédiate et indications au besoin.
 
-Déroulement prévu : présentation narrée d'environ 25 minutes (de 20 à 30 selon la vitesse de la voix), puis questions et mise en application avec Mathieu.
+Déroulement prévu : présentation narrée d'une vingtaine de minutes (vitesse de narration réglable), puis questions et mise en application avec Mathieu.
 
 ## Structure (16 diapositives)
 
@@ -41,7 +41,7 @@ Fenêtres optionnelles (hors présentation principale) :
 ## Personnages
 
 - **Pixel** (robot bleu, panneau de droite) : narrateur principal. Voix par défaut dans Edge : Antoine.
-- **Puce** (robot orange, coin inférieur gauche) : co-animatrice. Surgit seulement pour un complément d'information, puis disparaît. Voix par défaut : Thierry, puis Jean.
+- **Puce** (robot orange) : co-animatrice. Apporte des compléments d'information et présente les exemples (diapos 6 à 12) : Pixel lui pose une question, elle décrit ce qu'on voit pendant la démonstration, puis Pixel conclut sur l'intérêt du format HTML. Sur grand écran, elle surgit dans le panneau de Pixel, par-dessus sa bulle, pour ne rien cacher des activités; sur petit écran, au coin inférieur gauche. Séquence : Puce surgit, sa bulle s'ouvre, elle parle, la bulle se ferme, Puce se cache. Voix par défaut : Thierry, puis Jean.
 
 ## Décisions prises (à respecter)
 

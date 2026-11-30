@@ -7,7 +7,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 - **Pixel** : Bonjour à tous et à toutes, et bienvenue! La présentation d'aujourd'hui s'intitule « L'IA et les pages HTML : des alliées pour différencier ». Différencier renvoie ici à la différenciation pédagogique : adapter nos interventions aux besoins, au rythme et aux capacités de chaque élève, afin que chacun puisse progresser.
 - **Pixel** : Je m'appelle Pixel et je vous accompagnerai tout au long de la présentation. Ma voix de synthèse manque un peu d'émotion, mais l'important, c'est le contenu que nous allons explorer ensemble.
 - **Pixel** : Grâce à l'intelligence artificielle, nous pouvons maintenant créer des pages web animées, appelées pages HTML. Elles peuvent être utilisées pour expliquer une notion autrement, démontrer une démarche étape par étape ou permettre à l'élève de s'exercer avec un retour immédiat sur ses réponses. Comme on peut les adapter à chaque élève, elles soutiennent la différenciation pédagogique. À la fin de cette présentation, vous pourrez créer les vôtres avec l'IA.
-- **Pixel** : La présentation dure environ vingt-cinq minutes : vingt si je parle vite, une demi-heure si je prends mon temps. Vous pouvez d'ailleurs régler ma vitesse sous ma bulle. Je présenterai le tout d'un trait; ensuite, Mathieu répondra à vos questions et vous guidera dans la mise en application.
+- **Pixel** : La présentation dure une vingtaine de minutes, et la vitesse de la narration se règle sous ma bulle. Ensuite, Mathieu répondra à vos questions et vous guidera dans la mise en application.
 - **Pixel** : Avant de commencer, une réflexion : pensez à une notion difficile pour l'un de vos élèves. Qu'est-ce qui l'aiderait à la comprendre? Une image, une animation, un jeu-questionnaire, une manipulation?
 - **Pixel** : Gardez cette idée en tête : ce sera peut-être votre première création. Et rassurez-vous, nul besoin de savoir programmer. Vous apportez votre expertise; l'IA s'occupe du code.
 
@@ -15,7 +15,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 - **Pixel** : Au Centre d'éducation des adultes, chaque élève avance à son rythme, souvent dans un autre cours que son voisin.
 - **Pixel** : Que vous enseigniez les mathématiques, le français, l'anglais, les sciences ou un cours optionnel, ou que vous interveniez en intégration sociale, le constat est le même : plusieurs élèves ont besoin de vous au même moment.
-- **Puce** : Bonjour! Je m'appelle Puce. J'interviendrai à l'occasion pour apporter un complément d'information. Le premier : l'élève en difficulté n'ose pas toujours poser ses questions. Il a besoin de situations d'apprentissage stimulantes, qui le mettent en action.
+- **Puce** : Bonjour! Je m'appelle Puce. J'interviendrai pour apporter des compléments d'information et pour vous présenter les exemples. Un premier complément : l'élève en difficulté n'ose pas toujours poser ses questions. Il a besoin de situations d'apprentissage stimulantes, qui le mettent en action.
 - **Pixel** : Vous ne pouvez pas être partout à la fois, et c'est normal. Avec une page HTML conçue pour lui, l'élève découvre une autre façon d'apprendre : il est actif, il s'exerce et il progresse.
 
 ## 3. Une page HTML, c'est quoi?
@@ -50,62 +50,60 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 6. Exemple 1 : rétroaction et indications
 
-- **Pixel** : Voici un premier exemple, en mathématiques : un problème de rabais, comme on en voit en magasin. Remarquez l'encadré en haut de l'activité : la notion à l'étude et la consigne. L'élève sait ainsi pourquoi il fait l'exercice et comment le réaliser.
-- **Pixel** : L'élève répond vingt dollars. Cette réponse partielle a été prévue : un message lui signale qu'il a trouvé le montant du rabais et l'encourage à poursuivre.
-- **Puce** : Dans ce message, on reconnaît d'abord ce que l'élève a réussi, puis on indique la prochaine étape. Prévoir les erreurs fréquentes : c'est là que votre expertise fait toute la différence.
-- **Pixel** : S'il bloque, l'élève demande un indice. Une indication apparaît alors, une étape à la fois, selon son besoin.
-- **Pixel** : Quand la réponse est exacte, un message de félicitations s'affiche. L'élève qui comprend avance; celui qui éprouve une difficulté reçoit un coup de pouce et peut recommencer.
+- **Pixel** : Voici un premier exemple, en mathématiques : un problème de rabais. Puce, que fait l'élève dans cette activité?
+- **Puce** : En haut, l'élève trouve la notion à l'étude et la consigne. Il entre d'abord vingt dollars, une réponse partielle. Ce cas a été prévu : un message d'encouragement s'affiche, avec la prochaine étape.
+- **Puce** : S'il a besoin d'aide, il demande un indice. Les indications s'affichent une à une, selon son besoin.
+- **Puce** : Il entre ensuite la bonne réponse, et un message de félicitations s'affiche.
+- **Pixel** : Voilà l'intérêt du format HTML : chaque réponse reçoit une rétroaction que vous avez prévue, et l'élève peut recommencer autant de fois qu'il le souhaite.
 
 ## 7. Exemple 2 : voir les molécules
 
-- **Pixel** : Passons maintenant à un deuxième exemple, en sciences : changement physique ou changement chimique? La distinction est difficile, car on ne voit pas les molécules.
-- **Pixel** : Quand on chauffe la glace, l'élève voit les molécules : ordonnées dans la glace, elles glissent ensuite les unes sur les autres dans l'eau liquide, puis s'éloignent dans la vapeur. Chaque molécule reste pourtant une molécule d'eau, du H2O : c'est un changement physique.
-- **Pixel** : Quand le méthane brûle, les liaisons se brisent et les atomes se réarrangent en dioxyde de carbone et en eau. De nouvelles molécules apparaissent : c'est un changement chimique. Le compteur le confirme : aucun atome ne disparaît.
-- **Puce** : C'est la loi de conservation de la masse : rien ne se perd, rien ne se crée, tout se transforme. Les atomes se réarrangent, mais leur nombre reste le même. C'est d'ailleurs pourquoi on équilibre les équations chimiques.
-- **Pixel** : Une question vérifie ensuite la compréhension. En cas d'erreur, un message invite l'élève à retourner observer les molécules.
+- **Pixel** : Passons maintenant à un deuxième exemple, en sciences : changement physique ou changement chimique? Puce, qu'observe l'élève?
+- **Puce** : Il fait monter la température de la glace et voit les molécules d'eau s'éloigner peu à peu. Chacune reste une molécule d'eau : c'est un changement physique.
+- **Puce** : Il lance ensuite la combustion du méthane. Les atomes se réarrangent en nouvelles molécules, et un compteur montre qu'aucun atome ne disparaît.
+- **Puce** : Enfin, il répond à une question. En cas d'erreur, un message l'invite à retourner observer les molécules.
+- **Pixel** : Le format rend ainsi visible ce que l'œil ne peut pas voir.
 
 ## 8. Exemple 3 : un objectif, trois parcours
 
-- **Pixel** : Voyons ensuite un troisième exemple, en anglais : un même objectif, conjuguer un verbe au simple past, offert en trois parcours.
-- **Pixel** : Au parcours soutien, une banque de mots et un indice sont visibles dès le départ.
-- **Pixel** : Au parcours régulier, l'élève répond seul; les indications ne s'affichent que s'il en a besoin.
-- **Puce** : L'élève peut changer de parcours en tout temps. Commencer au parcours soutien, puis oser le défi : une belle façon de bâtir sa confiance.
-- **Pixel** : Au parcours défi, un verbe irrégulier, sans aide visible. Chacun avance à sa mesure, et personne n'est laissé de côté.
+- **Pixel** : Voyons ensuite un troisième exemple, en anglais : un même objectif, offert en trois parcours. Puce, en quoi ces parcours diffèrent-ils?
+- **Puce** : Au parcours soutien, une banque de mots et un indice sont visibles dès le départ.
+- **Puce** : Au parcours régulier, l'élève répond seul et affiche un indice au besoin.
+- **Puce** : Au parcours défi, aucune aide n'est visible. L'élève peut changer de parcours en tout temps.
+- **Pixel** : Une seule page suffit donc : chaque élève y avance à sa mesure.
 
 ## 9. Imager : le participe passé
 
-- **Pixel** : Passons maintenant aux documents explicatifs animés, qui permettent d'imager la matière. Commençons par un exemple en français, avec une notion qui donne du fil à retordre à bien des élèves : l'accord du participe passé employé avec avoir.
-- **Pixel** : La règle : le participe passé employé avec avoir s'accorde avec le complément direct, mais seulement si celui-ci est placé avant le verbe. Pour trouver le complément direct, on pose la question « qui? » ou « quoi? » après le verbe : j'ai mangé quoi? Les pommes.
-- **Pixel** : Pour retenir la règle, une petite histoire. Quand on écrit une phrase, l'auxiliaire avoir ne connaît que les mots déjà écrits, ceux qui le précèdent. Au moment d'accorder le participe, il regarde donc en arrière : s'il voit le complément direct, il sait avec quoi accorder; sinon, il ne peut pas accorder. D'où l'astuce : avoir regarde en arrière.
-- **Pixel** : Dans « J'ai mangé les pommes », le complément direct suit le verbe. Avoir regarde en arrière et ne voit rien : mangé reste invariable.
-- **Pixel** : Plaçons maintenant le complément devant : « Les pommes que j'ai mangées ». Avoir regarde en arrière et voit « les pommes », au féminin pluriel : le participe s'accorde, mangées, avec e, s. Prenez un instant pour observer la flèche et la terminaison.
-- **Puce** : Une nuance : avec l'auxiliaire être, le participe passé s'accorde avec le sujet, comme dans « elles sont parties ». L'astuce du regard en arrière ne vaut que pour avoir.
-- **Pixel** : L'élève met ensuite l'astuce en pratique avec une nouvelle phrase. Une explication claire et une image simple valent souvent mieux qu'une longue leçon.
+- **Pixel** : Passons maintenant aux documents explicatifs animés, qui permettent d'imager la matière. Commençons par un exemple en français : l'accord du participe passé employé avec avoir. Puce, que voit l'élève?
+- **Puce** : Il lit d'abord la règle, puis une astuce pour la retenir : avoir regarde en arrière.
+- **Puce** : Dans « J'ai mangé les pommes », le complément direct suit le verbe. Avoir ne le voit pas : mangé reste invariable.
+- **Puce** : Un clic place le complément devant le verbe. Une flèche apparaît, et la terminaison s'ajoute : mangées.
+- **Puce** : L'élève applique ensuite l'astuce dans une nouvelle phrase.
+- **Pixel** : L'animation rend la règle visible, et l'élève peut la revoir aussi souvent qu'il le souhaite.
 
 ## 10. Imager : l'équation-balance
 
-- **Pixel** : Poursuivons avec un exemple en mathématiques. Résoudre une équation reste abstrait pour bien des élèves. Imaginons-la plutôt comme une balance en équilibre : deux boîtes x et trois unités d'un côté, onze unités de l'autre.
-- **Pixel** : Que se passe-t-il si l'élève retire trois unités d'un seul côté? La balance penche : l'erreur saute aux yeux.
-- **Pixel** : S'il retire plutôt trois unités des deux côtés, la balance reste en équilibre : deux x égale huit. En partageant ensuite chaque côté en deux, il découvre que x vaut quatre.
-- **Puce** : C'est l'essence même d'une équation : le signe égal signifie que les deux côtés ont la même valeur. La balance rend ce signe concret.
-- **Pixel** : À droite, la démarche s'affiche étape par étape, chacune avec son explication, jusqu'à la vérification. L'astuce à retenir : ce qu'on fait d'un côté, on le fait de l'autre. L'image de la balance accompagnera l'élève dans tous ses exercices.
+- **Pixel** : Poursuivons avec un exemple en mathématiques : une équation représentée par une balance. Puce, que se passe-t-il à l'écran?
+- **Puce** : Si l'élève retire trois unités d'un seul côté, la balance penche : l'erreur saute aux yeux.
+- **Puce** : S'il les retire des deux côtés, la balance reste en équilibre. Il partage ensuite chaque côté en deux et trouve la valeur de x.
+- **Puce** : À droite, chaque étape de la démarche s'affiche avec son explication, jusqu'à la vérification.
+- **Pixel** : En manipulant la balance, l'élève peut se tromper sans conséquence et voir tout de suite l'effet de chaque geste.
 
 ## 11. Imager : le pont du temps
 
-- **Pixel** : Voyons maintenant un exemple en anglais. Choisir entre le simple past et le present perfect est un casse-tête pour bien des francophones, puisqu'en français, on dit « j'ai habité » dans les deux cas.
-- **Pixel** : Sur la ligne du temps, l'élève choisit un repère et observe le résultat. Prenons « in 2015 », c'est-à-dire « en 2015 » : l'action a eu lieu à ce moment précis et elle est terminée, sans lien avec aujourd'hui. On emploie donc le simple past : I lived in Montréal in 2015.
-- **Pixel** : Comparons avec « since 2015 », c'est-à-dire « depuis 2015 » : l'action a commencé en 2015 et dure encore. La phrase devient : I have lived in Rivière-du-Loup since 2015. L'astuce : le present perfect est un pont entre le passé et maintenant.
-- **Puce** : Un repère utile : le mot since accompagne souvent le present perfect, alors que yesterday annonce plutôt le simple past.
-- **Pixel** : L'élève explore ensuite les autres repères, puis vérifie sa compréhension. L'astuce du pont l'aide à choisir, phrase après phrase.
+- **Pixel** : Voyons maintenant un exemple en anglais : choisir entre deux temps du passé. Puce, comment l'élève s'y prend-il?
+- **Puce** : Il choisit un repère sur la ligne du temps. Avec « en 2015 », un point marque une action terminée, et la phrase s'affiche au temps qui convient.
+- **Puce** : Avec « depuis 2015 », un pont relie le passé à aujourd'hui, et le verbe change sous ses yeux.
+- **Puce** : Il explore ensuite les autres repères, puis répond à une question pour vérifier sa compréhension.
+- **Pixel** : La différence entre les deux temps devient ainsi visible, au lieu de rester abstraite.
 
 ## 12. Imager : NALDOM
 
-- **Pixel** : Terminons par un exemple en sciences : l'eutrophisation d'un lac. Six étapes liées les unes aux autres, souvent difficiles à retenir dans l'ordre.
-- **Pixel** : Un acronyme aide à les mémoriser : NALDOM. N pour nutriments : les engrais et les eaux usées apportent du phosphore et de l'azote au lac. A pour algues : nourries par ces nutriments, elles prolifèrent en surface.
-- **Pixel** : L pour lumière : la couche d'algues bloque la lumière, et les plantes du fond meurent. D pour décomposition : des bactéries décomposent cette matière morte.
-- **Pixel** : O pour oxygène : en décomposant cette matière, les bactéries consomment l'oxygène de l'eau. M pour mort : privés d'oxygène, les poissons meurent.
-- **Puce** : Bonne nouvelle : on peut agir. Réduire les engrais et conserver une bande de végétation en bordure de l'eau limitent l'apport de nutriments. On s'attaque ainsi à la lettre N, la source du problème.
-- **Pixel** : À chaque lettre, l'élève voit le lac se transformer. Il saisit les liens de cause à effet, et l'acronyme l'aide à retenir l'ordre des étapes. Voilà la force pédagogique de ces pages : rendre la matière visible, concrète et mémorable.
+- **Pixel** : Terminons par un exemple en sciences : l'eutrophisation d'un lac. Puce, comment l'élève retient-il les six étapes?
+- **Puce** : Il s'appuie sur l'acronyme NALDOM, dont chaque lettre est un bouton. À chaque clic, le lac se transforme : les nutriments arrivent, puis les algues prolifèrent.
+- **Puce** : Viennent ensuite la lumière bloquée, puis la décomposition de la matière morte.
+- **Puce** : Enfin, l'oxygène diminue, et les poissons meurent.
+- **Pixel** : L'élève voit ainsi les liens de cause à effet, et l'acronyme l'aide à retenir l'ordre des étapes. Voilà la force de ces pages : rendre la matière visible, concrète et mémorable.
 
 ## 13. Des idées pour chaque matière
 

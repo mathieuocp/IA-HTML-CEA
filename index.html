@@ -47,7 +47,7 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 .icon-btn:hover{border-color:var(--teal);background:var(--teal-soft)}
 .progress-track{height:5px;background:var(--border);flex-shrink:0}
 .progress-fill{height:100%;width:10%;background:linear-gradient(90deg,var(--head),var(--blue),var(--teal));transition:width .45s}
-.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 20rem}
+.main{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 20rem}
 .stage-col{display:flex;flex-direction:column;min-height:0;min-width:0}
 .stage-wrapper{flex:1;min-height:0;display:flex;padding:.7rem .9rem .3rem}
 .slide-card{width:100%;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-stage);border:1px solid var(--border);position:relative;overflow:hidden;display:flex;flex-direction:column}
@@ -481,6 +481,13 @@ svg.cycle{width:100%;height:16rem;display:block}
 #puce .m-head{transform-origin:50px 78px}
 .pbubble{position:relative;background:#fff;border:2.5px solid var(--amber-line);border-radius:1rem;padding:.45rem .75rem .55rem;max-width:25rem;font-size:.9rem;line-height:1.45;color:var(--ink);box-shadow:0 10px 26px rgba(6,46,82,.16);margin-bottom:1.8rem;opacity:0;transform:scale(.6) translateY(.6rem);transform-origin:0 100%;transition:opacity .3s,transform .4s cubic-bezier(.3,1.4,.5,1)}
 .puce-wrap.talk .pbubble{opacity:1;transform:none}
+/* Grand écran : Puce répond dans le panneau de Pixel, par-dessus sa bulle, pour ne rien cacher des démonstrations. */
+.puce-wrap.side{flex-direction:column-reverse;justify-content:flex-end;align-items:stretch;gap:.35rem;transform:translateY(1.2rem) scale(.96);transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .35s}
+.puce-wrap.side.on{transform:none}
+.main.puce-on #bubble > span{visibility:hidden}
+.puce-wrap.side .mascot.puce{width:4rem;align-self:flex-start;margin-left:.3rem}
+.puce-wrap.side .pbubble{flex:0 1 auto;min-height:0;max-width:none;margin:0;overflow-y:auto;scrollbar-width:none;transform-origin:1.6rem 100%}
+.puce-wrap.side .pbubble::before{left:1.4rem;bottom:-.6rem;transform:rotate(-45deg)}
 .pbubble::before{content:"";position:absolute;left:-.6rem;bottom:1rem;width:1rem;height:1rem;background:#fff;border-left:2.5px solid var(--amber-line);border-bottom:2.5px solid var(--amber-line);transform:rotate(45deg)}
 .pbubble .hid{visibility:hidden}
 .pbubble .who{font-size:.6rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink);margin-bottom:.1rem}
@@ -637,7 +644,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.55</span>
+      <span class="pill ver" title="Version de la présentation">v1.56</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -670,7 +677,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       <div class="file">📄 activite.html</div>
       <span class="bub b1">✅ Rétroaction</span><span class="bub b2">💡 Indications</span><span class="bub b3">🖐️ Manipulations</span><span class="bub b4">🧭 Parcours</span>
     </div>
-    <p class="hero-meta" id="heroMeta">🎯 Objectif : créer vos propres explications animées et activités interactives avec l'IA<br>⏱️ Environ 25 minutes (de 20 à 30, selon la vitesse de Pixel) · ensuite, questions et accompagnement avec Mathieu</p>
+    <p class="hero-meta" id="heroMeta">🎯 Objectif : créer vos propres explications animées et activités interactives avec l'IA<br>⏱️ Une vingtaine de minutes · ensuite, questions et accompagnement avec Mathieu</p>
     <p class="hero-hint">Touches : ← → pour naviguer · Espace pour pause ou reprise · F pour le plein écran</p>
   </div>
 </section>
@@ -1424,14 +1431,14 @@ const CONTENU = {
       "Bonjour à tous et à toutes, et bienvenue! La présentation d'aujourd'hui s'intitule « L'IA et les pages HTML : des alliées pour différencier ». Différencier renvoie ici à la différenciation pédagogique : adapter nos interventions aux besoins, au rythme et aux capacités de chaque élève, afin que chacun puisse progresser.",
       "Je m'appelle Pixel et je vous accompagnerai tout au long de la présentation. Ma voix de synthèse manque un peu d'émotion, mais l'important, c'est le contenu que nous allons explorer ensemble.",
       "Grâce à l'intelligence artificielle, nous pouvons maintenant créer des pages web animées, appelées pages HTML. Elles peuvent être utilisées pour expliquer une notion autrement, démontrer une démarche étape par étape ou permettre à l'élève de s'exercer avec un retour immédiat sur ses réponses. Comme on peut les adapter à chaque élève, elles soutiennent la différenciation pédagogique. À la fin de cette présentation, vous pourrez créer les vôtres avec l'IA.",
-      "La présentation dure environ vingt-cinq minutes : vingt si je parle vite, une demi-heure si je prends mon temps. Vous pouvez d'ailleurs régler ma vitesse sous ma bulle. Je présenterai le tout d'un trait; ensuite, Mathieu répondra à vos questions et vous guidera dans la mise en application.",
+      "La présentation dure une vingtaine de minutes, et la vitesse de la narration se règle sous ma bulle. Ensuite, Mathieu répondra à vos questions et vous guidera dans la mise en application.",
       "Avant de commencer, une réflexion : pensez à une notion difficile pour l'un de vos élèves. Qu'est-ce qui l'aiderait à la comprendre? Une image, une animation, un jeu-questionnaire, une manipulation?",
       "Gardez cette idée en tête : ce sera peut-être votre première création. Et rassurez-vous, nul besoin de savoir programmer. Vous apportez votre expertise; l'IA s'occupe du code."
     ],
     [ // 2 Une classe, plusieurs parcours
       "Au Centre d'éducation des adultes, chaque élève avance à son rythme, souvent dans un autre cours que son voisin.",
       "Que vous enseigniez les mathématiques, le français, l'anglais, les sciences ou un cours optionnel, ou que vous interveniez en intégration sociale, le constat est le même : plusieurs élèves ont besoin de vous au même moment.",
-      "Puce : Bonjour! Je m'appelle Puce. J'interviendrai à l'occasion pour apporter un complément d'information. Le premier : l'élève en difficulté n'ose pas toujours poser ses questions. Il a besoin de situations d'apprentissage stimulantes, qui le mettent en action.",
+      "Puce : Bonjour! Je m'appelle Puce. J'interviendrai pour apporter des compléments d'information et pour vous présenter les exemples. Un premier complément : l'élève en difficulté n'ose pas toujours poser ses questions. Il a besoin de situations d'apprentissage stimulantes, qui le mettent en action.",
       "Vous ne pouvez pas être partout à la fois, et c'est normal. Avec une page HTML conçue pour lui, l'élève découvre une autre façon d'apprendre : il est actif, il s'exerce et il progresse."
     ],
     [ // 3 Une page HTML, c'est quoi?
@@ -1462,56 +1469,54 @@ const CONTENU = {
       "Retenez l'essentiel : une activité interactive met l'élève en action. Il s'exerce, il recommence et il reçoit, au bon moment, les indications dont il a besoin. Voyons maintenant trois exemples."
     ],
     [ // 6 Exemple 1 : rétroaction et indications
-      "Voici un premier exemple, en mathématiques : un problème de rabais, comme on en voit en magasin. Remarquez l'encadré en haut de l'activité : la notion à l'étude et la consigne. L'élève sait ainsi pourquoi il fait l'exercice et comment le réaliser.",
-      "L'élève répond vingt dollars. Cette réponse partielle a été prévue : un message lui signale qu'il a trouvé le montant du rabais et l'encourage à poursuivre.",
-      "Puce : Dans ce message, on reconnaît d'abord ce que l'élève a réussi, puis on indique la prochaine étape. Prévoir les erreurs fréquentes : c'est là que votre expertise fait toute la différence.",
-      "S'il bloque, l'élève demande un indice. Une indication apparaît alors, une étape à la fois, selon son besoin.",
-      "Quand la réponse est exacte, un message de félicitations s'affiche. L'élève qui comprend avance; celui qui éprouve une difficulté reçoit un coup de pouce et peut recommencer."
+      "Voici un premier exemple, en mathématiques : un problème de rabais. Puce, que fait l'élève dans cette activité?",
+      "Puce : En haut, l'élève trouve la notion à l'étude et la consigne. Il entre d'abord vingt dollars, une réponse partielle. Ce cas a été prévu : un message d'encouragement s'affiche, avec la prochaine étape.",
+      "Puce : S'il a besoin d'aide, il demande un indice. Les indications s'affichent une à une, selon son besoin.",
+      "Puce : Il entre ensuite la bonne réponse, et un message de félicitations s'affiche.",
+      "Voilà l'intérêt du format HTML : chaque réponse reçoit une rétroaction que vous avez prévue, et l'élève peut recommencer autant de fois qu'il le souhaite."
     ],
     [ // 7 Exemple 2 : voir les molécules
-      "Passons maintenant à un deuxième exemple, en sciences : changement physique ou changement chimique? La distinction est difficile, car on ne voit pas les molécules.",
-      "Quand on chauffe la glace, l'élève voit les molécules : ordonnées dans la glace, elles glissent ensuite les unes sur les autres dans l'eau liquide, puis s'éloignent dans la vapeur. Chaque molécule reste pourtant une molécule d'eau, du H2O : c'est un changement physique.",
-      "Quand le méthane brûle, les liaisons se brisent et les atomes se réarrangent en dioxyde de carbone et en eau. De nouvelles molécules apparaissent : c'est un changement chimique. Le compteur le confirme : aucun atome ne disparaît.",
-      "Puce : C'est la loi de conservation de la masse : rien ne se perd, rien ne se crée, tout se transforme. Les atomes se réarrangent, mais leur nombre reste le même. C'est d'ailleurs pourquoi on équilibre les équations chimiques.",
-      "Une question vérifie ensuite la compréhension. En cas d'erreur, un message invite l'élève à retourner observer les molécules."
+      "Passons maintenant à un deuxième exemple, en sciences : changement physique ou changement chimique? Puce, qu'observe l'élève?",
+      "Puce : Il fait monter la température de la glace et voit les molécules d'eau s'éloigner peu à peu. Chacune reste une molécule d'eau : c'est un changement physique.",
+      "Puce : Il lance ensuite la combustion du méthane. Les atomes se réarrangent en nouvelles molécules, et un compteur montre qu'aucun atome ne disparaît.",
+      "Puce : Enfin, il répond à une question. En cas d'erreur, un message l'invite à retourner observer les molécules.",
+      "Le format rend ainsi visible ce que l'œil ne peut pas voir."
     ],
     [ // 8 Exemple 3 : un objectif, trois parcours
-      "Voyons ensuite un troisième exemple, en anglais : un même objectif, conjuguer un verbe au simple past, offert en trois parcours.",
-      "Au parcours soutien, une banque de mots et un indice sont visibles dès le départ.",
-      "Au parcours régulier, l'élève répond seul; les indications ne s'affichent que s'il en a besoin.",
-      "Puce : L'élève peut changer de parcours en tout temps. Commencer au parcours soutien, puis oser le défi : une belle façon de bâtir sa confiance.",
-      "Au parcours défi, un verbe irrégulier, sans aide visible. Chacun avance à sa mesure, et personne n'est laissé de côté."
+      "Voyons ensuite un troisième exemple, en anglais : un même objectif, offert en trois parcours. Puce, en quoi ces parcours diffèrent-ils?",
+      "Puce : Au parcours soutien, une banque de mots et un indice sont visibles dès le départ.",
+      "Puce : Au parcours régulier, l'élève répond seul et affiche un indice au besoin.",
+      "Puce : Au parcours défi, aucune aide n'est visible. L'élève peut changer de parcours en tout temps.",
+      "Une seule page suffit donc : chaque élève y avance à sa mesure."
     ],
     [ // 9 Imager : le participe passé
-      "Passons maintenant aux documents explicatifs animés, qui permettent d'imager la matière. Commençons par un exemple en français, avec une notion qui donne du fil à retordre à bien des élèves : l'accord du participe passé employé avec avoir.",
-      "La règle : le participe passé employé avec avoir s'accorde avec le complément direct, mais seulement si celui-ci est placé avant le verbe. Pour trouver le complément direct, on pose la question « qui? » ou « quoi? » après le verbe : j'ai mangé quoi? Les pommes.",
-      "Pour retenir la règle, une petite histoire. Quand on écrit une phrase, l'auxiliaire avoir ne connaît que les mots déjà écrits, ceux qui le précèdent. Au moment d'accorder le participe, il regarde donc en arrière : s'il voit le complément direct, il sait avec quoi accorder; sinon, il ne peut pas accorder. D'où l'astuce : avoir regarde en arrière.",
-      "Dans « J'ai mangé les pommes », le complément direct suit le verbe. Avoir regarde en arrière et ne voit rien : mangé reste invariable.",
-      "Plaçons maintenant le complément devant : « Les pommes que j'ai mangées ». Avoir regarde en arrière et voit « les pommes », au féminin pluriel : le participe s'accorde, mangées, avec e, s. Prenez un instant pour observer la flèche et la terminaison.",
-      "Puce : Une nuance : avec l'auxiliaire être, le participe passé s'accorde avec le sujet, comme dans « elles sont parties ». L'astuce du regard en arrière ne vaut que pour avoir.",
-      "L'élève met ensuite l'astuce en pratique avec une nouvelle phrase. Une explication claire et une image simple valent souvent mieux qu'une longue leçon."
+      "Passons maintenant aux documents explicatifs animés, qui permettent d'imager la matière. Commençons par un exemple en français : l'accord du participe passé employé avec avoir. Puce, que voit l'élève?",
+      "Puce : Il lit d'abord la règle, puis une astuce pour la retenir : avoir regarde en arrière.",
+      "Puce : Dans « J'ai mangé les pommes », le complément direct suit le verbe. Avoir ne le voit pas : mangé reste invariable.",
+      "Puce : Un clic place le complément devant le verbe. Une flèche apparaît, et la terminaison s'ajoute : mangées.",
+      "Puce : L'élève applique ensuite l'astuce dans une nouvelle phrase.",
+      "L'animation rend la règle visible, et l'élève peut la revoir aussi souvent qu'il le souhaite."
     ],
     [ // 10 Imager : l'équation-balance
-      "Poursuivons avec un exemple en mathématiques. Résoudre une équation reste abstrait pour bien des élèves. Imaginons-la plutôt comme une balance en équilibre : deux boîtes x et trois unités d'un côté, onze unités de l'autre.",
-      "Que se passe-t-il si l'élève retire trois unités d'un seul côté? La balance penche : l'erreur saute aux yeux.",
-      "S'il retire plutôt trois unités des deux côtés, la balance reste en équilibre : deux x égale huit. En partageant ensuite chaque côté en deux, il découvre que x vaut quatre.",
-      "Puce : C'est l'essence même d'une équation : le signe égal signifie que les deux côtés ont la même valeur. La balance rend ce signe concret.",
-      "À droite, la démarche s'affiche étape par étape, chacune avec son explication, jusqu'à la vérification. L'astuce à retenir : ce qu'on fait d'un côté, on le fait de l'autre. L'image de la balance accompagnera l'élève dans tous ses exercices."
+      "Poursuivons avec un exemple en mathématiques : une équation représentée par une balance. Puce, que se passe-t-il à l'écran?",
+      "Puce : Si l'élève retire trois unités d'un seul côté, la balance penche : l'erreur saute aux yeux.",
+      "Puce : S'il les retire des deux côtés, la balance reste en équilibre. Il partage ensuite chaque côté en deux et trouve la valeur de x.",
+      "Puce : À droite, chaque étape de la démarche s'affiche avec son explication, jusqu'à la vérification.",
+      "En manipulant la balance, l'élève peut se tromper sans conséquence et voir tout de suite l'effet de chaque geste."
     ],
     [ // 11 Imager : le pont du temps
-      "Voyons maintenant un exemple en anglais. Choisir entre le simple past et le present perfect est un casse-tête pour bien des francophones, puisqu'en français, on dit « j'ai habité » dans les deux cas.",
-      "Sur la ligne du temps, l'élève choisit un repère et observe le résultat. Prenons « in 2015 », c'est-à-dire « en 2015 » : l'action a eu lieu à ce moment précis et elle est terminée, sans lien avec aujourd'hui. On emploie donc le simple past : I lived in Montréal in 2015.",
-      "Comparons avec « since 2015 », c'est-à-dire « depuis 2015 » : l'action a commencé en 2015 et dure encore. La phrase devient : I have lived in Rivière-du-Loup since 2015. L'astuce : le present perfect est un pont entre le passé et maintenant.",
-      "Puce : Un repère utile : le mot since accompagne souvent le present perfect, alors que yesterday annonce plutôt le simple past.",
-      "L'élève explore ensuite les autres repères, puis vérifie sa compréhension. L'astuce du pont l'aide à choisir, phrase après phrase."
+      "Voyons maintenant un exemple en anglais : choisir entre deux temps du passé. Puce, comment l'élève s'y prend-il?",
+      "Puce : Il choisit un repère sur la ligne du temps. Avec « en 2015 », un point marque une action terminée, et la phrase s'affiche au temps qui convient.",
+      "Puce : Avec « depuis 2015 », un pont relie le passé à aujourd'hui, et le verbe change sous ses yeux.",
+      "Puce : Il explore ensuite les autres repères, puis répond à une question pour vérifier sa compréhension.",
+      "La différence entre les deux temps devient ainsi visible, au lieu de rester abstraite."
     ],
     [ // 12 Imager : NALDOM
-      "Terminons par un exemple en sciences : l'eutrophisation d'un lac. Six étapes liées les unes aux autres, souvent difficiles à retenir dans l'ordre.",
-      "Un acronyme aide à les mémoriser : NALDOM. N pour nutriments : les engrais et les eaux usées apportent du phosphore et de l'azote au lac. A pour algues : nourries par ces nutriments, elles prolifèrent en surface.",
-      "L pour lumière : la couche d'algues bloque la lumière, et les plantes du fond meurent. D pour décomposition : des bactéries décomposent cette matière morte.",
-      "O pour oxygène : en décomposant cette matière, les bactéries consomment l'oxygène de l'eau. M pour mort : privés d'oxygène, les poissons meurent.",
-      "Puce : Bonne nouvelle : on peut agir. Réduire les engrais et conserver une bande de végétation en bordure de l'eau limitent l'apport de nutriments. On s'attaque ainsi à la lettre N, la source du problème.",
-      "À chaque lettre, l'élève voit le lac se transformer. Il saisit les liens de cause à effet, et l'acronyme l'aide à retenir l'ordre des étapes. Voilà la force pédagogique de ces pages : rendre la matière visible, concrète et mémorable."
+      "Terminons par un exemple en sciences : l'eutrophisation d'un lac. Puce, comment l'élève retient-il les six étapes?",
+      "Puce : Il s'appuie sur l'acronyme NALDOM, dont chaque lettre est un bouton. À chaque clic, le lac se transforme : les nutriments arrivent, puis les algues prolifèrent.",
+      "Puce : Viennent ensuite la lumière bloquée, puis la décomposition de la matière morte.",
+      "Puce : Enfin, l'oxygène diminue, et les poissons meurent.",
+      "L'élève voit ainsi les liens de cause à effet, et l'acronyme l'aide à retenir l'ordre des étapes. Voilà la force de ces pages : rendre la matière visible, concrète et mémorable."
     ],
     [ // 13 Des idées pour chaque matière
       "Toutes les matières peuvent en profiter. En mathématiques, on peut accompagner la résolution de problèmes par des indications graduelles.",
@@ -2530,12 +2535,12 @@ const GuideModal = {
 const PAUSES = {
   '0:4': 3500,                              // penser à une notion difficile
   '2:1': 1200,                              // document statique ou page interactive
-  '5:3': 1500,                              // indices progressifs
-  '6:1': 2000, '6:2': 2500,                 // molécules : physique, puis chimique
-  '8:1': 2000, '8:2': 2000, '8:4': 3000,    // participe passé : règle, histoire, observation
-  '9:1': 2000, '9:2': 2500,                 // balance : erreur, résolution
-  '10:1': 2000, '10:2': 2500,               // ligne du temps
-  '11:1': 1500, '11:2': 1500, '11:3': 2000, // NALDOM
+  '5:2': 1500,                              // indices progressifs
+  '6:1': 1500, '6:2': 2000,                 // molécules : physique, puis chimique
+  '8:3': 2500,                              // participe passé : observer la flèche
+  '9:1': 1500, '9:2': 2000,                 // balance : erreur, résolution
+  '10:1': 1500, '10:2': 2000,               // ligne du temps
+  '11:1': 1000, '11:2': 1000, '11:3': 1500, // NALDOM
   '12:4': 3500,                             // repenser à sa notion difficile
   '14:3': 1500                              // cycle de création
 };
@@ -2545,10 +2550,20 @@ const Puce = {
   el: null, talk: false, mt: 0, side: 1, pauseUntil: 0, st: 'off', hideT: 0, clearT: 0,
   speaking: Mascot.speaking, boundary: Mascot.boundary, tilt: Mascot.tilt, mouthLoop: Mascot.mouthLoop, pose: Mascot.pose,
   // Séquence : Puce surgit, la bulle s'ouvre, Puce parle, la bulle se ferme, puis Puce se cache.
+  place() {
+    const w = $id('puceWrap');
+    if (window.innerWidth <= 900) { w.classList.remove('side'); w.removeAttribute('style'); return; }
+    // Zone : la bulle de Pixel. La bulle de Puce s'ouvre en haut de cette zone, Puce juste en dessous.
+    const m = $('.main').getBoundingClientRect(), b = $id('bubble').getBoundingClientRect();
+    w.classList.add('side');
+    w.style.left = (b.left - m.left + 6) + 'px'; w.style.width = (b.width - 12) + 'px';
+    w.style.top = (b.top - m.top + 6) + 'px'; w.style.height = (b.height - 12) + 'px'; w.style.bottom = 'auto';
+  },
   async popIn() {
     clearTimeout(this.hideT); clearTimeout(this.clearT);
+    this.place();
     if (this.st === 'on') return;
-    this.st = 'on'; $id('puceWrap').classList.add('on');
+    this.st = 'on'; $id('puceWrap').classList.add('on'); $('.main').classList.toggle('puce-on', $id('puceWrap').classList.contains('side'));
     await wait(REDUCED ? 0 : 650);
   },
   async bubbleIn() {
@@ -2561,7 +2576,7 @@ const Puce = {
   popOut(delay) {
     clearTimeout(this.hideT);
     this.hideT = setTimeout(() => {
-      this.st = 'off'; $id('puceWrap').classList.remove('on', 'talk'); this.speaking(false);
+      this.st = 'off'; $id('puceWrap').classList.remove('on', 'talk'); $('.main').classList.remove('puce-on'); this.speaking(false);
       // Le texte est effacé une fois Puce cachée : à son retour, la bulle s'ouvre sur le nouveau texte.
       clearTimeout(this.clearT); this.clearT = setTimeout(() => { PBubble.vis.textContent = ''; PBubble.hid.textContent = ''; }, 800);
     }, delay || 0);
@@ -2663,57 +2678,55 @@ const BEATS = [
     { pose: 'celebrate', act: async () => { lit($id('msg5')); } }
   ],
   /* 6 */ [
-    { pose: 'point', act: async () => { } },
-    { pose: 'think', act: async ctx => { lit($id('m6a')); if (!await typeInto($id('mIn'), '20', ctx, 4)) return; await ghost($id('mCheck'), ctx, { wait: 600 }); } },
-    { pose: 'idle' },
-    { pose: 'point', act: async ctx => {
+    { pose: 'point' },
+    { pose: 'idle', act: async ctx => { lit($id('m6a')); if (!await typeInto($id('mIn'), '20', ctx, 4)) return; await ghost($id('mCheck'), ctx, { wait: 600 }); } },
+    { pose: 'idle', act: async ctx => {
       lit($id('m6b'));
       for (let n = 0; n < 3; n++) { if (Math6.level > n) continue; if (!await ghost($id('mHint'), ctx, { wait: 700 })) return; if (!await ctx.sleep(1700)) return; } } },
-    { pose: 'celebrate', act: async ctx => { lit($id('m6c')); if (Math6.solved) return; if (!await typeInto($id('mIn'), '60', ctx, 4)) return; await ghost($id('mCheck'), ctx, { wait: 600 }); } }
+    { pose: 'idle', act: async ctx => { if (Math6.solved) return; if (!await typeInto($id('mIn'), '60', ctx, 4)) return; await ghost($id('mCheck'), ctx, { wait: 600 }); } },
+    { pose: 'celebrate', act: async () => { lit($id('m6c')); } }
   ],
   /* 7 */ [
     { pose: 'point', act: async () => { lit($id('l7a')); } },
-    { pose: 'think', act: async ctx => { Mol.setMode('water'); if (!await Mol.sweep(ctx, -10, 50, 3500)) return; if (!await ctx.sleep(1500)) return; await Mol.sweep(ctx, 50, 110, 3000); } },
-    { pose: 'point', act: async ctx => { lit($id('l7b')); if (!await ghost($('#moModes [data-m="ch4"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(1200)) return; await ghost($id('moRun'), ctx, { wait: 700 }); } },
-    { pose: 'idle' },
-    { pose: 'celebrate', act: async ctx => { lit($id('l7c')); if (!await ghost($('#moOpts [data-v="bout"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2800)) return; await ghost($('#moOpts [data-v="brule"]'), ctx, { wait: 700 }); } }
+    { pose: 'idle', act: async ctx => { Mol.setMode('water'); if (!await Mol.sweep(ctx, -10, 50, 3500)) return; if (!await ctx.sleep(1500)) return; await Mol.sweep(ctx, 50, 110, 3000); } },
+    { pose: 'idle', act: async ctx => { lit($id('l7b')); if (!await ghost($('#moModes [data-m="ch4"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(1200)) return; await ghost($id('moRun'), ctx, { wait: 700 }); } },
+    { pose: 'idle', act: async ctx => { lit($id('l7c')); if (!await ghost($('#moOpts [data-v="bout"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2800)) return; await ghost($('#moOpts [data-v="brule"]'), ctx, { wait: 700 }); } },
+    { pose: 'celebrate' }
   ],
   /* 8 */ [
-    { pose: 'point', act: async () => { } },
-    { pose: 'point', act: async ctx => { lit($id('p8a')); if (!await ghost($('#parcours [data-p="soutien"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(900)) return; await ghost($('#pBank [data-w="walked"]'), ctx, { wait: 700 }); } },
-    { pose: 'think', act: async ctx => { lit($id('p8b')); if (!await ghost($('#parcours [data-p="regulier"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(1200)) return; await ghost($id('pHint'), ctx, { wait: 700 }); } },
-    { pose: 'idle' },
-    { pose: 'celebrate', act: async ctx => { lit($id('p8c')); if (!await ghost($('#parcours [data-p="defi"]'), ctx, { wait: 600 })) return; if (!await typeInto($id('pIn'), 'went', ctx, 4)) return; await ghost($id('pCheck'), ctx, { wait: 600 }); } }
+    { pose: 'point' },
+    { pose: 'idle', act: async ctx => { lit($id('p8a')); if (!await ghost($('#parcours [data-p="soutien"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(900)) return; await ghost($('#pBank [data-w="walked"]'), ctx, { wait: 700 }); } },
+    { pose: 'idle', act: async ctx => { lit($id('p8b')); if (!await ghost($('#parcours [data-p="regulier"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(1200)) return; await ghost($id('pHint'), ctx, { wait: 700 }); } },
+    { pose: 'idle', act: async ctx => { lit($id('p8c')); if (!await ghost($('#parcours [data-p="defi"]'), ctx, { wait: 600 })) return; if (!await typeInto($id('pIn'), 'went', ctx, 4)) return; await ghost($id('pCheck'), ctx, { wait: 600 }); } },
+    { pose: 'celebrate' }
   ],
   /* 9 Imager · Français */ [
     { pose: 'point' },
-    { pose: 'think', act: async () => { lit($id('frA')); } },
-    { pose: 'think' },
-    { pose: 'point', act: async ctx => { await ghost($id('ppAux'), ctx, { click: false, wait: 1400 }); } },
-    { pose: 'point', act: async ctx => { lit($id('frB')); if (!await ctx.sleep(1500)) return; await ghost($id('ppMove'), ctx, { wait: 800 }); } },
-    { pose: 'idle' },
-    { pose: 'celebrate', act: async ctx => { lit($id('frC')); if (!await ghost($('#ppOpts [data-v="écrit"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2800)) return; await ghost($('#ppOpts [data-v="écrites"]'), ctx, { wait: 700 }); } }
+    { pose: 'idle', act: async () => { lit($id('frA')); } },
+    { pose: 'idle', act: async ctx => { await ghost($id('ppAux'), ctx, { click: false, wait: 1400 }); } },
+    { pose: 'idle', act: async ctx => { lit($id('frB')); await ghost($id('ppMove'), ctx, { wait: 800 }); } },
+    { pose: 'idle', act: async ctx => { lit($id('frC')); if (!await ghost($('#ppOpts [data-v="écrit"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2800)) return; await ghost($('#ppOpts [data-v="écrites"]'), ctx, { wait: 700 }); } },
+    { pose: 'celebrate' }
   ],
   /* 10 Imager · Mathématiques */ [
-    { pose: 'point', act: async () => { lit($id('mSteps')); } },
-    { pose: 'think', act: async ctx => { await ghost($id('eqTrap'), ctx, { wait: 800 }); } },
-    { pose: 'point', act: async ctx => { if (!await ghost($id('eqMinus'), ctx, { wait: 800 })) return; if (!await ctx.sleep(3800)) return; await ghost($id('eqDiv'), ctx, { wait: 700 }); } },
-    { pose: 'idle' },
+    { pose: 'point' },
+    { pose: 'idle', act: async ctx => { await ghost($id('eqTrap'), ctx, { wait: 800 }); } },
+    { pose: 'idle', act: async ctx => { if (!await ghost($id('eqMinus'), ctx, { wait: 800 })) return; if (!await ctx.sleep(3000)) return; await ghost($id('eqDiv'), ctx, { wait: 700 }); } },
+    { pose: 'idle', act: async () => { lit($id('mSteps')); } },
     { pose: 'celebrate' }
   ],
   /* 11 Imager · Anglais */ [
-    { pose: 'think' },
-    { pose: 'point', act: async ctx => { lit($id('enB')); await ghost($('#enChips [data-k="y2015"]'), ctx, { wait: 800 }); } },
-    { pose: 'point', act: async ctx => { lit($id('enC')); if (!await ghost($('#enChips [data-k="since"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(3500)) return; lit($id('enA')); } },
-    { pose: 'idle' },
-    { pose: 'celebrate', act: async ctx => { if (!await ghost($('#enChips [data-k="ever"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(2200)) return; if (!await ghost($('#enOpts [data-v="worked"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(2600)) return; await ghost($('#enOpts [data-v="has worked"]'), ctx, { wait: 700 }); } }
+    { pose: 'point' },
+    { pose: 'idle', act: async ctx => { lit($id('enB')); await ghost($('#enChips [data-k="y2015"]'), ctx, { wait: 800 }); } },
+    { pose: 'idle', act: async ctx => { lit($id('enC')); if (!await ghost($('#enChips [data-k="since"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2500)) return; lit($id('enA')); } },
+    { pose: 'idle', act: async ctx => { if (!await ghost($('#enChips [data-k="ever"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(2200)) return; if (!await ghost($('#enOpts [data-v="worked"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(2600)) return; await ghost($('#enOpts [data-v="has worked"]'), ctx, { wait: 700 }); } },
+    { pose: 'celebrate' }
   ],
   /* 12 Imager · Sciences */ [
     { pose: 'point' },
-    { pose: 'point', act: async ctx => { lit($id('euSa')); if (!await ghost($('#euLetters [data-s="1"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(7500)) return; await ghost($('#euLetters [data-s="2"]'), ctx, { wait: 600 }); } },
-    { pose: 'think', act: async ctx => { lit($id('euSb')); if (!await ghost($('#euLetters [data-s="3"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(5500)) return; await ghost($('#euLetters [data-s="4"]'), ctx, { wait: 600 }); } },
-    { pose: 'point', act: async ctx => { if (!await ghost($('#euLetters [data-s="5"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(5000)) return; await ghost($('#euLetters [data-s="6"]'), ctx, { wait: 600 }); } },
-    { pose: 'idle' },
+    { pose: 'idle', act: async ctx => { lit($id('euSa')); if (!await ghost($('#euLetters [data-s="1"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(3500)) return; await ghost($('#euLetters [data-s="2"]'), ctx, { wait: 600 }); } },
+    { pose: 'idle', act: async ctx => { lit($id('euSb')); if (!await ghost($('#euLetters [data-s="3"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(2500)) return; await ghost($('#euLetters [data-s="4"]'), ctx, { wait: 600 }); } },
+    { pose: 'idle', act: async ctx => { if (!await ghost($('#euLetters [data-s="5"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(2000)) return; await ghost($('#euLetters [data-s="6"]'), ctx, { wait: 600 }); } },
     { pose: 'celebrate', act: async () => { lit($id('euSc')); } }
   ],
   /* 13 */ [
@@ -2949,6 +2962,7 @@ window.addEventListener('DOMContentLoaded', () => {
   wire(); Zoom.apply(); refreshVoiceUI();
   RESETS.forEach(r => r()); Prompt.full();
   slides.forEach(s => s.classList.remove('active')); slides[0].classList.add('active');
+  $('.main').appendChild($id('puceWrap')); window.addEventListener('resize', () => { if (Puce.st === 'on') Puce.place(); });
   chrome(); setPlayUI('idle'); Mascot.pose('idle'); Mascot.mouthLoop(); Puce.el = $id('puce'); Puce.mouthLoop(); Bubble.showAll(CONTENU.accueil);
   Guide.reset();
   Intro.prepare();
