@@ -33,6 +33,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.38** : diapo 3, le HTML présenté comme une valeur ajoutée qui complète le papier, sans le remplacer.
 - **v1.37** : diapo 3, passage sur le papier et la page animée reformulé.
 - **v1.36** : retrait des gros boutons de l'accueil (la présentation démarre seule).
 - **v1.35** : plein écran corrigé (le bouton devient « Quitter le plein écran » et en sort au 2e clic; message pour F11).
