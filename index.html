@@ -409,7 +409,16 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
    NARRATEUR
    ========================================================================== */
 .narrator-side{background:linear-gradient(180deg,var(--teal-soft),var(--surface));border-left:1px solid var(--border);padding:.6rem .8rem;display:flex;flex-direction:column;gap:.5rem;min-height:0;overflow-y:auto}
-.mascot{width:7rem;height:auto;display:block;margin:0 auto;overflow:visible}
+.mascot{width:7rem;height:auto;display:block;margin:0 auto;overflow:visible;position:relative;z-index:1;transition:transform .9s cubic-bezier(.3,1.45,.5,1),opacity .6s}
+.bubble{z-index:2}
+.mascot.hide{transform:translateY(94%)}
+.mascot.hide .m-bulb{animation:glow 1.1s ease-in-out infinite alternate}
+.mascot.peek{transform:translateY(50%) rotate(-12deg)}
+.mascot .m-pupils{transition:transform .4s}
+.mascot .m-blush{transition:opacity .4s}
+.mascot.pose-shy .m-pupils{transform:translate(-3px,2px)}
+.mascot.pose-shy .m-blush{opacity:1}
+.mascot.pose-shy .m-arm-l{transform:rotate(165deg)}
 .mascot .m-eyes{transform-origin:60px 44px;animation:blink 4.8s infinite}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 .mascot .m-mouth{transform-origin:60px 58px;transform:scaleY(.7)}
@@ -455,6 +464,8 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
   .narrator-side{border-left:none;border-top:1px solid var(--border);display:grid;grid-template-columns:5rem 1fr;grid-template-areas:"m b" "c c";max-height:45vh}
   .mascot{width:5rem;grid-area:m}.bubble{grid-area:b;min-height:4rem;font-size:.85rem}.bubble::before{display:none}
   .n-extra{grid-area:c}
+  .mascot.hide{transform:scale(.4);opacity:0}
+  .mascot.peek{transform:rotate(-12deg) scale(.85)}
   .compare,.build,.roles,.forces,.demo-grid,.start,.lab{grid-template-columns:1fr}
   .arrow-big{transform:rotate(90deg);text-align:center}
   .ideas{grid-template-columns:1fr 1fr}
@@ -526,7 +537,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.6</span>
+      <span class="pill ver" title="Version de la présentation">v1.7</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -1107,7 +1118,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
     </section>
 
     <aside class="narrator-side" aria-label="Narrateur Pixel">
-      <svg class="mascot" id="mascot" viewBox="0 0 120 140" role="img" aria-label="Pixel, le robot narrateur">
+      <svg class="mascot hide" id="mascot" viewBox="0 0 120 140" role="img" aria-label="Pixel, le robot narrateur">
         <g class="m-all">
           <rect x="40" y="124" width="16" height="9" rx="4" fill="#062E52"/><rect x="64" y="124" width="16" height="9" rx="4" fill="#062E52"/>
           <g class="m-arm-l"><rect x="23" y="94" width="11" height="26" rx="5.5" fill="#007B93"/><circle cx="28.5" cy="123" r="6" fill="#E6F4F7" stroke="#062E52" stroke-width="2"/></g>
@@ -1120,7 +1131,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
           <rect x="30" y="24" width="60" height="46" rx="14" fill="#E6F4F7"/>
           <g class="m-eyes"><circle cx="46" cy="44" r="6.5" fill="#062E52"/><circle cx="74" cy="44" r="6.5" fill="#062E52"/>
             <g class="m-pupils"><circle cx="48" cy="42" r="2.2" fill="#fff"/><circle cx="76" cy="42" r="2.2" fill="#fff"/></g></g>
-          <circle cx="38" cy="56" r="4" fill="#F4A9A0" opacity=".7"/><circle cx="82" cy="56" r="4" fill="#F4A9A0" opacity=".7"/>
+          <circle class="m-blush" cx="38" cy="56" r="4" fill="#F4A9A0" opacity=".7"/><circle class="m-blush" cx="82" cy="56" r="4" fill="#F4A9A0" opacity=".7"/>
           <ellipse class="m-mouth" cx="60" cy="58" rx="9" ry="4" fill="#062E52"/>
         </g>
         <g class="m-think" fill="#007B93"><circle cx="100" cy="22" r="3"/><circle cx="108" cy="13" r="4"/><circle cx="114" cy="2" r="5"/></g>
@@ -1162,10 +1173,11 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
    ========================================================================== */
 const CONTENU = {
   pauseEntreDiapos: 1200,
-  accueil: "Bonjour! Je suis Pixel. Cliquez sur « Lancer la présentation automatique » et je m'occupe du reste. Vous préférez avancer à votre rythme? Choisissez « Avancer manuellement ».",
+  accueil: "Bienvenue! Cliquez sur « Lancer la présentation automatique » pour commencer. Vous préférez avancer à votre rythme? Choisissez « Avancer manuellement ». (Psst… quelqu'un se cache derrière cette boîte.)",
   narration: [
     [ // 1
-      "Bonjour à toutes et à tous, et bienvenue! Je m'appelle Pixel, et je vous accompagne pendant quelques minutes.",
+      "Euh… allô? Je n'osais pas trop me montrer…",
+      "Mais oui, la voix synthétique, c'est moi! Je m'appelle Pixel, et c'est moi qui vais vous guider tout au long de la présentation. Bonjour à toutes et à tous, et bienvenue!",
       "Aujourd'hui, nous allons découvrir l'une des possibilités que l'intelligence artificielle met à notre disposition : créer des activités interactives, sous forme de page web, pour aider nos élèves à s'approprier les notions avec lesquelles ils ont habituellement de la difficulté.",
       "Avant de débuter, je vous invite à réfléchir. Pensez à une notion difficile pour l'un de vos élèves. Qu'est-ce qui pourrait l'aider à la comprendre? Une image, une animation, un jeu-questionnaire, une manipulation?",
       "Gardez cette idée en tête tout au long de la présentation : c'est peut-être votre première activité. Et rassurez-vous, pas besoin de savoir programmer. Vous apportez votre expertise, et l'IA s'occupe du code."
@@ -1412,7 +1424,10 @@ function speakOne(text, v, rate, onboundary) {
    ========================================================================== */
 const Mascot = {
   el: $id('mascot'),
-  pose(p) { this.el.classList.remove('pose-point', 'pose-think', 'pose-celebrate', 'pose-wave'); if (p && p !== 'idle') this.el.classList.add('pose-' + p); },
+  st: 'hide',
+  place(st) { this.st = st; this.el.classList.remove('hide', 'peek'); if (st !== 'out') this.el.classList.add(st); },
+  hide() { this.place('hide'); }, peek() { this.place('peek'); }, out() { if (this.st !== 'out') this.place('out'); },
+  pose(p) { this.el.classList.remove('pose-point', 'pose-think', 'pose-celebrate', 'pose-wave', 'pose-shy'); if (p && p !== 'idle') this.el.classList.add('pose-' + p); },
   speaking(b) { this.el.classList.toggle('speaking', !!b); }
 };
 const Bubble = {
@@ -1910,7 +1925,7 @@ const RESETS = [
    6. SCRIPT AUTOMATIQUE (une entrée par phrase de narration)
    ========================================================================== */
 const BEATS = [
-  /* 1 */ [{ pose: 'wave' }, { pose: 'point' }, { pose: 'think', act: async () => { lit($id('think1')); } }, { pose: 'celebrate' }],
+  /* 1 */ [{ pose: 'shy', act: async () => { Mascot.peek(); } }, { pose: 'wave', act: async () => { Mascot.out(); } }, { pose: 'point' }, { pose: 'think', act: async () => { lit($id('think1')); } }, { pose: 'celebrate' }],
   /* 2 */ [
     { pose: 'point', act: async () => { lit($id('track')); Track.move(); } },
     { pose: 'point', act: async ctx => { await litSeq($$('#subjects .subject'), ctx, 1100); } },
@@ -2028,7 +2043,7 @@ function setPlayUI(state) {
   $id('playBtn').textContent = (state === 'playing' || state === 'wait') ? '⏸ Pause' : state === 'paused' ? '▶ Reprendre' : state === 'done' ? '↺ Rejouer' : '▶ Lire';
 }
 function idleText() {
-  if (cur === 0 && !Run.paused) return CONTENU.accueil;
+  if (cur === 0 && !Run.paused && Mascot.st !== 'out') return CONTENU.accueil;
   return Run.paused ? 'En pause. Cliquez sur « Reprendre » pour que je continue.' : 'Cliquez sur « Lire » pour que je présente cette diapositive, ou explorez-la vous-même. Utilisez « Suivant » pour avancer.';
 }
 function chrome() {
@@ -2045,7 +2060,7 @@ function goToSlide(i) {
   slides[cur].classList.remove('active'); cur = i; Run.beat = 0;
   slides[cur].classList.add('active'); slides[cur].scrollTop = 0;
   RESETS[cur]();
-  Mascot.pose(cur === 0 ? 'wave' : 'idle');
+  Mascot.pose('idle'); if (cur !== 0) Mascot.out();
   chrome();
   if (Run.auto && !wasPaused) runSlide(cur, 0);
   else { setPlayUI(wasPaused ? 'paused' : 'idle'); Bubble.showAll(idleText()); }
@@ -2065,6 +2080,7 @@ function skipBeat() {
 async function runBeat(i, b, token) {
   const beat = BEATS[i][b], text = CONTENU.narration[i][b];
   Mascot.pose(beat.pose || 'idle');
+  if (i === 0 && b >= 1) Mascot.out();
   const ctx = ctxFor(token);
   const act = beat.act ? Promise.resolve().then(() => beat.act(ctx)).catch(e => console.warn('Étape automatique :', e)) : Promise.resolve();
   const [res] = await Promise.all([Narr.say(text, token), act]);
@@ -2077,6 +2093,7 @@ async function runBeat(i, b, token) {
 async function runSlide(i, from) {
   const token = ++Run.token;
   Run.running = true; Run.paused = false; setPlayUI('playing');
+  if (!from && i === 0) Mascot.hide();
   if (!from) { RESETS[i](); $$('.rv.lit', slides[i]).forEach(e => e.classList.remove('lit')); slides[i].classList.add('playing'); if (i === 3) Prompt.clear(); }
   else {
     // reprise : rallumer ce qui a déjà été présenté
@@ -2185,7 +2202,7 @@ window.addEventListener('DOMContentLoaded', () => {
   wire(); Zoom.apply(); refreshVoiceUI();
   RESETS.forEach(r => r()); Prompt.full();
   slides.forEach(s => s.classList.remove('active')); slides[0].classList.add('active');
-  chrome(); setPlayUI('idle'); Mascot.pose('wave'); Bubble.showAll(CONTENU.accueil);
+  chrome(); setPlayUI('idle'); Mascot.pose('idle'); Bubble.showAll(CONTENU.accueil);
 });
 </script>
 </body>
