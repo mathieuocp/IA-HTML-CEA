@@ -1,6 +1,6 @@
 # Document de suivi — « L'IA et les pages HTML : des alliées pour différencier »
 
-État au 30 novembre 2026 · version **v1.63** · page en ligne : https://claude.ai/artifact/4at6xy5XrX4cmF3o3gzyKy
+État au 30 novembre 2026 · version **v1.64** · page en ligne : https://claude.ai/artifact/4at6xy5XrX4cmF3o3gzyKy
 
 ## Objectif de la présentation
 
@@ -49,7 +49,7 @@ Voir `CLAUDE.md`, section « Règles de rédaction ». En résumé : aucune pers
 ## Points en suspens / idées
 
 - Relecture humaine de la narration par une enseignante ou un enseignant de français (`narration.md`).
-- Réviser avec les mêmes critères le texte des fenêtres optionnelles (guide Gmail, annexe Moodle) et les messages de rétroaction des activités.
+- Réviser avec les mêmes critères le texte des fenêtres optionnelles (guide Gmail, annexe Moodle). Les messages de rétroaction des activités ont été révisés (v1.64).
 - Liaison manquante signalée à l'oral : mots à identifier, puis ajouter une règle dans `DICTION`.
 - Tester l'annexe Moodle dans un cours d'essai (certains Moodle retirent les scripts collés dans l'éditeur).
 - Ajuster au besoin la durée des pauses de réflexion (`PAUSES`) ou de la pause aux deux-points (450 ms).
