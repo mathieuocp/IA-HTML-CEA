@@ -687,7 +687,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.65</span>
+      <span class="pill ver" title="Version de la présentation">v1.66</span>
       <span class="pill" id="slideCounter">1 / 12</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -822,7 +822,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       <div class="force rv"><span class="emo">✅</span><div><h3>Rétroaction immédiate</h3><p>L'élève s'exerce, recommence au besoin et voit tout de suite s'il est sur la bonne voie.</p></div></div>
       <div class="force star rv"><span class="emo">💡</span><div><h3>Indications au bon moment</h3><p>Des indications préparées à l'avance, offertes selon le besoin de l'élève, là où il en est.</p></div></div>
       <div class="force rv"><span class="emo">🖐️</span><div><h3>Manipulations</h3><p>L'élève déplace, ajuste, observe et découvre par lui-même.</p></div></div>
-      <div class="force rv"><span class="emo">🧭</span><div><h3>Parcours différenciés</h3><p>Soutien, régulier ou défi : chacun avance à sa mesure. Un bilan final peut indiquer les notions à retravailler.</p></div></div>
+      <div class="force rv"><span class="emo">🧭</span><div><h3>Parcours différenciés</h3><p>Soutien, régulier ou défi : chacun progresse selon ses besoins. Un bilan final peut indiquer les notions à retravailler.</p></div></div>
     </div>
     <div class="key-msg rv" id="msg5">Une activité interactive met l'élève en action : <b>il s'exerce, recommence et reçoit les indications au bon moment.</b></div>
   </div>
@@ -1495,7 +1495,7 @@ const CONTENU = {
       "Puce : Au parcours soutien, une banque de mots et un indice sont visibles dès le départ.",
       "Puce : Au parcours régulier, l'élève répond seul et affiche un indice au besoin.",
       "Puce : Au parcours défi, aucune aide n'est visible. L'élève peut changer de parcours en tout temps.",
-      "Une seule page suffit donc : chaque élève y avance à sa mesure."
+      "Une seule page suffit donc : chaque élève y progresse selon ses besoins."
     ],
     [ // 9 Imager : le participe passé
       "Passons maintenant aux documents explicatifs animés, qui permettent d'imager la matière. Le premier, en français : l'accord du participe passé employé avec avoir. Puce, que voit l'élève?",
@@ -1912,7 +1912,7 @@ const Narr = {
         if (!await ctxFor(token).sleep(320)) return false;
       }
       return true;
-    } finally { if (token === Run.token) { who.speaking(false); who.tilt(false); } if (who === Puce) Puce.popOut(REDUCED ? 0 : 1500); }
+    } finally { if (token === Run.token) { who.speaking(false); who.tilt(false); } }
   }
 };
 function ctxFor(token) {
@@ -2873,6 +2873,8 @@ async function runBeat(i, b, token) {
   const act = beat.act ? Promise.resolve().then(() => beat.act(ctx)).catch(e => console.warn('Étape automatique :', e)) : Promise.resolve();
   const [res] = await Promise.all([Narr.say(text, token), act]);
   if (token !== Run.token) return false;
+  // Puce reste en scène tant que la phrase suivante est aussi la sienne; elle sort après sa dernière réplique.
+  if (/^Puce\s*:/.test(text) && !/^Puce\s*:/.test(CONTENU.narration[i][b + 1] || '')) Puce.popOut(REDUCED ? 0 : 500);
   if (res === 'blocked') { toast('Le navigateur demande un clic pour activer le son : cliquez sur « Reprendre ».'); pauseRun(); return false; }
   if (res === false) return false;
   const extra = PAUSES[i + ':' + b] || 0;

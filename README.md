@@ -42,6 +42,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.66** : Puce reste en scène pendant toutes ses répliques consécutives (elle ne sort qu'après la dernière); « à sa mesure » remplacé par « progresse selon ses besoins » (diapos 5 et 7).
 - **v1.65** : diapo 11 scindée (11 « Créer, tester, améliorer », 12 « Partager, puis vous lancer », plus aérée); diapo 3, la narration précise que l'élève télécharge le fichier; diapo 9, la galerie s'explore après la présentation; compteur initial corrigé (1 / 12).
 - **v1.64** : relecture de la narration après la restructuration (enchaînement de la diapo 3, phrases complètes, « juste ici » retiré, terme « page autonome » remplacé) et des messages de rétroaction (registre : « font bien 12 », « l'action dure jusqu'à maintenant »).
 - **v1.63** : apparence, à la suite d'une revue visuelle : contenu aligné sous le titre (plus de vide), petits textes agrandis (Notion/Consigne, demande à l'IA, frise, molécules, étiquettes), carte de narration à la taille du texte et panneau centré, réglages des voix repliés (vitesse toujours visible), meilleur contraste (étapes à venir, focus sarcelle, texte moins gras sur fond jaune), boutons de la diapo 11 de même largeur, pastille de version discrète.

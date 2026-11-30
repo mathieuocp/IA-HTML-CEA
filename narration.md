@@ -60,7 +60,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 - **Puce** : Au parcours soutien, une banque de mots et un indice sont visibles dès le départ.
 - **Puce** : Au parcours régulier, l'élève répond seul et affiche un indice au besoin.
 - **Puce** : Au parcours défi, aucune aide n'est visible. L'élève peut changer de parcours en tout temps.
-- **Pixel** : Une seule page suffit donc : chaque élève y avance à sa mesure.
+- **Pixel** : Une seule page suffit donc : chaque élève y progresse selon ses besoins.
 
 ## 8. Document 1 : le participe passé
 
