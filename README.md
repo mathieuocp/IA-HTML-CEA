@@ -33,6 +33,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.14** : Pixel précise qu'il est une voix de synthèse, sans émotion ni intonation, et que l'important est le concept.
 - **v1.13** : période de questions annoncée au début (présentation courte) et rappelée à la fin.
 - **v1.12** : page 3, la présentation précise qu'elle est elle-même une page HTML créée avec l'IA.
 - **v1.11** : écran d'avertissement de style cinéma, entrée animée des éléments de la page d'accueil, narration lancée automatiquement, durée annoncée (environ 15 minutes, suivie d'un temps d'expérimentation).
