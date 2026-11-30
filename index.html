@@ -636,7 +636,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.35</span>
+      <span class="pill ver" title="Version de la présentation">v1.36</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -670,10 +670,6 @@ svg.cycle{width:100%;height:16rem;display:block}
       <span class="bub b1">✅ Rétroaction</span><span class="bub b2">💡 Indications</span><span class="bub b3">🖐️ Manipulations</span><span class="bub b4">🧭 Parcours</span>
     </div>
     <p class="hero-meta" id="heroMeta">🎯 À la fin : créer vos propres explications animées et activités interactives avec l'IA<br>⏱️ Environ 25 minutes (de 20 à 30, selon la vitesse de Pixel) · ensuite, questions et accompagnement avec Mathieu</p>
-    <div class="hero-actions">
-      <button class="btn btn-primary btn-lg" id="startAutoBtn" type="button">▶ Lancer la présentation automatique</button>
-      <button class="btn btn-outline btn-lg" id="startManualBtn" type="button">Avancer manuellement →</button>
-    </div>
     <p class="hero-hint">Touches : ← → pour naviguer · Espace pour pause ou reprise · F pour le plein écran</p>
   </div>
 </section>
@@ -1420,7 +1416,7 @@ svg.cycle{width:100%;height:16rem;display:block}
    ========================================================================== */
 const CONTENU = {
   pauseEntreDiapos: 1200,
-  accueil: "Bienvenue! Cliquez sur « Lancer la présentation automatique » pour commencer. Vous préférez avancer à votre rythme? Choisissez « Avancer manuellement ».",
+  accueil: "Bienvenue! Cliquez sur « Lire » pour que je présente cette diapositive, ou utilisez « Suivant » pour avancer à votre rythme.",
   narration: [
     [ // 1
       "Bonjour à toutes et à tous, et bienvenue! Aujourd'hui, j'animerai cette présentation : « L'IA et une page HTML : un allié pour différencier ».",
@@ -2797,8 +2793,6 @@ function wire() {
   $id('rateSel').addEventListener('change', e => { Settings.rate = parseFloat(e.target.value) || 1; });
   $id('voiceSel').addEventListener('change', e => { Voice.setUser(e.target.value); refreshVoiceUI(); });
   $id('voiceSel2').addEventListener('change', e => { Voice.setUserAlt(e.target.value); refreshVoiceUI(); });
-  $id('startAutoBtn').addEventListener('click', e => { Run.auto = true; $id('autoChk').checked = true; Run.paused = false; e.currentTarget.blur(); runSlide(0, 0); });
-  $id('startManualBtn').addEventListener('click', e => { Run.auto = false; $id('autoChk').checked = false; Run.paused = false; e.currentTarget.blur(); goToSlide(1); });
   $id('liveOpts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) Live.answer(b.dataset.v); });
   $id('mCheck').addEventListener('click', () => Math6.check());
   $id('mHint').addEventListener('click', () => Math6.hint());
