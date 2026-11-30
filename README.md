@@ -33,6 +33,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.35** : plein écran corrigé (le bouton devient « Quitter le plein écran » et en sort au 2e clic; message pour F11).
 - **v1.34** : diapo 4, « Ce n'était pas notre métier. Aujourd'hui, nous avons l'IA. »
 - **v1.33** : diapo 4, le HTML est arrivé avec la démocratisation d'Internet et a évolué au fil du temps.
 - **v1.32** : « Trois petits trucs pour créer de bonnes requêtes », reformulés.
