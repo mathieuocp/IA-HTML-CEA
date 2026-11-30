@@ -2,11 +2,18 @@
 
 Présentation interactive du Centre d'éducation des adultes de Kamouraska–Rivière-du-Loup.
 
-Elle compte 10 diapositives, et Pixel, un robot narrateur, les présente à voix haute grâce à la synthèse vocale du navigateur. Trois exemples sont interactifs :
+Elle compte 14 diapositives, et Pixel, un robot narrateur, les présente à voix haute grâce à la synthèse vocale du navigateur. Trois exemples sont interactifs :
 
 - mathématiques : un problème de rabais, avec indices progressifs;
 - sciences : un laboratoire virtuel sur les changements d'état de l'eau;
 - anglais : un même objectif offert en trois parcours (soutien, régulier, défi).
+
+Quatre diapositives « Imager la matière » montrent ensuite comment rendre une notion difficile visible et mémorable :
+
+- français : l'accord du participe passé avec avoir (« avoir regarde en arrière »);
+- mathématiques : l'équation-balance, avec une démarche étape par étape;
+- anglais : simple past ou present perfect (« le pont du temps »);
+- sciences : l'eutrophisation d'un lac (acronyme NALDOM).
 
 ## Utilisation
 
@@ -19,3 +26,13 @@ Ouvrez `index.html` dans un navigateur. Edge est recommandé pour ses voix natur
 ## Modifier le texte
 
 Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du script dans `index.html`. Le texte affiché dans la bulle est exactement celui qui est lu.
+
+## Versions
+
+Le numéro de version s'affiche en haut à droite de la présentation.
+
+- **v1.4** : quatre diapositives « Imager la matière » (français, maths, anglais, sciences), démarche étape par étape et numéro de version.
+- **v1.3** : introduction bonifiée (réflexion sur une notion difficile), profil de l'élève dans la demande à l'IA, « s'enregistre dans OneDrive et s'envoie par Teams ».
+- **v1.2** : argument du format ouvert et non propriétaire.
+- **v1.1** : la page n'est plus personnifiée.
+- **v1.0** : version initiale.
