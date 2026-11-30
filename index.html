@@ -425,6 +425,18 @@ svg.cycle{width:100%;height:16rem;display:block}
 .modal-bg{position:fixed;inset:0;background:rgba(6,46,82,.55);z-index:120;display:none;align-items:center;justify-content:center;padding:1rem}
 .modal-bg.open{display:flex}
 .modal{background:var(--surface);border-radius:var(--radius-lg);border-top:5px solid var(--teal);width:min(64rem,100%);max-height:100%;overflow:auto;padding:1rem 1.3rem;box-shadow:var(--shadow-stage);display:flex;flex-direction:column;gap:.6rem}
+.m-tabs{display:flex;flex-wrap:wrap;gap:.35rem}
+.m-pane{display:flex;flex-direction:column;gap:.7rem}
+.m-pane[hidden]{display:none}
+.tiny{border:1.5px solid var(--border);border-radius:.4rem;overflow:hidden}
+.tiny-bar{display:flex;flex-wrap:wrap;gap:.25rem;padding:.3rem;background:var(--bg);border-bottom:1px solid var(--border);font-size:.72rem}
+.tiny-bar span{border:1px solid transparent;border-radius:.3rem;padding:.05rem .4rem;font-weight:800;color:var(--head)}
+.tiny-bar span.hl{border-color:var(--teal);background:var(--teal-soft);box-shadow:0 0 0 3px rgba(0,123,147,.18)}
+.tiny-area{padding:.5rem .6rem;font-size:.75rem;color:var(--muted);min-height:3.5rem;background:#fff}
+.codebox{font-family:var(--font-mono);font-size:.68rem;line-height:1.5;background:#0F2238;color:#CFE8F3;border-radius:.4rem;padding:.5rem .6rem;white-space:pre}
+.mrow-l{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.78rem;color:var(--head);font-weight:700}
+.toggle{display:inline-block;width:2rem;height:1.1rem;border-radius:999px;background:var(--teal);position:relative}
+.toggle::after{content:"";position:absolute;right:.15rem;top:.15rem;width:.8rem;height:.8rem;border-radius:50%;background:#fff}
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 
 /* ==========================================================================
@@ -457,6 +469,19 @@ svg.cycle{width:100%;height:16rem;display:block}
 .warn-go{position:absolute;right:1.6rem;bottom:1.3rem;background:transparent;color:#EDEDED;border:1.5px solid #6B6B6B;border-radius:999px;padding:.45rem 1.1rem;font-size:.85rem;font-weight:700;letter-spacing:.05em;cursor:pointer;opacity:0;animation:warnIn 1s 2.2s ease forwards;transition:border-color .3s,background .3s}
 .warn-go:hover,.warn-go:focus-visible{border-color:#EDEDED;background:rgba(255,255,255,.08)}
 .hero-meta{font-size:.8rem;font-weight:700;color:var(--head);background:var(--teal-soft);border:1px solid var(--teal-border);border-radius:999px;padding:.25rem .85rem}
+
+/* ---------- Puce : co-animatrice, coin inférieur gauche ---------- */
+.stage-col{position:relative;overflow:hidden}
+.puce-wrap{position:absolute;left:1.3rem;bottom:2.8rem;z-index:30;display:flex;align-items:flex-end;gap:.5rem;pointer-events:none;transform:translateY(140%);opacity:0;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .35s}
+.puce-wrap.on{transform:none;opacity:1}
+.mascot.puce{width:5rem;margin:0;flex-shrink:0}
+#puce .m-eyes{transform-origin:50px 44px}
+#puce .m-mouth{transform-origin:50px 59px}
+#puce .m-head{transform-origin:50px 78px}
+.pbubble{position:relative;background:#fff;border:2.5px solid var(--amber-line);border-radius:1rem;padding:.45rem .75rem .55rem;max-width:25rem;font-size:.9rem;line-height:1.45;color:var(--ink);box-shadow:0 10px 26px rgba(6,46,82,.16);margin-bottom:1.8rem}
+.pbubble::before{content:"";position:absolute;left:-.6rem;bottom:1rem;width:1rem;height:1rem;background:#fff;border-left:2.5px solid var(--amber-line);border-bottom:2.5px solid var(--amber-line);transform:rotate(45deg)}
+.pbubble .hid{visibility:hidden}
+.pbubble .who{font-size:.6rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink);margin-bottom:.1rem}
 
 /* ==========================================================================
    NARRATEUR
@@ -515,6 +540,9 @@ svg.cycle{width:100%;height:16rem;display:block}
   .narrator-side{border-left:none;border-top:1px solid var(--border);display:grid;grid-template-columns:5rem 1fr;grid-template-areas:"m b" "c c";max-height:45vh}
   .mascot{width:5rem;grid-area:m}.bubble{grid-area:b;min-height:4rem;font-size:.85rem}.bubble::before{display:none}
   .n-extra{grid-area:c}
+  .puce-wrap{position:fixed;left:.4rem;bottom:8.5rem}
+  .mascot.puce{width:3.4rem}
+  .pbubble{max-width:calc(100vw - 5rem);font-size:.82rem}
   .compare,.build,.roles,.forces,.demo-grid,.start,.lab{grid-template-columns:1fr}
   .arrow-big{transform:rotate(90deg);text-align:center}
   .ideas{grid-template-columns:1fr 1fr}
@@ -590,7 +618,7 @@ svg.cycle{width:100%;height:16rem;display:block}
 <div class="warn" id="warn" role="dialog" aria-modal="true" aria-labelledby="warnTitle">
   <div class="warn-box">
     <div class="warn-tag" id="warnTitle">Avertissement</div>
-    <p>Attention : cette présentation pourrait vous donner une folle envie de créer des activités pédagogiques différenciées pour chacun de vos élèves.</p>
+    <p>Mise en garde : cette présentation pourrait vous donner une folle envie de créer des activités pédagogiques différenciées pour chacun de vos élèves.</p>
   </div>
   <button class="warn-go" id="warnGo" type="button">Continuer ▶</button>
 </div>
@@ -605,7 +633,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.27</span>
+      <span class="pill ver" title="Version de la présentation">v1.29</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -1181,6 +1209,7 @@ svg.cycle{width:100%;height:16rem;display:block}
           <ul><li>✔ Vérifiez toujours le contenu et les réponses.</li><li>✔ N'inscrivez aucun renseignement personnel.</li><li>✔ Respectez les droits d'auteur en tout temps.</li><li>✔ Chaque activité dit à l'élève pourquoi et comment la faire.</li><li>✔ Vous restez l'expert pédagogique.</li></ul>
         </div>
         <button class="btn btn-teal rv" id="starterCopy" type="button">📋 Copier un modèle de demande</button>
+        <button class="btn btn-outline btn-sm" id="openMoodle" type="button">🎓 Annexe : vos pages HTML dans Moodle</button>
         <div class="note" style="text-align:left">💡 Astuces : faites rédiger la demande par l'IA, ou dictez-la à voix haute. Et ajoutez « Pose-moi des questions ».</div>
       </div>
     </div>
@@ -1195,6 +1224,24 @@ svg.cycle{width:100%;height:16rem;display:block}
 
         </div>
       </main>
+      <div class="puce-wrap" id="puceWrap" aria-live="polite">
+        <svg class="mascot puce" id="puce" viewBox="0 0 100 120" role="img" aria-label="Puce, la co-animatrice">
+          <g class="m-all">
+            <rect x="30" y="80" width="40" height="32" rx="12" fill="#E8913A"/>
+            <circle cx="50" cy="96" r="5" fill="#FFF4DC"/>
+            <g class="m-head">
+              <line x1="50" y1="15" x2="50" y2="6" stroke="#7A3A06" stroke-width="3" stroke-linecap="round"/>
+              <path class="m-bulb" d="M50 0 l2.4 4.8 5.3 .8 -3.8 3.7 .9 5.3 -4.8 -2.5 -4.8 2.5 .9 -5.3 -3.8 -3.7 5.3 -.8z" fill="#F59E0B"/>
+              <circle cx="50" cy="46" r="32" fill="#7A3A06"/>
+              <circle cx="50" cy="47" r="25" fill="#FFF4DC"/>
+              <g class="m-eyes"><ellipse cx="41" cy="44" rx="4.5" ry="6" fill="#062E52"/><ellipse cx="59" cy="44" rx="4.5" ry="6" fill="#062E52"/><circle cx="42.5" cy="42" r="1.6" fill="#fff"/><circle cx="60.5" cy="42" r="1.6" fill="#fff"/></g>
+              <circle class="m-blush" cx="34" cy="55" r="3.5" fill="#F4A9A0" opacity=".8"/><circle class="m-blush" cx="66" cy="55" r="3.5" fill="#F4A9A0" opacity=".8"/>
+              <ellipse class="m-mouth" cx="50" cy="59" rx="6.5" ry="3.2" fill="#7A3A06"/>
+            </g>
+          </g>
+        </svg>
+        <div class="pbubble" id="puceBubble"><div class="who">Puce · complément</div><span id="pBubVis"></span><span class="hid" id="pBubHid"></span></div>
+      </div>
       <nav class="nav-bar" aria-label="Navigation">
         <button class="btn btn-outline btn-sm" id="prevBtn" type="button">← Précédent</button>
         <div class="nav-dots" id="navDots"></div>
@@ -1283,6 +1330,83 @@ svg.cycle{width:100%;height:16rem;display:block}
   </div>
   </div>
 </div>
+<div class="modal-bg" id="mModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-head"><span class="kicker">Annexe · à consulter au besoin</span><button class="icon-btn" id="mClose" type="button" aria-label="Fermer l'annexe">✕ Fermer</button></div>
+    <h2 class="slide-title" id="mTitle">Vos pages HTML dans Moodle</h2>
+    <div class="m-tabs" role="tablist">
+      <button class="chip" type="button" role="tab" data-t="0" aria-pressed="true">1. HTML et Moodle</button>
+      <button class="chip" type="button" role="tab" data-t="1" aria-pressed="false">2. Coller dans l'éditeur</button>
+      <button class="chip" type="button" role="tab" data-t="2" aria-pressed="false">3. PowerPoint → HTML</button>
+      <button class="chip" type="button" role="tab" data-t="3" aria-pressed="false">4. Résultats (SCORM)</button>
+    </div>
+
+    <div class="m-pane" data-t="0">
+      <p class="slide-lead" style="max-width:none">Moodle affiche déjà du HTML : chaque Page, Livre ou Zone texte et média est une page HTML. Vos pages créées avec l'IA peuvent donc vivre dans vos cours Moodle, de deux façons.</p>
+      <div class="rules">
+        <div class="rule ok"><h3>A. Coller le code dans l'éditeur</h3><ul>
+          <li>• Dans une Page, un Livre ou une Zone texte et média</li>
+          <li>• Idéal pour un document explicatif ou une activité simple</li>
+          <li>• Le contenu s'affiche directement dans le cours</li></ul></div>
+        <div class="rule ok"><h3>B. Déposer le fichier .html</h3><ul>
+          <li>• Comme ressource « Fichier », affichage intégré</li>
+          <li>• Idéal pour une activité interactive complète</li>
+          <li>• Le fichier fonctionne comme dans le navigateur</li></ul></div>
+      </div>
+      <div class="truc">⚠️ Selon la configuration de votre Moodle, les scripts collés dans l'éditeur peuvent être retirés par sécurité. Si l'activité ne fonctionne plus une fois collée, utilisez la méthode B, ou vérifiez avec la personne responsable de Moodle.</div>
+    </div>
+
+    <div class="m-pane" data-t="1" hidden>
+      <div class="demo-grid">
+        <div class="activity">
+          <div class="gdots" id="mDots" role="group" aria-label="Étapes dans Moodle">
+            <button type="button" data-g="0">1</button><button type="button" data-g="1">2</button><button type="button" data-g="2">3</button><button type="button" data-g="3">4</button><button type="button" data-g="4">5</button><button type="button" data-g="5">6</button>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span id="mUrl"></span></div>
+            <div class="mock-body" id="mBody" style="max-width:none"></div>
+          </div>
+          <div class="mock-note">Illustration simplifiée : les menus peuvent varier selon la version de Moodle.</div>
+          <div class="controls" style="justify-content:space-between">
+            <button class="btn btn-outline btn-sm" id="mPrev" type="button">◀ Étape précédente</button>
+            <button class="btn btn-teal btn-sm" id="mNext" type="button">Étape suivante ▶</button>
+          </div>
+        </div>
+        <div class="side">
+          <div class="side-card"><b id="mStepTitle"></b><br><span id="mStepText"></span></div>
+          <div class="truc" id="mTip"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-pane" data-t="2" hidden>
+      <p class="slide-lead" style="max-width:none">Plusieurs cours Moodle contiennent des présentations PowerPoint. L'IA peut les transformer en document explicatif HTML, plus léger, interactif et facile à intégrer.</p>
+      <div class="perks"><span>🪶 Plus léger</span><span>🖐️ Interactif</span><span>📱 S'adapte à l'écran</span><span>💬 Modifiable en conversation</span></div>
+      <div class="steps4">
+        <div class="s4"><i>1</i>Joignez votre fichier PowerPoint à l'IA, ou collez le texte des diapositives.</div>
+        <div class="s4"><i>2</i>Utilisez la demande ci-dessous, puis ajustez-la à votre cours.</div>
+        <div class="s4"><i>3</i>Testez la page, puis collez-la dans Moodle (onglet 2).</div>
+      </div>
+      <div class="chat-box" id="pptPrompt" style="min-height:0"></div>
+      <div class="controls"><button class="btn btn-teal btn-sm" id="pptCopy" type="button">📋 Copier cette demande</button><span class="note">© Vérifiez que vous avez le droit d'utiliser les images de la présentation.</span></div>
+    </div>
+
+    <div class="m-pane" data-t="3" hidden>
+      <p class="slide-lead" style="max-width:none">Vous aimeriez qu'une activité transmette des résultats (réussite, note, temps passé) au carnet de notes de Moodle? C'est possible avec le format SCORM.</p>
+      <div class="rules">
+        <div class="rule ok"><h3>📦 Qu'est-ce que SCORM?</h3><ul>
+          <li>• Un format standard : un paquet .zip</li>
+          <li>• Il contient la page HTML et un petit script qui communique avec Moodle</li>
+          <li>• Dans Moodle : Ajouter une activité → Paquetage SCORM → déposer le .zip</li></ul></div>
+        <div class="rule ok"><h3>🤖 Avec l'IA</h3><ul>
+          <li>• L'IA peut aider à préparer le paquet (page HTML, fichier imsmanifest.xml, script)</li>
+          <li>• C'est plus technique : testez d'abord dans un cours d'essai</li>
+          <li>• Commencez par des pages simples, sans résultats</li></ul></div>
+      </div>
+      <div class="truc">💡 Solution intégrée à Moodle : l'activité H5P permet aussi des exercices notés, sans programmation.</div>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1305,13 +1429,16 @@ const CONTENU = {
     [ // 2
       "Au Centre d'éducation des adultes, chaque élève avance à son propre rythme, souvent dans un cours différent de celui de son voisin.",
       "Que vous enseigniez les mathématiques, le français, l'anglais, les sciences ou un cours optionnel, la réalité est la même : plusieurs élèves ont besoin de vous au même moment.",
+      "Puce : Bonjour! Moi, c'est Puce. J'apparaîtrai de temps en temps pour ajouter un complément d'explication. Ici, par exemple : quand un élève attend de l'aide, chaque minute d'attente est une minute où il n'apprend pas, et où sa motivation baisse.",
       "Vous ne pouvez pas être partout à la fois, et c'est tout à fait normal. C'est justement là qu'un document explicatif animé ou une activité interactive en HTML devient un outil de plus pour soutenir chaque élève."
     ],
     [ // 3
       "Une page HTML, c'est un fichier, comme un PDF ou un document Word. Il s'ouvre simplement dans un navigateur web : Edge, Chrome, Firefox ou Safari.",
       "La différence est importante. Dans un cahier d'exercices ou sur une feuille, le texte est fixe : il n'y a aucune interaction, et si l'élève bloque, il attend. Nous passons d'une époque où les pages affichaient de l'information statique à une époque où elles peuvent être animées et interactives.",
+      "Puce : Un complément important : avec une page interactive, chaque élève reçoit une réponse liée à ce qu'il vient de faire. C'est la rétroaction immédiate. Plus elle arrive vite, plus elle aide à corriger une erreur avant qu'elle s'installe.",
       "Grâce à une page HTML, l'élève a devant lui une explication animée ou une activité interactive, conçue spécifiquement pour lui. Il observe une démarche, étape par étape. Il essaie, et la rétroaction que vous avez prévue s'affiche aussitôt.",
       "Et surtout, c'est un format ouvert, non propriétaire : n'importe quel ordinateur muni d'un navigateur web peut afficher la page, que l'élève consulte une explication ou fasse une activité. Rien à installer, et le fichier s'enregistre dans OneDrive et s'envoie par Teams, comme n'importe quel document. C'est d'ailleurs une des raisons pour lesquelles nous nous dirigeons vers ce format pour créer des supports dynamiques qui aident nos élèves à comprendre.",
+      "Puce : Petit conseil pratique : en général, la page s'ouvre aussi sur une tablette ou un téléphone. Pratique pour l'élève qui veut revoir une explication à la maison.",
       "D'ailleurs, la présentation que vous regardez en ce moment est elle-même une page HTML. Elle a été créée avec l'IA pour vous montrer les possibilités de ce format : l'animation, la narration, les explications étape par étape et les activités interactives."
     ],
     [ // 4
@@ -1502,6 +1629,7 @@ const Voice = (() => {
   const shortName = v => v.name.replace(/^Microsoft\s+/i, '').replace(/\s*[-–]\s*French.*$/i, '').trim();
   return {
     synth, supported: !!synth, all, pick, score, shortName,
+    pickAlt() { const main = pick(); const r = ranked(); return r.find(v => main && v.voiceURI !== main.voiceURI && norm(v.lang) === 'fr-ca') || r.find(v => main && v.voiceURI !== main.voiceURI) || main; },
     fail(v) { failed.add(v.voiceURI); }, resetFails() { failed.clear(); },
     setUser(u) { userURI = u; }, getUser() { return userURI; },
     stop() { if (synth) { try { synth.cancel(); } catch (e) { } } }
@@ -1527,7 +1655,7 @@ if (Voice.supported) {
   window.addEventListener('online', () => { Voice.resetFails(); refreshVoiceUI(); });
   window.addEventListener('offline', refreshVoiceUI);
 }
-function speakOne(text, v, rate, onboundary, onstart) {
+function speakOne(text, v, rate, onboundary, onstart, pitch) {
   return new Promise(resolve => {
     const synth = Voice.synth;
     let started = false, done = false, timer = 0;
@@ -1535,7 +1663,7 @@ function speakOne(text, v, rate, onboundary, onstart) {
     try {
       const u = new SpeechSynthesisUtterance(text);
       if (v) { u.voice = v; u.lang = String(v.lang).replace('_', '-'); } else u.lang = 'fr-CA';
-      u.rate = rate; u.pitch = 1; u.volume = 1;
+      u.rate = rate; u.pitch = pitch || 1; u.volume = 1;
       u.onstart = () => { started = true; clearTimeout(timer); try { onstart && onstart(); } catch (x) { } };
       u.onend = () => finish(true);
       u.onerror = e => finish(false, (e && e.error) || 'error');
@@ -1600,7 +1728,7 @@ const Mascot = {
 const Bubble = {
   vis: $id('bubVis'), hid: $id('bubHid'), full: '', shown: 0, target: 0, raf: 0,
   render() { const n = Math.floor(this.shown); this.vis.textContent = this.full.slice(0, n); this.hid.textContent = this.full.slice(n); },
-  set(text) { this.stopAnim(); this.full = text; this.shown = 0; this.target = 0; this.render(); $id('bubble').scrollTop = 0; },
+  set(text) { this.stopAnim(); this.full = text; this.shown = 0; this.target = 0; this.render(); (this.box || $id('bubble')).scrollTop = 0; },
   showAll(text) { this.set(text); this.shown = text.length; this.render(); },
   stopAnim() { cancelAnimationFrame(this.raf); },
   reveal(target, cps) {
@@ -1632,32 +1760,35 @@ const readTime = (text, rate) => Math.max(900, text.length / (15 * rate) * 1000)
 const Run = { token: 0, auto: false, running: false, paused: false, beat: 0 };
 const Narr = {
   async say(text, token) {
-    Bubble.set(text);
+    let who = Mascot, B = Bubble;
+    const tag = /^Puce\s*:\s*/.exec(text);
+    if (tag) { who = Puce; B = PBubble; text = text.slice(tag[0].length); await Puce.popIn(); }
+    B.set(text);
     try {
       await wait(70);
       for (const ch of splitChunks(text)) {
         if (token !== Run.token) return false;
-        Bubble.reveal(ch.end, 17 * Settings.rate);
-        Mascot.tilt(ch.text.indexOf('?') >= 0);
+        B.reveal(ch.end, 17 * Settings.rate);
+        who.tilt(ch.text.indexOf('?') >= 0);
         let done = false, tries = 0;
         while (!done) {
           if (token !== Run.token) return false;
-          const v = (Settings.voice && Voice.supported) ? Voice.pick() : null;
+          const v = (Settings.voice && Voice.supported) ? (who === Puce ? Voice.pickAlt() : Voice.pick()) : null;
           const useDefault = !v && Settings.voice && Voice.supported && !window.__voixDefautKO; // iOS : voix par defaut si aucune voix fr listee
-          if (!v && !useDefault) { Mascot.speaking(true); await wait(readTime(ch.text, Settings.rate)); Mascot.speaking(false); break; }
+          if (!v && !useDefault) { who.speaking(true); await wait(readTime(ch.text, Settings.rate)); who.speaking(false); break; }
           // Bouche synchronisée : elle s'ouvre au premier son et se ferme à la fin de la phrase,
           // estimée d'après la vitesse réelle de la voix si l'événement de fin tarde.
           const core = ch.text.replace(/[\s.!?…»"”)]+$/, '').length;
           let t0 = 0, closeT = 0, lbI = 0, lbT = 0;
           const res = await speakOne(ch.text, v, Settings.rate, e => {
             if (typeof e.charIndex !== 'number' || e.name === 'sentence') return;
-            Bubble.bump(ch.start + e.charIndex + (e.charLength || 0));
-            Mascot.boundary(ch.text, e.charIndex);
+            B.bump(ch.start + e.charIndex + (e.charLength || 0));
+            who.boundary(ch.text, e.charIndex);
             if (t0) { lbI = e.charIndex; lbT = performance.now(); }
             const w = e.charLength || ((ch.text.slice(e.charIndex).match(/^\S+/) || [''])[0].length);
-            if (e.charIndex + w >= core) { clearTimeout(closeT); closeT = setTimeout(() => Mascot.speaking(false), 1000 * (w + 1) / (VoiceSpeed.cps * Settings.rate)); }
-          }, () => { t0 = performance.now(); Mascot.speaking(true); });
-          clearTimeout(closeT); Mascot.speaking(false);
+            if (e.charIndex + w >= core) { clearTimeout(closeT); closeT = setTimeout(() => who.speaking(false), 1000 * (w + 1) / (VoiceSpeed.cps * Settings.rate)); }
+          }, () => { t0 = performance.now(); who.speaking(true); }, who === Puce ? (Voice.pickAlt() === Voice.pick() ? 1.35 : 1.08) : 1);
+          clearTimeout(closeT); who.speaking(false);
           if (res.ok && t0) { if (lbI > 15) VoiceSpeed.learn(lbI, lbT - t0, Settings.rate); else VoiceSpeed.learn(ch.text.length, performance.now() - t0, Settings.rate); }
           if (token !== Run.token) return false;
           if (res.ok) done = true;
@@ -1670,12 +1801,12 @@ const Narr = {
             if (tries > 4) { await wait(readTime(ch.text, Settings.rate)); done = true; }
           }
         }
-        Mascot.speaking(false);
-        Bubble.snap(ch.end);
+        who.speaking(false);
+        B.snap(ch.end);
         if (!await ctxFor(token).sleep(320)) return false;
       }
       return true;
-    } finally { if (token === Run.token) { Mascot.speaking(false); Mascot.tilt(false); } }
+    } finally { if (token === Run.token) { who.speaking(false); who.tilt(false); } if (who === Puce) Puce.popOut(2600); }
   }
 };
 function ctxFor(token) {
@@ -2294,7 +2425,7 @@ const GuideModal = {
 /* Pauses de réflexion (en ms), après certaines phrases : « diapositive:phrase », à partir de 0 */
 const PAUSES = {
   '0:4': 3500,                              // penser à une notion difficile
-  '2:2': 1500,                              // document statique ou page interactive
+  '2:1': 1200,                              // document statique ou page interactive
   '5:2': 1500,                              // indices progressifs
   '6:1': 2000, '6:2': 2500,                 // molécules : physique, puis chimique
   '8:1': 2000, '8:2': 2000, '8:4': 3000,    // participe passé : règle, histoire, observation
@@ -2303,6 +2434,70 @@ const PAUSES = {
   '11:1': 1500, '11:2': 1500, '11:3': 2000, // NALDOM
   '12:3': 3500,                             // repenser à sa notion difficile
   '14:3': 1500                              // cycle de création
+};
+
+/* ---------- Puce : co-animatrice (compléments d'explication) ---------- */
+const Puce = {
+  el: null, talk: false, mt: 0, side: 1, pauseUntil: 0, st: 'off', hideT: 0,
+  speaking: Mascot.speaking, boundary: Mascot.boundary, tilt: Mascot.tilt, mouthLoop: Mascot.mouthLoop, pose: Mascot.pose,
+  async popIn() {
+    clearTimeout(this.hideT);
+    if (this.st === 'on') return;
+    this.st = 'on'; $id('puceWrap').classList.add('on');
+    await wait(REDUCED ? 0 : 650);
+  },
+  popOut(delay) {
+    clearTimeout(this.hideT);
+    this.hideT = setTimeout(() => { this.st = 'off'; $id('puceWrap').classList.remove('on'); this.speaking(false); }, delay || 0);
+  }
+};
+const PBubble = Object.assign(Object.create(Bubble), { vis: $id('pBubVis'), hid: $id('pBubHid'), box: $id('puceBubble'), full: '', shown: 0, target: 0, raf: 0 });
+
+/* ---------- Annexe Moodle ---------- */
+const MOODLE = [
+  { url: 'Votre IA', t: 'Préparer la demande', x: "Faites votre demande comme d'habitude, en précisant que la page est destinée à Moodle.",
+    tip: "💡 Précisez « pour Moodle » : l'IA adaptera le code pour qu'il se colle facilement dans l'éditeur.",
+    b: '<h4>💬 Votre demande à l\'IA</h4><div class="mopt hl">… Crée cette activité <b>pour Moodle</b> : un seul bloc HTML à coller dans l\'éditeur, avec le style dans une balise &lt;style&gt;, sans les balises &lt;html&gt;, &lt;head&gt; et &lt;body&gt;. Pose-moi des questions si nécessaire.</div>' },
+  { url: 'Votre Moodle › Mon cours', t: 'Ajouter une Page', x: "Dans votre cours, activez le mode édition, puis choisissez « Ajouter une activité ou une ressource » et « Page ».",
+    tip: "📄 Une Zone texte et média ou un chapitre de Livre fonctionnent de la même façon.",
+    b: '<div class="mrow-l">Mon cours <span>Mode édition <span class="toggle"></span></span></div><div class="mopt">＋ Ajouter une activité ou une ressource</div><div class="mrow"><div class="mopt">📁 Fichier</div><div class="mopt hl">📄 Page</div><div class="mopt">📚 Livre</div></div>' },
+  { url: 'Votre Moodle › Page › Paramètres', t: 'Ouvrir le code source', x: "Dans l'éditeur TinyMCE, ouvrez le code source avec le bouton </>, ou par le menu Affichage › Code source.",
+    tip: "🔍 Le bouton peut être caché sous « … » si la barre d'outils est réduite.",
+    b: '<div class="tiny"><div class="tiny-bar"><span>B</span><span><i>I</i></span><span>🔗</span><span>🖼️</span><span>…</span><span class="hl">&lt;/&gt;</span></div><div class="tiny-area">Contenu de la page</div></div>' },
+  { url: 'Votre Moodle › Page › Code source', t: 'Coller le code et enregistrer', x: "Effacez le contenu, collez le code reçu de l'IA, puis cliquez sur « Enregistrer et afficher ».",
+    tip: "📋 Collez tout le code, du début à la fin, sans rien oublier.",
+    b: '<h4>Code source</h4><div class="codebox">&lt;style&gt;\n  .activite { font-family: sans-serif; }\n&lt;/style&gt;\n&lt;div class="activite"&gt;\n  &lt;h2&gt;Les rabais au magasin&lt;/h2&gt; …</div><span class="mbtn">Enregistrer et afficher</span>' },
+  { url: 'Votre Moodle › Mon cours › Page', t: 'Observer le rendu', x: "Regardez la page comme vos élèves la verront. Faites l'activité et vérifiez le contenu.",
+    tip: "👀 Menu du profil › « Prendre le rôle de… » › Étudiant : vous voyez exactement la vue de l'élève.",
+    b: '<h4>🛍️ Les rabais au magasin</h4><div class="mini-q">Un manteau coûte 80 $, rabais de 25 %. Prix final?</div><div class="mini-row"><span class="a">Vérifier</span><span class="h">💡 Indice</span></div><p>✅ Le contenu s\'affiche dans le cours.</p>' },
+  { url: 'Votre IA ⇄ Votre Moodle', t: 'Ajuster et recommencer', x: "Quelque chose à changer? Décrivez-le à l'IA, collez la nouvelle version dans le code source, enregistrez, puis vérifiez de nouveau.",
+    tip: "🔁 C'est le même cycle : demander, coller, observer, ajuster. Gardez une copie de chaque version.",
+    b: '<h4>🔁 Le cycle dans Moodle</h4><div class="mrow"><div class="mopt hl">💬 Demander</div><div class="mopt">📋 Coller</div><div class="mopt">👀 Observer</div><div class="mopt">✏️ Ajuster</div></div><p>Version 1 → version 2 → version 3…</p>' }
+];
+const PPT_PROMPT = `Voici le contenu de ma présentation PowerPoint [joindre le fichier ou coller le texte des diapositives].
+Transforme-la en document explicatif HTML pour Moodle :
+- une section par diapositive, avec des explications claires et courtes;
+- une question de vérification à la fin de chaque section, avec rétroaction;
+- un seul bloc HTML à coller dans l'éditeur de Moodle (style dans une balise <style>).
+Garde mes contenus et mon vocabulaire. Pose-moi des questions si nécessaire.`;
+const MoodleGuide = {
+  n: 0,
+  set(n) {
+    n = Math.max(0, Math.min(MOODLE.length - 1, n)); this.n = n; const g = MOODLE[n];
+    $id('mUrl').textContent = g.url; const body = $id('mBody'); body.innerHTML = g.b;
+    if (!REDUCED && body.animate) body.animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'ease-out' });
+    $id('mStepTitle').textContent = 'Étape ' + (n + 1) + ' · ' + g.t; $id('mStepText').textContent = g.x; $id('mTip').textContent = g.tip;
+    $$('#mDots button').forEach((b, i) => { b.classList.toggle('on', i <= n); b.classList.toggle('cur', i === n); });
+    $id('mPrev').disabled = n === 0; $id('mNext').disabled = n === MOODLE.length - 1;
+  },
+  tab(t) {
+    $$('#mModal .m-tabs .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.t === String(t))));
+    $$('#mModal .m-pane').forEach(pn => { pn.hidden = pn.dataset.t !== String(t); });
+  }
+};
+const MoodleModal = {
+  open() { if (Run.running) pauseRun(); MoodleGuide.tab(0); MoodleGuide.set(0); $id('pptPrompt').textContent = PPT_PROMPT; $id('mModal').classList.add('open'); setTimeout(() => $id('mClose').focus(), 50); },
+  close() { $id('mModal').classList.remove('open'); try { $id('openMoodle').focus(); } catch (e) { } }
 };
 
 /* Remise à zéro de chaque diapositive */
@@ -2321,13 +2516,16 @@ const BEATS = [
   /* 2 */ [
     { pose: 'point', act: async () => { lit($id('track')); Track.move(); } },
     { pose: 'point', act: async ctx => { await litSeq($$('#subjects .subject'), ctx, 1100); } },
+    { pose: 'idle' },
     { pose: 'celebrate', act: async () => { lit($id('msg2')); } }
   ],
   /* 3 */ [
     { pose: 'point', act: async () => { lit($id('docStatic')); } },
     { pose: 'think', act: async () => { lit($id('docStatic')); } },
+    { pose: 'idle' },
     { pose: 'point', act: async ctx => { lit($id('docLive')); if (!await ghost($('#liveOpts [data-v="7"]'), ctx, { wait: 900 })) return; if (!await ctx.sleep(2600)) return; await ghost($('#liveOpts [data-v="12"]'), ctx, { wait: 700 }); } },
     { pose: 'point', act: async () => { lit($id('perks')); } },
+    { pose: 'idle' },
     { pose: 'celebrate', act: async () => { lit($id('selfHtml')); } }
   ],
   /* 4 */ [
@@ -2455,6 +2653,7 @@ function goToSlide(i) {
   slides[cur].classList.add('active'); slides[cur].scrollTop = 0;
   RESETS[cur]();
   Mascot.pose('idle'); if (cur !== 0) Mascot.out();
+  Puce.popOut(0);
   chrome();
   if (Run.auto && !wasPaused) runSlide(cur, 0);
   else { setPlayUI(wasPaused ? 'paused' : 'idle'); Bubble.showAll(idleText()); }
@@ -2569,6 +2768,14 @@ function wire() {
   window.addEventListener('resize', () => { if (FrPP.before) FrPP.arc(); });
   $id('aiHop').addEventListener('click', () => AiHop.next());
   $id('openGuide').addEventListener('click', () => GuideModal.open());
+  $id('openMoodle').addEventListener('click', () => MoodleModal.open());
+  $id('mClose').addEventListener('click', () => MoodleModal.close());
+  $id('mModal').addEventListener('click', e => { if (e.target.id === 'mModal') MoodleModal.close(); });
+  $('#mModal .m-tabs').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) MoodleGuide.tab(+b.dataset.t); });
+  $id('mDots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) MoodleGuide.set(+b.dataset.g); });
+  $id('mPrev').addEventListener('click', () => MoodleGuide.set(MoodleGuide.n - 1));
+  $id('mNext').addEventListener('click', () => MoodleGuide.set(MoodleGuide.n + 1));
+  $id('pptCopy').addEventListener('click', () => copyText(PPT_PROMPT, 'Demande copiée! Collez-la dans l\'IA avec votre présentation.'));
   $id('gClose').addEventListener('click', () => GuideModal.close());
   $id('gModal').addEventListener('click', e => { if (e.target.id === 'gModal') GuideModal.close(); });
   $id('cySvg').addEventListener('click', e => { const n = e.target.closest('.cy-node'); if (n) Cycle.set(+n.dataset.i); });
@@ -2584,6 +2791,7 @@ function wire() {
   document.addEventListener('keydown', e => {
     if (Intro.active) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); Intro.go(); } return; }
     if (GuideModal.isOpen()) { if (e.key === 'Escape') GuideModal.close(); return; }
+    if ($id('mModal').classList.contains('open')) { if (e.key === 'Escape') MoodleModal.close(); return; }
     if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('cy-node')) { Cycle.set(+e.target.dataset.i); return; }
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     const t = e.target, tag = t.tagName;
@@ -2611,7 +2819,7 @@ window.addEventListener('DOMContentLoaded', () => {
   wire(); Zoom.apply(); refreshVoiceUI();
   RESETS.forEach(r => r()); Prompt.full();
   slides.forEach(s => s.classList.remove('active')); slides[0].classList.add('active');
-  chrome(); setPlayUI('idle'); Mascot.pose('idle'); Mascot.mouthLoop(); Bubble.showAll(CONTENU.accueil);
+  chrome(); setPlayUI('idle'); Mascot.pose('idle'); Mascot.mouthLoop(); Puce.el = $id('puce'); Puce.mouthLoop(); Bubble.showAll(CONTENU.accueil);
   Guide.reset();
   Intro.prepare();
   Fit.run();
