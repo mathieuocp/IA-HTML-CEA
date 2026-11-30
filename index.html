@@ -600,7 +600,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.22</span>
+      <span class="pill ver" title="Version de la présentation">v1.23</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -875,7 +875,7 @@ svg.cycle{width:100%;height:16rem;display:block}
     <div class="demo-grid">
       <div class="activity">
         <div class="why"><span><b>📚 Notion :</b> l'accord du participe passé avec avoir (savoir quand accorder)</span><span><b>🛠️ Consigne :</b> Déplace le COD, observe, puis choisis la bonne réponse.</span></div>
-        <div class="truc">🧠 Le truc : <b>avoir regarde en arrière.</b> S'il voit le COD placé avant lui, le participe passé s'accorde avec ce COD. Sinon, il reste invariable.</div>
+        <div class="truc">📖 <b>Règle :</b> avec avoir, le participe passé s'accorde avec le COD (qui? quoi?) seulement s'il est placé avant le verbe.<br>🧠 <b>Truc :</b> avoir regarde en arrière. Il accorde seulement avec un COD qu'il voit déjà.</div>
         <div class="pp-stage" id="ppStage">
           <svg class="pp-arc" aria-hidden="true"><defs><marker id="ppHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#F59E0B"/></marker></defs><path id="ppArcPath" d="M0 0" marker-end="url(#ppHead)"/></svg>
           <div class="pp-row" id="ppRow">
@@ -897,7 +897,7 @@ svg.cycle{width:100%;height:16rem;display:block}
         <div class="fb" id="ppFb" aria-live="polite"></div>
       </div>
       <div class="side">
-        <div class="side-card rv" id="frA"><b>🧠 Un truc pour retenir</b><br>Une phrase courte et imagée, facile à mémoriser : avoir regarde en arrière.</div>
+        <div class="side-card rv" id="frA"><b>📖 La règle, puis le truc</b><br>D'abord la règle expliquée, ensuite une image pour la retenir : avoir regarde en arrière.</div>
         <div class="side-card rv" id="frB"><b>👁️ La règle devient visible</b><br>Le COD se déplace, une flèche apparaît, la terminaison s'ajoute.</div>
         <div class="side-card rv" id="frC"><b>✍️ Mettre le truc en pratique</b><br>Une nouvelle phrase pour vérifier la compréhension.</div>
       </div>
@@ -1342,9 +1342,11 @@ const CONTENU = {
     ],
     [ // 9 Imager · Français
       "Passons maintenant aux documents explicatifs animés, pour imager la matière. D'abord en français, avec une notion qui donne du fil à retordre à bien des élèves : l'accord du participe passé avec l'auxiliaire avoir.",
-      "Un truc simple aide à retenir la règle : avoir regarde en arrière. Quand le complément direct est placé après le verbe, avoir ne voit rien derrière lui, et le participe reste invariable.",
-      "Mais quand le complément direct passe devant, avoir le voit, et le participe s'accorde avec lui. L'élève voit le mot se déplacer, la flèche apparaître et la terminaison s'ajouter.",
-      "Ensuite, l'élève met le truc en pratique avec une nouvelle phrase. Une image et un truc simple valent souvent mieux qu'une longue explication."
+      "D'abord, la règle. Avec l'auxiliaire avoir, le participe passé s'accorde avec le complément direct, mais seulement si ce complément est placé avant le verbe. Pour trouver le complément direct, on pose la question « qui? » ou « quoi? » après le verbe : j'ai mangé quoi? Les pommes.",
+      "Pour retenir la règle, voici une petite histoire. Quand on écrit une phrase, l'auxiliaire avoir connaît seulement les mots déjà écrits, ceux qui sont derrière lui. Au moment d'accorder le participe, il regarde donc en arrière. S'il voit le complément direct, il sait avec quoi accorder. S'il ne le voit pas encore, il ne peut pas accorder. D'où le truc : avoir regarde en arrière.",
+      "Dans « J'ai mangé les pommes », le complément direct vient après le verbe. Avoir regarde en arrière et ne voit rien : mangé reste invariable.",
+      "Maintenant, plaçons le complément devant : « Les pommes que j'ai mangées ». Avoir regarde en arrière, voit « les pommes », au féminin pluriel, et le participe s'accorde : mangées, avec e, s. Prenez un instant pour observer la flèche et la terminaison.",
+      "Ensuite, l'élève met le truc en pratique avec une nouvelle phrase. Une explication claire, puis une image simple, valent souvent mieux qu'une longue leçon."
     ],
     [ // 10 Imager · Mathématiques
       "En mathématiques, résoudre une équation reste abstrait pour beaucoup d'élèves. Imaginons-la plutôt comme une balance en équilibre : deux boîtes x et trois unités d'un côté, onze unités de l'autre.",
@@ -2281,6 +2283,20 @@ const GuideModal = {
   close() { $id('gModal').classList.remove('open'); try { $id('openGuide').focus(); } catch (e) { } }
 };
 
+/* Pauses de réflexion (en ms), après certaines phrases : « diapositive:phrase », à partir de 0 */
+const PAUSES = {
+  '0:4': 3500,                              // penser à une notion difficile
+  '2:2': 1500,                              // document statique ou page interactive
+  '5:2': 1500,                              // indices progressifs
+  '6:1': 2000, '6:2': 2500,                 // molécules : physique, puis chimique
+  '8:1': 2000, '8:2': 2000, '8:4': 3000,    // participe passé : règle, histoire, observation
+  '9:1': 2000, '9:2': 2500,                 // balance : erreur, résolution
+  '10:1': 2000, '10:2': 2500,               // ligne du temps
+  '11:1': 1500, '11:2': 1500, '11:3': 2000, // NALDOM
+  '12:3': 3500,                             // repenser à sa notion difficile
+  '14:3': 1500                              // cycle de création
+};
+
 /* Remise à zéro de chaque diapositive */
 const RESETS = [
   () => Hero.reset(), () => Track.reset(), () => Live.reset(), () => Prompt.reset(), () => { },
@@ -2343,8 +2359,10 @@ const BEATS = [
   ],
   /* 9 Imager · Français */ [
     { pose: 'point' },
-    { pose: 'think', act: async ctx => { lit($id('frA')); await ghost($id('ppAux'), ctx, { click: false, wait: 1400 }); } },
-    { pose: 'point', act: async ctx => { lit($id('frB')); if (!await ctx.sleep(600)) return; await ghost($id('ppMove'), ctx, { wait: 800 }); } },
+    { pose: 'think', act: async () => { lit($id('frA')); } },
+    { pose: 'think' },
+    { pose: 'point', act: async ctx => { await ghost($id('ppAux'), ctx, { click: false, wait: 1400 }); } },
+    { pose: 'point', act: async ctx => { lit($id('frB')); if (!await ctx.sleep(1500)) return; await ghost($id('ppMove'), ctx, { wait: 800 }); } },
     { pose: 'celebrate', act: async ctx => { lit($id('frC')); if (!await ghost($('#ppOpts [data-v="écrit"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2800)) return; await ghost($('#ppOpts [data-v="écrites"]'), ctx, { wait: 700 }); } }
   ],
   /* 10 Imager · Mathématiques */ [
@@ -2454,7 +2472,9 @@ async function runBeat(i, b, token) {
   if (token !== Run.token) return false;
   if (res === 'blocked') { toast('Le navigateur demande un clic pour activer le son : cliquez sur « Reprendre ».'); pauseRun(); return false; }
   if (res === false) return false;
-  await wait(300 / Settings.rate);
+  const extra = PAUSES[i + ':' + b] || 0;
+  if (extra) Mascot.pose('think');
+  await wait((300 + extra) / Settings.rate);
   return token === Run.token;
 }
 async function runSlide(i, from) {

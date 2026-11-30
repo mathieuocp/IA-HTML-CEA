@@ -33,6 +33,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.23** : participe passé : la règle et l'histoire sont expliquées avant le truc; pauses de réflexion plus longues aux moments d'observation.
 - **v1.22** : chaque exemple affiche la notion à l'étude et une consigne simple; molécules plus grandes.
 - **v1.21** : diapositive de sciences refaite (molécules : changement physique de l'eau, changement chimique du méthane, conservation des atomes); avertissement « pour chacun de vos élèves ».
 - **v1.20** : diapositive « Créer, tester, améliorer » (cycle d'itérations : demander, enregistrer et ouvrir, vérifier et ajuster); le guide Gmail devient optionnel, dans une fenêtre ouverte par un bouton.
