@@ -102,4 +102,5 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 - **Puce** : À noter : une page comme celles que nous avons vues n'enregistre pas les résultats de l'élève et ne vous les transmet pas.
 - **Pixel** : Repensez maintenant à la notion difficile choisie au début. Quel format aiderait le plus votre élève : une image, une animation, un jeu-questionnaire ou une manipulation? Ce sera votre point de départ.
 - **Pixel** : Commencez petit : une notion, une page. L'expertise pédagogique, c'est vous. Merci de votre attention! Mathieu répondra maintenant à vos questions et vous accompagnera dans la mise en application.
-- **Pixel** : Au revoir, et bonne création!
+- **Pixel** : Les activités de la galerie, ci-dessous, restent à votre disposition. Au revoir, et bonne création!
+- **Puce** : Choisissez une activité dans la galerie : je vous accompagnerai pour la découvrir.

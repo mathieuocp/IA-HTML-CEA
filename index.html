@@ -28,6 +28,7 @@ html{font-size:calc(clamp(12px,min(1.25vw,2.2vh),24px) * var(--zoom) * var(--fit
 body{height:100%;font-family:var(--font-sans);line-height:1.45;background:var(--bg);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
 button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
 
 /* ==========================================================================
    STRUCTURE
@@ -394,6 +395,20 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
 .end-btns{display:grid;grid-template-columns:1fr;gap:.35rem}
 .end-btns .btn{width:100%;justify-content:flex-start}
 .end-col{display:flex;flex-direction:column;gap:1.2rem;max-width:52rem;width:100%;margin:0 auto}
+.end-gal{display:flex;flex-direction:column;gap:.5rem;background:var(--teal-soft);border:2px solid var(--teal-border);border-radius:var(--radius-md);padding:.7rem 1rem}
+.end-gal > b{color:var(--head);font-size:1rem}
+.gal-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.gal-card{display:flex;flex-direction:column;align-items:center;gap:.15rem;background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-md);padding:.6rem .5rem;cursor:pointer;font-weight:800;color:var(--head);font-size:.95rem;transition:border-color .2s,transform .2s}
+.gal-card:hover,.gal-card:focus-visible{border-color:var(--teal);transform:translateY(-2px)}
+.gal-card .emo{font-size:1.8rem;line-height:1}
+.gal-card small{font-size:.75rem;font-weight:700;color:var(--muted)}
+.x-puce{display:flex;align-items:center;gap:.7rem;background:#FFFBEB;border:2px solid var(--amber-line);border-radius:var(--radius-md);padding:.4rem .8rem}
+.x-puce .puce-mini{width:3.2rem;height:auto;flex-shrink:0;transform-origin:50% 100%}
+.x-puce.talking .puce-mini{animation:waddle .9s ease-in-out infinite}
+.x-say{flex:1;font-size:.98rem;line-height:1.45;color:var(--ink);min-height:2.9rem}
+.x-say .who{font-size:.62rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink)}
+.x-btns{display:flex;flex-direction:column;gap:.3rem}
+.xslide.demo{pointer-events:none}
 .share-row{display:flex;flex-direction:column;gap:.6rem;align-items:flex-start}
 .share-row .truc{font-size:1rem;padding:.7rem 1rem}
 .end-col .think{font-size:1.05rem;padding:.8rem 1.1rem}
@@ -495,6 +510,8 @@ svg.cycle{width:100%;height:16rem;display:block}
 .duo .mascot{margin:0}
 /* Puce entre par la droite et se place à côté de Pixel, qui se tasse vers la gauche. */
 .mascot.puce{width:5.2rem;margin:0 -5.2rem 0 0;flex-shrink:0;opacity:0;transform:translateX(18rem);transition:margin .7s ease,transform 1s cubic-bezier(.45,0,.8,.6),opacity .25s .85s}
+.duo.solo #mascot{width:0;margin:0}
+.duo.solo.with-puce .mascot.puce{margin:0}
 .duo.with-puce .mascot.puce{margin:0 0 0 .5rem;opacity:1;transform:none;transition:margin .7s ease,transform .8s cubic-bezier(.25,.8,.35,1),opacity .2s}
 /* La carte de narration prend la couleur de Puce quand elle parle. */
 .bubble{transition:border-color .4s,background .4s}
@@ -687,7 +704,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.66</span>
+      <span class="pill ver" title="Version de la présentation">v1.68</span>
       <span class="pill" id="slideCounter">1 / 12</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -1079,6 +1096,14 @@ svg.cycle{width:100%;height:16rem;display:block}
         <span>L'expertise pédagogique, c'est vous. 🙋 Place aux questions et à la mise en application avec Mathieu.</span>
         <button class="btn btn-outline btn-sm" id="restartBtn" type="button">↺ Revoir la présentation</button>
       </div>
+      <div class="end-gal rv" id="endGal">
+        <b>🔎 Galerie d'activités : à vous d'explorer</b>
+        <div class="gal-cards">
+          <button class="gal-card" type="button" data-x="0"><span class="emo">⚖️</span><span>L'équation-balance</span><small>Mathématiques</small></button>
+          <button class="gal-card" type="button" data-x="1"><span class="emo">🌉</span><span>Le pont du temps</span><small>Anglais</small></button>
+          <button class="gal-card" type="button" data-x="2"><span class="emo">🔤</span><span>NALDOM</span><small>Sciences</small></button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1167,6 +1192,11 @@ svg.cycle{width:100%;height:16rem;display:block}
       <button class="chip" type="button" data-x="0" aria-pressed="true">⚖️ Mathématiques : l'équation-balance</button>
       <button class="chip" type="button" data-x="1" aria-pressed="false">🌉 Anglais : le pont du temps</button>
       <button class="chip" type="button" data-x="2" aria-pressed="false">🔤 Sciences : NALDOM</button>
+    </div>
+    <div class="x-puce" id="xPuce" aria-live="polite">
+      <svg class="puce-mini" viewBox="0 0 100 120" aria-hidden="true"><g class="m-all"><g class="m-turn"><rect x="30" y="80" width="40" height="32" rx="12" fill="#E8913A"/><circle cx="50" cy="96" r="5" fill="#FFF4DC"/><g class="m-head"><line x1="50" y1="15" x2="50" y2="6" stroke="#7A3A06" stroke-width="3" stroke-linecap="round"/><path class="m-bulb" d="M50 0 l2.4 4.8 5.3 .8 -3.8 3.7 .9 5.3 -4.8 -2.5 -4.8 2.5 .9 -5.3 -3.8 -3.7 5.3 -.8z" fill="#F59E0B"/><circle cx="50" cy="46" r="32" fill="#7A3A06"/><circle cx="50" cy="47" r="25" fill="#FFF4DC"/><g class="m-face"><g class="m-eyes"><ellipse cx="41" cy="44" rx="4.5" ry="6" fill="#062E52"/><ellipse cx="59" cy="44" rx="4.5" ry="6" fill="#062E52"/><circle cx="42.5" cy="42" r="1.6" fill="#fff"/><circle cx="60.5" cy="42" r="1.6" fill="#fff"/></g><circle class="m-blush" cx="34" cy="55" r="3.5" fill="#F4A9A0" opacity=".8"/><circle class="m-blush" cx="66" cy="55" r="3.5" fill="#F4A9A0" opacity=".8"/><ellipse class="m-mouth" cx="50" cy="59" rx="6.5" ry="3.2" fill="#7A3A06"/></g></g></g></g></svg>
+      <div class="x-say"><div class="who">Puce</div><span id="xSay"></span></div>
+      <div class="x-btns"><button class="btn btn-outline btn-sm" id="xSkip" type="button">⏭ Passer l'explication</button><button class="btn btn-outline btn-sm" id="xReplay" type="button" hidden>🔊 Réentendre l'explication</button></div>
     </div>
 <section class="xslide" data-title="Imager : l'équation-balance">
   <div class="slide-header">
@@ -1532,7 +1562,8 @@ const CONTENU = {
       "Puce : À noter : une page comme celles que nous avons vues n'enregistre pas les résultats de l'élève et ne vous les transmet pas.",
       "Repensez maintenant à la notion difficile choisie au début. Quel format aiderait le plus votre élève : une image, une animation, un jeu-questionnaire ou une manipulation? Ce sera votre point de départ.",
       "Commencez petit : une notion, une page. L'expertise pédagogique, c'est vous. Merci de votre attention! Mathieu répondra maintenant à vos questions et vous accompagnera dans la mise en application.",
-      "Au revoir, et bonne création!"
+      "Les activités de la galerie, ci-dessous, restent à votre disposition. Au revoir, et bonne création!",
+      "Puce : Choisissez une activité dans la galerie : je vous accompagnerai pour la découvrir."
     ]
   ]
 };
@@ -2608,16 +2639,78 @@ const GuideModal = {
   },
   close() { $id('gModal').classList.remove('open'); try { $id(this.from).focus(); } catch (e) { } }
 };
+/* ---------- Galerie : Puce présente chaque activité, puis la laisse à l'auditoire ---------- */
+const GALERIE_PUCE = [
+  [ // L'équation-balance
+    { t: "Voici l'équation-balance. En haut, l'élève trouve la notion, la consigne et l'astuce.", act: (ctx, sec) => point($('.why', sec), ctx, .3, .5) },
+    { t: "S'il retire trois unités d'un seul côté, la balance penche : l'erreur saute aux yeux.", act: async ctx => { if (!await ghost($id('eqTrap'), ctx, { click: false, wait: 700 })) return; Cursor.click(); await Bal.trapOne(); } },
+    { t: "Les boutons permettent de garder l'équilibre, une étape à la fois, jusqu'à la valeur de x. À vous d'essayer!", act: ctx => Cursor.to($id('eqMinus'), ctx, .5, .5) }
+  ],
+  [ // Le pont du temps
+    { t: "Voici le pont du temps. L'élève choisit d'abord un repère de temps.", act: ctx => ghost($('#enChips [data-k="y2015"]'), ctx, { wait: 800 }) },
+    { t: "Avec un autre repère, la ligne du temps montre une action qui dure encore, et la phrase change de temps.", act: async ctx => { if (!await ghost($('#enChips [data-k="since"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(1200)) return; await Cursor.to($('.tl', $$('#xModal .xslide')[1]), ctx, .5, .5); } },
+    { t: "Il répond ensuite à une question pour vérifier sa compréhension. À vous d'essayer!", act: ctx => Cursor.to($id('enOpts'), ctx, .4, .5) }
+  ],
+  [ // NALDOM
+    { t: "Voici l'eutrophisation d'un lac. Chaque lettre de l'acronyme NALDOM est un bouton.", act: ctx => Cursor.to($id('euLetters'), ctx, .1, .5) },
+    { t: "À chaque clic, une étape s'ajoute, et le lac se transforme.", act: async ctx => { if (!await ghost($('#euLetters [data-s="1"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(2200)) return; await ghost($('#euLetters [data-s="2"]'), ctx, { wait: 600 }); } },
+    { t: "Cliquez sur les lettres suivantes pour découvrir la suite. À vous d'essayer!", act: ctx => Cursor.to($('#euLetters [data-s="3"]'), ctx, .5, .5) }
+  ]
+];
+const XGuide = {
+  tok: 0,
+  async say(text, ctx) {
+    const v = (Settings.voice && Voice.supported) ? Voice.pickAlt() : null;
+    if (v) {
+      const res = await speakOne(Diction.fr(text), v, Settings.rate, null, null, Voice.pickAlt() === Voice.pick() ? 1.15 : 1);
+      if (res.ok) return true;
+    }
+    return ctx.sleep(readTime(text, Settings.rate));
+  },
+  async run(i) {
+    const tok = ++this.tok, sec = $$('#xModal .xslide')[i], box = $id('xPuce');
+    const ctx = { alive: () => tok === this.tok && Gallery.isOpen(), sleep: async ms => { await wait(ms / Settings.rate); return tok === this.tok && Gallery.isOpen(); } };
+    sec.classList.add('demo'); $id('xSkip').hidden = false; $id('xReplay').hidden = true;
+    for (const step of GALERIE_PUCE[i]) {
+      if (!ctx.alive()) return;
+      $id('xSay').textContent = step.t; box.classList.add('talking');
+      await Promise.all([this.say(step.t, ctx), step.act ? Promise.resolve().then(() => step.act(ctx, sec)).catch(() => { }) : null]);
+      box.classList.remove('talking');
+      if (!await ctx.sleep(400)) return;
+    }
+    if (tok === this.tok) this.done(sec);
+  },
+  // Fin de l'explication : l'activité devient utilisable.
+  done(sec) {
+    sec.classList.remove('demo'); $id('xPuce').classList.remove('talking');
+    $id('xSkip').hidden = true; $id('xReplay').hidden = false;
+    setTimeout(() => { if (!$$('#xModal .xslide.demo').length) Cursor.hide(); }, 1500);
+  },
+  skip() { this.tok++; Voice.stop(); const sec = $('#xModal .xslide.on'); $id('xSay').textContent = "À vous d'essayer!"; if (sec) this.done(sec); Cursor.hide(); },
+  stop() { this.tok++; Voice.stop(); Cursor.hide(); $$('#xModal .xslide').forEach(x => x.classList.remove('demo')); $id('xPuce').classList.remove('talking'); }
+};
 /* ---------- Galerie : autres exemples, en exploration libre ---------- */
 const Gallery = {
   isOpen() { return $id('xModal').classList.contains('open'); },
+  cur: 0, from: null,
   tab(i) {
+    XGuide.stop(); this.cur = i;
     $$('#xModal .xslide').forEach((x, k) => x.classList.toggle('on', k === i));
     $$('#xTabs .chip').forEach((c, k) => c.setAttribute('aria-pressed', String(k === i)));
     [Bal, EnTl, Eu][i].reset();
+    XGuide.run(i);
   },
-  open() { if (Run.running) pauseRun(); $id('xModal').classList.add('open'); this.tab(0); setTimeout(() => $id('xClose').focus(), 50); },
-  close() { $id('xModal').classList.remove('open'); try { $id('openGallery').focus(); } catch (e) { } }
+  open(i, from) {
+    if (Run.running) pauseRun();
+    if (cur !== N - 1) Puce.popOut(0);
+    this.from = from || $id('openGallery');
+    $id('xModal').classList.add('open'); this.tab(i || 0); setTimeout(() => $id('xClose').focus(), 50);
+  },
+  close() {
+    XGuide.stop(); $id('xModal').classList.remove('open');
+    if (cur === N - 1 && Puce.st === 'on') Bubble.showAll("Une autre activité vous intéresse? Choisissez-la : je vous accompagnerai.");
+    try { this.from.focus(); } catch (e) { }
+  }
 };
 
 /* Pauses de réflexion (en ms), après certaines phrases : « diapositive:phrase », à partir de 0 */
@@ -2645,7 +2738,7 @@ const Puce = {
     if (this.st === 'on') return;
     this.st = 'on'; Bubble.set('');
     if (!REDUCED) { this.shuffle(this.el, 'l', 800); if (Mascot.st !== 'off') this.shuffle(Mascot.el, 'l', 650); }
-    $id('duo').classList.add('with-puce'); $id('bubble').classList.add('puce');
+    $id('duo').classList.toggle('solo', Mascot.st === 'off'); $id('duo').classList.add('with-puce'); $id('bubble').classList.add('puce');
     await wait(REDUCED ? 0 : 800);
   },
   popOut(delay) {
@@ -2653,7 +2746,7 @@ const Puce = {
     this.hideT = setTimeout(() => {
       this.st = 'off'; this.speaking(false); $id('bubble').classList.remove('puce');
       if (!REDUCED) { this.shuffle(this.el, 'r', 900); if (Mascot.st !== 'off') this.shuffle(Mascot.el, 'r', 650); }
-      $id('duo').classList.remove('with-puce');
+      $id('duo').classList.remove('with-puce', 'solo');
     }, delay || 0);
   }
 };
@@ -2799,7 +2892,8 @@ const BEATS = [
     { pose: 'idle', act: async ctx => { await Cursor.to($id('shareTip'), ctx, .6, .8); } },
     { pose: 'think', act: async () => { lit($id('thinkEnd')); } },
     { pose: 'celebrate', act: async () => { lit($id('final')); confetti($id('final')); } },
-    { pose: 'wave', act: async ctx => { await Mascot.leave(ctx); } }
+    { pose: 'wave', act: async ctx => { if (!await point($id('endGal'), ctx, .5, .6)) return; if (!await ctx.sleep(1500)) return; Cursor.hide(); await Mascot.leave(ctx); } },
+    { pose: 'idle', act: async ctx => { await Cursor.to($$('#endGal .gal-card')[0], ctx, .5, .5); } }
   ]
 ];
 
@@ -2874,7 +2968,8 @@ async function runBeat(i, b, token) {
   const [res] = await Promise.all([Narr.say(text, token), act]);
   if (token !== Run.token) return false;
   // Puce reste en scène tant que la phrase suivante est aussi la sienne; elle sort après sa dernière réplique.
-  if (/^Puce\s*:/.test(text) && !/^Puce\s*:/.test(CONTENU.narration[i][b + 1] || '')) Puce.popOut(REDUCED ? 0 : 500);
+  const finale = i === N - 1 && b === CONTENU.narration[i].length - 1;
+  if (!finale && /^Puce\s*:/.test(text) && !/^Puce\s*:/.test(CONTENU.narration[i][b + 1] || '')) Puce.popOut(REDUCED ? 0 : 500);
   if (res === 'blocked') { toast('Le navigateur demande un clic pour activer le son : cliquez sur « Reprendre ».'); pauseRun(); return false; }
   if (res === false) return false;
   const extra = PAUSES[i + ':' + b] || 0;
@@ -2967,7 +3062,10 @@ function wire() {
   $id('aiHop').addEventListener('click', () => AiHop.next());
   $id('openGuide').addEventListener('click', () => GuideModal.open());
   $id('openSave').addEventListener('click', () => GuideModal.open('save'));
-  $id('openGallery').addEventListener('click', () => Gallery.open());
+  $id('openGallery').addEventListener('click', () => Gallery.open(0));
+  $$('#endGal .gal-card').forEach(c => c.addEventListener('click', () => Gallery.open(+c.dataset.x, c)));
+  $id('xSkip').addEventListener('click', () => XGuide.skip());
+  $id('xReplay').addEventListener('click', () => Gallery.tab(Gallery.cur));
   $id('xClose').addEventListener('click', () => Gallery.close());
   $id('xModal').addEventListener('click', e => { if (e.target.id === 'xModal') Gallery.close(); });
   $id('xTabs').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (b) Gallery.tab(+b.dataset.x); });

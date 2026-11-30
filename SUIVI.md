@@ -1,6 +1,6 @@
 # Document de suivi — « L'IA et les pages HTML : des alliées pour différencier »
 
-État au 30 novembre 2026 · version **v1.66** · page en ligne : https://claude.ai/artifact/4at6xy5XrX4cmF3o3gzyKy
+État au 30 novembre 2026 · version **v1.68** · page en ligne : https://claude.ai/artifact/4at6xy5XrX4cmF3o3gzyKy
 
 ## Objectif de la présentation
 
@@ -27,13 +27,13 @@ Déroulement prévu : présentation narrée d'une quinzaine de minutes (vitesse 
 | 9 | Document 2 · Sciences | Changement physique (eau) ou chimique (combustion du méthane), molécules visibles; bouton vers la galerie |
 | 10 | Quelle IA utiliser? | Copilot (compte scolaire), autres IA (compte personnel), règles « Permis / Jamais », droits d'auteur; bouton vers le guide Gmail optionnel |
 | 11 | Créer, tester, améliorer | Cycle en triangle (demander, enregistrer et ouvrir, vérifier et ajuster) avec les trois conseils de demande; modèle à copier, guide « Enregistrer et partager » |
-| 12 | Partager, puis vous lancer | Partage (télécharger avant d'ouvrir; aucun résultat enregistré), annexe Moodle; retour sur la notion difficile; conclusion, Pixel sort de scène |
+| 12 | Partager, puis vous lancer | Partage (télécharger avant d'ouvrir; aucun résultat enregistré), annexe Moodle; retour sur la notion difficile; conclusion, Pixel sort de scène; galerie d'activités : Puce entre seule, invite à choisir une activité et attend |
 
 Exemples dans les diapos 6 à 9 : Pixel annonce l'exemple, Puce décrit ce qu'on voit pendant la démonstration (le curseur virtuel désigne chaque élément), puis Pixel conclut sur l'intérêt du format.
 
 Fenêtres optionnelles (hors présentation principale) :
 
-- **Galerie « Voir plus d'exemples »** (diapo 9) : l'équation-balance (mathématiques), le pont du temps (anglais) et NALDOM (sciences), en exploration libre, sans narration.
+- **Galerie d'activités** (bouton à la diapo 9, cartes à la diapo 12) : l'équation-balance (mathématiques), le pont du temps (anglais) et NALDOM (sciences). À l'ouverture, Puce présente l'activité (voix et curseur, données `GALERIE_PUCE`), puis l'activité devient utilisable.
 - **Guide Gmail** : créer un compte Google personnel en 8 étapes illustrées.
 - **Guide « Enregistrer et partager »** (diapo 11) : télécharger le fichier ou l'enregistrer avec le Bloc-notes (éviter .html.txt), vérifier, partager par OneDrive ou Teams (l'élève télécharge le fichier avant de l'ouvrir).
 - **Annexe Moodle** : HTML et Moodle; coller le code dans TinyMCE (6 étapes); convertir un PowerPoint en HTML; SCORM et H5P.
