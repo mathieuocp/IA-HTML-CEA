@@ -50,7 +50,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 6. Exemple 1 : rétroaction et indications
 
-- **Pixel** : Premier exemple, en mathématiques : un problème de rabais, comme on en voit en magasin. Remarquez l'encadré en haut de l'activité : la notion à l'étude et la consigne. L'élève sait ainsi pourquoi il fait l'exercice et comment le réaliser.
+- **Pixel** : Voici un premier exemple, en mathématiques : un problème de rabais, comme on en voit en magasin. Remarquez l'encadré en haut de l'activité : la notion à l'étude et la consigne. L'élève sait ainsi pourquoi il fait l'exercice et comment le réaliser.
 - **Pixel** : L'élève répond vingt dollars. Cette réponse partielle a été prévue : un message lui signale qu'il a trouvé le montant du rabais et l'encourage à poursuivre.
 - **Puce** : Dans ce message, on reconnaît d'abord ce que l'élève a réussi, puis on indique la prochaine étape. Prévoir les erreurs fréquentes : c'est là que votre expertise fait toute la différence.
 - **Pixel** : S'il bloque, l'élève demande un indice. Une indication apparaît alors, une étape à la fois, selon son besoin.
@@ -58,7 +58,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 7. Exemple 2 : voir les molécules
 
-- **Pixel** : Deuxième exemple, en sciences : changement physique ou changement chimique? La distinction est difficile, car on ne voit pas les molécules.
+- **Pixel** : Passons maintenant à un deuxième exemple, en sciences : changement physique ou changement chimique? La distinction est difficile, car on ne voit pas les molécules.
 - **Pixel** : Quand on chauffe la glace, l'élève voit les molécules : ordonnées dans la glace, elles glissent ensuite les unes sur les autres dans l'eau liquide, puis s'éloignent dans la vapeur. Chaque molécule reste pourtant une molécule d'eau, du H2O : c'est un changement physique.
 - **Pixel** : Quand le méthane brûle, les liaisons se brisent et les atomes se réarrangent en dioxyde de carbone et en eau. De nouvelles molécules apparaissent : c'est un changement chimique. Le compteur le confirme : aucun atome ne disparaît.
 - **Puce** : C'est la loi de conservation de la masse : rien ne se perd, rien ne se crée, tout se transforme. Les atomes se réarrangent, mais leur nombre reste le même. C'est d'ailleurs pourquoi on équilibre les équations chimiques.
@@ -66,7 +66,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 8. Exemple 3 : un objectif, trois parcours
 
-- **Pixel** : Troisième exemple, en anglais : un même objectif, conjuguer un verbe au simple past, offert en trois parcours.
+- **Pixel** : Voyons ensuite un troisième exemple, en anglais : un même objectif, conjuguer un verbe au simple past, offert en trois parcours.
 - **Pixel** : Au parcours soutien, une banque de mots et un indice sont visibles dès le départ.
 - **Pixel** : Au parcours régulier, l'élève répond seul; les indications ne s'affichent que s'il en a besoin.
 - **Puce** : L'élève peut changer de parcours en tout temps. Commencer au parcours soutien, puis oser le défi : une belle façon de bâtir sa confiance.
@@ -74,7 +74,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 9. Imager : le participe passé
 
-- **Pixel** : Passons aux documents explicatifs animés, qui permettent d'imager la matière. D'abord en français, avec une notion qui donne du fil à retordre à bien des élèves : l'accord du participe passé employé avec avoir.
+- **Pixel** : Passons maintenant aux documents explicatifs animés, qui permettent d'imager la matière. Commençons par un exemple en français, avec une notion qui donne du fil à retordre à bien des élèves : l'accord du participe passé employé avec avoir.
 - **Pixel** : La règle : le participe passé employé avec avoir s'accorde avec le complément direct, mais seulement si celui-ci est placé avant le verbe. Pour trouver le complément direct, on pose la question « qui? » ou « quoi? » après le verbe : j'ai mangé quoi? Les pommes.
 - **Pixel** : Pour retenir la règle, une petite histoire. Quand on écrit une phrase, l'auxiliaire avoir ne connaît que les mots déjà écrits, ceux qui le précèdent. Au moment d'accorder le participe, il regarde donc en arrière : s'il voit le complément direct, il sait avec quoi accorder; sinon, il ne peut pas accorder. D'où l'astuce : avoir regarde en arrière.
 - **Pixel** : Dans « J'ai mangé les pommes », le complément direct suit le verbe. Avoir regarde en arrière et ne voit rien : mangé reste invariable.
@@ -84,7 +84,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 10. Imager : l'équation-balance
 
-- **Pixel** : En mathématiques, résoudre une équation reste abstrait pour bien des élèves. Imaginons-la plutôt comme une balance en équilibre : deux boîtes x et trois unités d'un côté, onze unités de l'autre.
+- **Pixel** : Poursuivons avec un exemple en mathématiques. Résoudre une équation reste abstrait pour bien des élèves. Imaginons-la plutôt comme une balance en équilibre : deux boîtes x et trois unités d'un côté, onze unités de l'autre.
 - **Pixel** : Que se passe-t-il si l'élève retire trois unités d'un seul côté? La balance penche : l'erreur saute aux yeux.
 - **Pixel** : S'il retire plutôt trois unités des deux côtés, la balance reste en équilibre : deux x égale huit. En partageant ensuite chaque côté en deux, il découvre que x vaut quatre.
 - **Puce** : C'est l'essence même d'une équation : le signe égal signifie que les deux côtés ont la même valeur. La balance rend ce signe concret.
@@ -92,7 +92,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 11. Imager : le pont du temps
 
-- **Pixel** : En anglais, choisir entre le simple past et le present perfect est un casse-tête pour bien des francophones, puisqu'en français, on dit « j'ai habité » dans les deux cas.
+- **Pixel** : Voyons maintenant un exemple en anglais. Choisir entre le simple past et le present perfect est un casse-tête pour bien des francophones, puisqu'en français, on dit « j'ai habité » dans les deux cas.
 - **Pixel** : Sur la ligne du temps, l'élève choisit un repère et observe le résultat. Prenons « in 2015 », c'est-à-dire « en 2015 » : l'action a eu lieu à ce moment précis et elle est terminée, sans lien avec aujourd'hui. On emploie donc le simple past : I lived in Montréal in 2015.
 - **Pixel** : Comparons avec « since 2015 », c'est-à-dire « depuis 2015 » : l'action a commencé en 2015 et dure encore. La phrase devient : I have lived in Rivière-du-Loup since 2015. L'astuce : le present perfect est un pont entre le passé et maintenant.
 - **Puce** : Un repère utile : since, for, ever, never, already et yet accompagnent souvent le present perfect, alors que yesterday, ago, last week ou une date précise annoncent plutôt le simple past.
@@ -100,7 +100,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 12. Imager : NALDOM
 
-- **Pixel** : Dernier exemple, en sciences : l'eutrophisation d'un lac. Six étapes liées les unes aux autres, souvent difficiles à retenir dans l'ordre.
+- **Pixel** : Terminons par un exemple en sciences : l'eutrophisation d'un lac. Six étapes liées les unes aux autres, souvent difficiles à retenir dans l'ordre.
 - **Pixel** : Un acronyme aide à les mémoriser : NALDOM. N pour nutriments : les engrais et les eaux usées apportent du phosphore et de l'azote au lac. A pour algues : nourries par ces nutriments, elles prolifèrent en surface.
 - **Pixel** : L pour lumière : la couche d'algues bloque la lumière, et les plantes du fond meurent. D pour décomposition : des bactéries décomposent cette matière morte.
 - **Pixel** : O pour oxygène : en décomposant cette matière, les bactéries consomment l'oxygène de l'eau. M pour mort : privés d'oxygène, les poissons meurent.
