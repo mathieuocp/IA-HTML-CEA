@@ -21,10 +21,10 @@
   --shadow-card:0 6px 18px rgba(6,46,82,.07);
   --font-sans:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
   --font-mono:"Cascadia Code",Consolas,Monaco,monospace;
-  --zoom:1;
+  --zoom:1; --fit:1;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{font-size:calc(clamp(15px,1.25vw,24px) * var(--zoom));height:100%}
+html{font-size:calc(clamp(12px,min(1.25vw,2.2vh),24px) * var(--zoom) * var(--fit));height:100%}
 body{height:100%;font-family:var(--font-sans);line-height:1.45;background:var(--bg);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
 button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -50,7 +50,9 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 .stage-col{display:flex;flex-direction:column;min-height:0;min-width:0}
 .stage-wrapper{flex:1;min-height:0;display:flex;padding:.7rem .9rem .3rem}
 .slide-card{width:100%;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-stage);border:1px solid var(--border);position:relative;overflow:hidden;display:flex;flex-direction:column}
-.slide{display:none;flex-direction:column;flex:1;min-height:0;padding:1.2rem 1.8rem;overflow-y:auto;animation:slideEnter .5s both}
+.slide{display:none;flex-direction:column;flex:1;min-height:0;padding:1.2rem 1.8rem;overflow-y:auto;scrollbar-width:thin;animation:slideEnter .5s both}
+.narrator-side,.bubble{scrollbar-width:none}
+.narrator-side::-webkit-scrollbar,.bubble::-webkit-scrollbar{display:none}
 .slide.active{display:flex}
 @keyframes slideEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .slide-header{margin-bottom:.6rem}
@@ -477,6 +479,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
 .toast.show{opacity:1;transform:none}
 
 @media (max-width:900px){
+  html{font-size:calc(15px * var(--zoom))}
   .main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
   .narrator-side{border-left:none;border-top:1px solid var(--border);display:grid;grid-template-columns:5rem 1fr;grid-template-areas:"m b" "c c";max-height:45vh}
   .mascot{width:5rem;grid-area:m}.bubble{grid-area:b;min-height:4rem;font-size:.85rem}.bubble::before{display:none}
@@ -489,6 +492,17 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
   .rules{grid-template-columns:1fr}
   .brand-sub,.hide-xs,.nav-dots{display:none}
   .slide{padding:.9rem}
+  /* fenêtre étroite : la page entière défile, Pixel reste en bas de l'écran */
+  body{overflow-y:auto;height:auto}
+  .app{height:auto;min-height:100dvh}
+  .main{display:flex;flex-direction:column}
+  .stage-wrapper{flex:none}
+  .slide-card{overflow:visible}
+  .slide{overflow:visible}
+  .narrator-side{position:sticky;bottom:0;z-index:20;max-height:none;grid-template-columns:3.6rem 1fr;padding:.4rem .6rem;gap:.35rem .6rem;box-shadow:0 -6px 18px rgba(6,46,82,.1);background:var(--teal-soft)}
+  .mascot{width:3.6rem}
+  .bubble{max-height:5.6rem;min-height:3.2rem;font-size:.82rem;padding:.45rem .6rem}
+  .n-extra .n-row:nth-of-type(3),.voice-status{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -559,7 +573,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.18</span>
+      <span class="pill ver" title="Version de la présentation">v1.19</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -2030,6 +2044,38 @@ const Intro = {
   }
 };
 
+/* ---------- Ajustement à la taille de la fenêtre ----------
+   Mesure chaque diapositive et réduit légèrement l'ensemble si l'une d'elles dépasse,
+   pour éviter les barres de défilement quand la fenêtre n'est pas en plein écran. */
+const Fit = {
+  timer: 0,
+  set(f) { document.documentElement.style.setProperty('--fit', f.toFixed(3)); },
+  worst() {
+    const curEl = slides[cur]; let worst = 1;
+    slides.forEach(sl => {
+      if (sl !== curEl) { curEl.classList.remove('active'); sl.classList.add('active'); }
+      const r = sl.clientHeight / Math.max(1, sl.scrollHeight);
+      if (r < worst) worst = r;
+      if (sl !== curEl) { sl.classList.remove('active'); curEl.classList.add('active'); }
+    });
+    const ns = $('.narrator-side'); const rn = ns.clientHeight / Math.max(1, ns.scrollHeight);
+    return Math.min(worst, rn);
+  },
+  run() {
+    if (window.innerWidth <= 900) { this.set(1); return; }
+    let f = 1; this.set(f);
+    for (let k = 0; k < 4; k++) {
+      const w = this.worst();
+      if (w >= 0.995) break;
+      f = Math.max(0.72, f * (w - 0.01)); this.set(f);
+      if (f <= 0.72) break;
+    }
+    if (FrPP.before) FrPP.arc();
+    try { AiHop.place(); } catch (e) { }
+  },
+  later() { clearTimeout(this.timer); this.timer = setTimeout(() => this.run(), 180); }
+};
+
 /* Remise à zéro de chaque diapositive */
 const RESETS = [
   () => Hero.reset(), () => Track.reset(), () => Live.reset(), () => Prompt.reset(), () => { },
@@ -2292,7 +2338,7 @@ function wire() {
   $id('gDots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) Guide.set(+b.dataset.g); });
   $id('gPrev').addEventListener('click', () => Guide.set(Guide.n - 1));
   $id('gNext').addEventListener('click', () => Guide.set(Guide.n + 1));
-  window.addEventListener('resize', () => AiHop.place());
+  window.addEventListener('resize', () => { AiHop.place(); Fit.later(); });
   $id('starterCopy').addEventListener('click', () => copyText(STARTER_PROMPT, 'Modèle copié! Collez-le dans l\'IA de votre choix, puis remplacez les crochets.'));
   $id('restartBtn').addEventListener('click', () => { Run.auto = true; $id('autoChk').checked = true; Run.paused = false; goToSlide(0); });
   $id('warnGo').addEventListener('click', () => Intro.go());
@@ -2326,6 +2372,8 @@ window.addEventListener('DOMContentLoaded', () => {
   slides.forEach(s => s.classList.remove('active')); slides[0].classList.add('active');
   chrome(); setPlayUI('idle'); Mascot.pose('idle'); Mascot.mouthLoop(); Bubble.showAll(CONTENU.accueil);
   Intro.prepare();
+  Fit.run();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => Fit.run());
 });
 </script>
 </body>

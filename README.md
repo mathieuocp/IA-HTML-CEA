@@ -33,6 +33,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.19** : mise en page adaptée aux fenêtres plus petites (texte proportionnel à la hauteur, ajustement automatique, plus de barres de défilement; en fenêtre étroite, la page entière défile et Pixel reste en bas).
 - **v1.18** : ouverture simplifiée : l'avertissement descend et la présentation arrive du haut, en un seul mouvement.
 - **v1.17** : bouche de Pixel synchronisée avec la voix : elle s'ouvre au premier son, se ferme en douceur à chaque point (selon la vitesse réelle de la voix), courte pause entre les phrases.
 - **v1.16** : Pixel plus naturel (bouche fermée aux pauses, tête penchée aux questions, mouvements limités), intro adaptée à la visioconférence, respect des droits d'auteur.
