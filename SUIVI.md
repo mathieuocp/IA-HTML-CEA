@@ -1,6 +1,6 @@
 # Document de suivi — « L'IA et les pages HTML : des alliées pour différencier »
 
-État au 30 novembre 2026 · version **v1.45** · page en ligne : https://claude.ai/artifact/4at6xy5XrX4cmF3o3gzyKy
+État au 30 novembre 2026 · version **v1.46** · page en ligne : https://claude.ai/artifact/4at6xy5XrX4cmF3o3gzyKy
 
 ## Objectif de la présentation
 
@@ -17,7 +17,7 @@ Déroulement prévu : présentation narrée d'environ 25 minutes (de 20 à 30 se
 |---|---|---|
 | — | Mise en garde | Écran noir façon cinéma, bouton « Continuer » en bas à droite; l'avertissement descend, la présentation arrive du haut, la narration démarre seule |
 | 1 | Bienvenue | Titre, définition de la différenciation pédagogique, entrée de Pixel en marchant, objectif, durée, réflexion sur une notion difficile |
-| 2 | Une classe, plusieurs parcours | Réalité du CÉA; première apparition de Puce |
+| 2 | Une classe, plusieurs parcours | Réalité du CÉA (mathématiques, français, anglais, sciences, cours optionnels, intégration sociale); première apparition de Puce |
 | 3 | Une page HTML, c'est quoi? | Fichier ouvert; le papier reste excellent, le HTML est une valeur ajoutée; mini-activité 3 × 4 |
 | 4 | Vous décrivez, l'IA construit | Histoire du HTML; demande type à l'IA; adaptations; trois conseils pour formuler de bonnes requêtes |
 | 5 | Ce que vos élèves y gagnent | Explications animées, rétroaction, indications au bon moment, manipulations, parcours |

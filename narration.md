@@ -14,7 +14,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 ## 2. Une classe, plusieurs parcours
 
 - **Pixel** : Au Centre d'éducation des adultes, chaque élève avance à son rythme, souvent dans un autre cours que son voisin.
-- **Pixel** : Que vous enseigniez les mathématiques, le français, l'anglais, les sciences ou un cours optionnel, le constat est le même : plusieurs élèves ont besoin de vous au même moment.
+- **Pixel** : Que vous enseigniez les mathématiques, le français, l'anglais, les sciences ou un cours optionnel, ou que vous interveniez en intégration sociale, le constat est le même : plusieurs élèves ont besoin de vous au même moment.
 - **Puce** : Bonjour! Je m'appelle Puce. J'interviendrai à l'occasion pour apporter un complément d'information. Le premier : chaque minute qu'un élève passe à attendre de l'aide est une minute où il n'apprend pas, et sa motivation en souffre.
 - **Pixel** : Vous ne pouvez pas être partout à la fois, et c'est normal. C'est là qu'une page HTML conçue pour l'élève devient un outil de plus pour le soutenir.
 
