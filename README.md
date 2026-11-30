@@ -33,6 +33,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.6** : page 3, contraste entre le texte fixe d'un cahier ou d'une feuille et une page animée et interactive.
 - **v1.5** : diapositives « Quelle IA utiliser? » et guide pas à pas pour créer un compte Google personnel.
 - **v1.4** : quatre diapositives « Imager la matière » (français, maths, anglais, sciences), démarche étape par étape et numéro de version.
 - **v1.3** : introduction bonifiée (réflexion sur une notion difficile), profil de l'élève dans la demande à l'IA, « s'enregistre dans OneDrive et s'envoie par Teams ».
