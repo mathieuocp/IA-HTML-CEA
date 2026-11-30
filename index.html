@@ -86,6 +86,15 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 .chip{padding:.35rem .8rem;border-radius:999px;border:2px solid var(--border);background:var(--surface);font-size:.8rem;font-weight:700;color:var(--head);cursor:pointer;line-height:1.2}
 .chip:hover{border-color:var(--teal)}
 .chip[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+/* Curseur virtuel : il désigne l'élément présenté, pour que l'auditoire suive. */
+#vCursor{position:fixed;left:0;top:0;width:30px;height:30px;z-index:150;pointer-events:none;opacity:0;transition:transform .75s cubic-bezier(.45,.05,.25,1),opacity .3s;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+#vCursor.on{opacity:1}
+#vCursor.jump{transition:opacity .3s}
+#vCursor .ring{fill:none;stroke:var(--amber-line);stroke-width:3;opacity:0;transform-origin:4px 3px}
+#vCursor.click .ring{animation:cRing .5s ease-out}
+#vCursor.click .arrow{animation:cPress .25s ease-in-out}
+@keyframes cRing{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
+@keyframes cPress{50%{transform:scale(.85)}}
 .ghost{outline:4px solid var(--amber-line)!important;outline-offset:3px;animation:ghostPulse .5s ease}
 @keyframes ghostPulse{0%{outline-offset:10px;outline-color:transparent}100%{outline-offset:3px}}
 .key-msg{background:linear-gradient(135deg,var(--dark),var(--dark2));color:#fff;border-radius:var(--radius-md);padding:.7rem 1rem;font-size:.95rem;font-weight:600;text-align:center;border:2px solid var(--teal)}
@@ -666,7 +675,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.59</span>
+      <span class="pill ver" title="Version de la présentation">v1.61</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -938,7 +947,7 @@ svg.cycle{width:100%;height:16rem;display:block}
     <div class="demo-grid">
       <div class="activity">
         <div class="why"><span><b>📚 Notion :</b> l'accord du participe passé employé avec avoir (savoir quand accorder)</span><span><b>🛠️ Consigne :</b> Déplace le CD (complément direct), observe, puis choisis la bonne réponse.</span></div>
-        <div class="truc">📖 <b>Règle :</b> avec avoir, le participe passé s'accorde avec le complément direct (qui? quoi?) seulement s'il est placé avant le verbe.<br>🧠 <b>Astuce :</b> avoir regarde en arrière. Le participe s'accorde seulement avec un CD qu'avoir voit déjà.</div>
+        <div class="truc">📖 <b>Règle :</b> avec avoir, le participe passé s'accorde avec le complément direct (qui? quoi?) seulement s'il est placé avant le verbe.<br>🧠 <b>Astuce :</b> imagine que le verbe avoir puisse regarder en arrière, vers les mots déjà écrits. S'il y voit le CD, le participe s'accorde avec lui. Retiens : avoir regarde en arrière.</div>
         <div class="pp-stage" id="ppStage">
           <svg class="pp-arc" aria-hidden="true"><defs><marker id="ppHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#F59E0B"/></marker></defs><path id="ppArcPath" d="M0 0" marker-end="url(#ppHead)"/></svg>
           <div class="pp-row" id="ppRow">
@@ -1511,10 +1520,10 @@ const CONTENU = {
     ],
     [ // 9 Imager : le participe passé
       "Passons maintenant aux documents explicatifs animés, qui permettent d'imager la matière. Commençons par un exemple en français : l'accord du participe passé employé avec avoir. Puce, que voit l'élève?",
-      "Puce : Il lit d'abord la règle, puis une astuce pour la retenir : avoir regarde en arrière.",
-      "Puce : Dans « J'ai mangé les pommes », le complément direct suit le verbe. Avoir ne le voit pas : mangé reste invariable.",
-      "Puce : Un clic place le complément devant le verbe. Une flèche apparaît, et la terminaison s'ajoute : mangées.",
-      "Puce : L'élève applique ensuite l'astuce dans une nouvelle phrase.",
+      "Puce : En haut, l'élève trouve la notion et la consigne, puis la règle et son astuce, réunies dans un encadré.",
+      "Puce : Au centre, la phrase est formée d'étiquettes. Les yeux posés sur « ai » rappellent l'astuce.",
+      "Puce : Quand l'élève clique sur ce bouton, le complément passe devant le verbe, une flèche apparaît et la terminaison s'ajoute.",
+      "Puce : Enfin, il choisit la bonne réponse dans une nouvelle phrase, et un message de rétroaction s'affiche.",
       "L'animation rend la règle visible, et l'élève peut la revoir aussi souvent qu'il le souhaite."
     ],
     [ // 10 Imager : l'équation-balance
@@ -1881,7 +1890,7 @@ const Narr = {
     let who = Mascot, B = Bubble;
     const tag = /^Puce\s*:\s*/.exec(text);
     if (tag) { who = Puce; text = text.slice(tag[0].length); await Puce.popIn(); }
-    else if (Puce.st === 'on') Puce.popOut(0);
+    else { Cursor.hide(); if (Puce.st === 'on') Puce.popOut(0); }
     B.set(text);
     try {
       await wait(70);
@@ -1948,19 +1957,43 @@ const Narr = {
 function ctxFor(token) {
   return { alive: () => token === Run.token, sleep: async ms => { await wait(ms / Settings.rate); return token === Run.token; } };
 }
+const Cursor = {
+  on: false,
+  el() { return $id('vCursor'); },
+  // Place la pointe de la flèche sur l'élément (un peu à gauche du centre, comme une main qui vise).
+  async to(target, ctx, fx, fy) {
+    const c = this.el(); if (!c || !target) return true;
+    const r = target.getBoundingClientRect(); if (!r.width) return true;
+    const x = r.left + r.width * (fx == null ? .45 : fx), y = r.top + r.height * (fy == null ? .55 : fy);
+    if (!this.on) { c.classList.add('jump'); c.style.transform = 'translate(' + (x + 60) + 'px,' + (y + 70) + 'px)'; void c.getBoundingClientRect(); c.classList.remove('jump'); c.classList.add('on'); this.on = true; }
+    c.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    return ctx ? ctx.sleep(REDUCED ? 0 : 800) : true;
+  },
+  click() { const c = this.el(); if (!c) return; c.classList.remove('click'); void c.getBoundingClientRect(); c.classList.add('click'); },
+  hide() { const c = this.el(); if (c) c.classList.remove('on', 'click'); this.on = false; }
+};
+// Désigne un élément avec le curseur, sans cliquer.
+async function point(el, ctx, fx, fy) {
+  if (!el || !ctx.alive()) return false;
+  try { el.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); } catch (e) { }
+  lit(el);
+  return Cursor.to(el, ctx, fx, fy);
+}
 async function ghost(el, ctx, opts) {
   opts = opts || {};
   if (!el || !ctx.alive()) return false;
   try { el.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); } catch (e) { }
+  if (!await Cursor.to(el, ctx)) return false;
   el.classList.add('ghost');
   const ok = await ctx.sleep(opts.wait || 600);
   el.classList.remove('ghost');
   if (!ok) return false;
-  if (opts.click !== false) el.click();
+  if (opts.click !== false) { Cursor.click(); el.click(); }
   return true;
 }
 async function typeInto(input, text, ctx, cps) {
-  input.value = '';
+  if (!await Cursor.to(input, ctx, .5, .5)) return false;
+  Cursor.click(); input.value = '';
   for (const ch of text) { if (!ctx.alive()) return false; input.value += ch; if (!await ctx.sleep(1000 / (cps || 6))) return false; }
   return true;
 }
@@ -2166,7 +2199,8 @@ const Mol = {
   },
   async sweep(ctx, from, to, ms) {
     const steps = 40;
-    for (let i = 0; i <= steps; i++) { if (!ctx.alive()) return false; this.setT(from + (to - from) * i / steps); if (!await ctx.sleep(ms / steps)) return false; }
+    const rg = $id('moTemp'), mn = +rg.min, mx = +rg.max;
+    for (let i = 0; i <= steps; i++) { if (!ctx.alive()) return false; const v = from + (to - from) * i / steps; this.setT(v); if (Cursor.on) Cursor.to(rg, null, .02 + .96 * (v - mn) / (mx - mn), .5); if (!await ctx.sleep(ms / steps)) return false; }
     return true;
   },
   answer(v) {
@@ -2264,10 +2298,10 @@ const FrPP = {
 
 /* ---------- Imager : mathématiques (balance) ---------- */
 const Bal = {
-  X: 4, st: null, ang: 0, raf: 0, trapT: 0, trap: false, tok: 0,
+  X: 4, st: null, ang: 0, raf: 0, trapT: 0, trap: false, tok: 0, busy: false,
   reset() {
     clearTimeout(this.trapT); cancelAnimationFrame(this.raf); this.tok++;
-    this.st = { lx: 2, lu: 3, ru: 11, step: 0 }; this.trap = false;
+    this.st = { lx: 2, lu: 3, ru: 11, step: 0 }; this.trap = false; this.busy = false;
     const f = $id('balFb'); f.className = 'fb'; f.textContent = '';
     this.render(false);
   },
@@ -2281,8 +2315,8 @@ const Bal = {
     rows.forEach((row, r) => {
       let x = -row.reduce((a, t) => a + W[t], 0) / 2; const base = 93 - r * 27;
       row.forEach(t => {
-        if (t === 'x') html += '<rect x="' + (x + 1) + '" y="' + (base - 24) + '" width="24" height="24" rx="4" fill="#062E52"/><text x="' + (x + 13) + '" y="' + (base - 7) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Consolas,monospace">x</text>';
-        else html += '<circle cx="' + (x + 8.5) + '" cy="' + (base - 8) + '" r="7.5" fill="#F59E0B" stroke="#7A3A06" stroke-width="1.5"/>';
+        if (t === 'x') html += '<g class="bi bi-x"><rect x="' + (x + 1) + '" y="' + (base - 24) + '" width="24" height="24" rx="4" fill="#062E52"/><text x="' + (x + 13) + '" y="' + (base - 7) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Consolas,monospace">x</text></g>';
+        else html += '<g class="bi bi-u"><circle cx="' + (x + 8.5) + '" cy="' + (base - 8) + '" r="7.5" fill="#F59E0B" stroke="#7A3A06" stroke-width="1.5"/></g>';
         x += W[t];
       });
     });
@@ -2298,7 +2332,7 @@ const Bal = {
   tween(to) {
     cancelAnimationFrame(this.raf);
     if (REDUCED) { this.ang = to; this.draw(to); return; }
-    const from = this.ang, t0 = performance.now(), d = 750;
+    const from = this.ang, t0 = performance.now(), d = 1400;
     const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); this.ang = from + (to - from) * e; this.draw(this.ang); if (k < 1) this.raf = requestAnimationFrame(step); };
     this.raf = requestAnimationFrame(step);
   },
@@ -2308,31 +2342,58 @@ const Bal = {
     if (anim) this.tween(to); else { this.ang = to; this.draw(to); }
     $id('eqTxt').innerHTML = this.trap ? '2x <span class="neq">≠</span> 11' : s.step === 0 ? '2x + 3 = 11' : s.step === 1 ? '2x = 8' : 'x = 4';
     $$('#eqSteps li').forEach((li, i) => { li.classList.toggle('done', i <= s.step || (s.step === 2 && i === 3)); li.classList.toggle('cur', i === s.step || (s.step === 2 && i === 3)); });
-    $id('eqMinus').disabled = s.step !== 0; $id('eqTrap').disabled = s.step !== 0 || this.trap; $id('eqDiv').disabled = s.step !== 1;
+    this.buttons();
   },
+  buttons() { const s = this.st; $id('eqMinus').disabled = this.busy || s.step !== 0; $id('eqTrap').disabled = this.busy || s.step !== 0 || this.trap; $id('eqDiv').disabled = this.busy || s.step !== 1; },
   fb(cls, t) { const f = $id('balFb'); f.className = 'fb show ' + cls; f.textContent = t; },
-  trapOne() {
-    if (this.st.step !== 0 || this.trap) return;
+  // Retire n objets (type 'x' ou 'u') d'un plateau : ils s'élèvent un à un, vers l'extérieur, et s'effacent.
+  lift(id, type, n, dx) {
+    const els = $$('#' + id + ' .bi-' + type).slice(-n);
+    if (REDUCED) return Promise.resolve();
+    els.forEach((el, k) => setTimeout(() => { el.style.transition = 'transform 1s ease, opacity 1s ease'; el.style.transform = 'translate(' + dx + 'px,-48px)'; el.style.opacity = '0'; }, k * 350));
+    return new Promise(res => setTimeout(res, (els.length - 1) * 350 + 1000));
+  },
+  // Fait apparaître doucement les n derniers objets d'un plateau (retour des unités après l'erreur).
+  drop(id, type, n, dx) {
+    const els = $$('#' + id + ' .bi-' + type).slice(-n);
+    if (REDUCED) return Promise.resolve();
+    els.forEach(el => { el.style.transform = 'translate(' + dx + 'px,-48px)'; el.style.opacity = '0'; });
+    void document.body.offsetWidth;
+    els.forEach((el, k) => setTimeout(() => { el.style.transition = 'transform .9s ease, opacity .9s ease'; el.style.transform = 'none'; el.style.opacity = '1'; }, 30 + k * 300));
+    return new Promise(res => setTimeout(res, (els.length - 1) * 300 + 950));
+  },
+  wait(ms) { return new Promise(res => setTimeout(res, REDUCED ? 0 : ms)); },
+  async trapOne() {
+    if (this.busy || this.st.step !== 0 || this.trap) return;
+    const tok = this.tok; this.busy = true; this.buttons();
+    await this.lift('balL', 'u', 3, -34); if (tok !== this.tok) return;
     this.trap = true; this.st.lu = 0; this.render(true);
     this.fb('try', "⚖️ La balance penche : 2x ≠ 11. Ce qu'on fait d'un côté, on doit le faire de l'autre!");
-    clearTimeout(this.trapT);
-    this.trapT = setTimeout(() => { this.trap = false; this.st.lu = 3; this.render(true); }, 2800);
+    await this.wait(3800); if (tok !== this.tok) return;
+    this.trap = false; this.st.lu = 3; this.render(true);
+    await this.drop('balL', 'u', 3, -34); if (tok !== this.tok) return;
+    this.busy = false; this.buttons();
   },
-  minus() {
-    if (this.st.step !== 0) return;
-    if (this.trap) { clearTimeout(this.trapT); this.trap = false; }
+  async minus() {
+    if (this.busy || this.st.step !== 0) return;
+    const tok = this.tok; this.busy = true; this.buttons();
+    await Promise.all([this.lift('balL', 'u', 3, -34), this.lift('balR', 'u', 3, 34)]); if (tok !== this.tok) return;
     this.st.lu = 0; this.st.ru = 8; this.st.step = 1; this.render(true);
     this.fb('ok', '✅ Toujours en équilibre : 2x = 8. Comment isoler x maintenant?');
+    this.busy = false; this.buttons();
   },
-  div() {
-    if (this.st.step !== 1) return;
+  async div() {
+    if (this.busy || this.st.step !== 1) return;
+    const tok = this.tok; this.busy = true; this.buttons();
+    await Promise.all([this.lift('balL', 'x', 1, -34), this.lift('balR', 'u', 4, 34)]); if (tok !== this.tok) return;
     this.st.lx = 1; this.st.ru = 4; this.st.step = 2; this.render(true);
     this.fb('ok', '🎉 x = 4! Une boîte x pèse autant que 4 unités. Vérification : 2 × 4 + 3 = 11.'); confetti($id('eqTxt'));
+    this.busy = false; this.buttons();
   },
   async demo() {
     this.reset(); const tok = this.tok, w = ms => new Promise(r => setTimeout(r, ms));
-    await w(1600); if (tok !== this.tok) return; this.minus();
-    await w(3000); if (tok !== this.tok) return; this.div();
+    await w(1200); if (tok !== this.tok) return; await this.minus();
+    await w(2500); if (tok !== this.tok) return; await this.div();
   }
 };
 
@@ -2694,7 +2755,7 @@ const BEATS = [
   ],
   /* 6 */ [
     { pose: 'point' },
-    { pose: 'idle', act: async ctx => { lit($id('m6a')); if (!await typeInto($id('mIn'), '20', ctx, 4)) return; await ghost($id('mCheck'), ctx, { wait: 600 }); } },
+    { pose: 'idle', act: async ctx => { lit($id('m6a')); if (!await point($('.why', slides[5]), ctx, .3, .5)) return; if (!await ctx.sleep(1200)) return; if (!await typeInto($id('mIn'), '20', ctx, 4)) return; await ghost($id('mCheck'), ctx, { wait: 600 }); } },
     { pose: 'idle', act: async ctx => {
       lit($id('m6b'));
       for (let n = 0; n < 3; n++) { if (Math6.level > n) continue; if (!await ghost($id('mHint'), ctx, { wait: 700 })) return; if (!await ctx.sleep(1700)) return; } } },
@@ -2703,8 +2764,8 @@ const BEATS = [
   ],
   /* 7 */ [
     { pose: 'point', act: async () => { lit($id('l7a')); } },
-    { pose: 'idle', act: async ctx => { Mol.setMode('water'); if (!await Mol.sweep(ctx, -10, 50, 3500)) return; if (!await ctx.sleep(1500)) return; await Mol.sweep(ctx, 50, 110, 3000); } },
-    { pose: 'idle', act: async ctx => { lit($id('l7b')); if (!await ghost($('#moModes [data-m="ch4"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(1200)) return; await ghost($id('moRun'), ctx, { wait: 700 }); } },
+    { pose: 'idle', act: async ctx => { Mol.setMode('water'); if (!await Cursor.to($id('moTemp'), ctx, .07, .5)) return; if (!await Mol.sweep(ctx, -10, 50, 3500)) return; if (!await ctx.sleep(1500)) return; await Mol.sweep(ctx, 50, 110, 3000); } },
+    { pose: 'idle', act: async ctx => { lit($id('l7b')); if (!await ghost($('#moModes [data-m="ch4"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(1200)) return; if (!await ghost($id('moRun'), ctx, { wait: 700 })) return; if (!await ctx.sleep(2600)) return; await Cursor.to($id('moCount'), ctx, .3, .5); } },
     { pose: 'idle', act: async ctx => { lit($id('l7c')); if (!await ghost($('#moOpts [data-v="bout"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2800)) return; await ghost($('#moOpts [data-v="brule"]'), ctx, { wait: 700 }); } },
     { pose: 'celebrate' }
   ],
@@ -2717,22 +2778,22 @@ const BEATS = [
   ],
   /* 9 Imager · Français */ [
     { pose: 'point' },
-    { pose: 'idle', act: async () => { lit($id('frA')); } },
-    { pose: 'idle', act: async ctx => { await ghost($id('ppAux'), ctx, { click: false, wait: 1400 }); } },
+    { pose: 'idle', act: async ctx => { lit($id('frA')); if (!await point($('.why', slides[8]), ctx, .3, .5)) return; if (!await ctx.sleep(2000)) return; await point($('.truc', slides[8]), ctx, .3, .5); } },
+    { pose: 'idle', act: async ctx => { if (!await point($id('ppStage'), ctx, .5, .45)) return; if (!await ctx.sleep(1800)) return; await ghost($id('ppAux'), ctx, { click: false, wait: 1400 }); } },
     { pose: 'idle', act: async ctx => { lit($id('frB')); await ghost($id('ppMove'), ctx, { wait: 800 }); } },
     { pose: 'idle', act: async ctx => { lit($id('frC')); if (!await ghost($('#ppOpts [data-v="écrit"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2800)) return; await ghost($('#ppOpts [data-v="écrites"]'), ctx, { wait: 700 }); } },
     { pose: 'celebrate' }
   ],
   /* 10 Imager · Mathématiques */ [
     { pose: 'point' },
-    { pose: 'idle', act: async ctx => { await ghost($id('eqTrap'), ctx, { wait: 800 }); } },
-    { pose: 'idle', act: async ctx => { if (!await ghost($id('eqMinus'), ctx, { wait: 800 })) return; if (!await ctx.sleep(3000)) return; await ghost($id('eqDiv'), ctx, { wait: 700 }); } },
-    { pose: 'idle', act: async () => { lit($id('mSteps')); } },
+    { pose: 'idle', act: async ctx => { if (!await ghost($id('eqTrap'), ctx, { click: false, wait: 700 })) return; Cursor.click(); await Bal.trapOne(); } },
+    { pose: 'idle', act: async ctx => { if (!await ghost($id('eqMinus'), ctx, { click: false, wait: 700 })) return; Cursor.click(); await Bal.minus(); if (!await ctx.sleep(1800)) return; if (!await ghost($id('eqDiv'), ctx, { click: false, wait: 700 })) return; Cursor.click(); await Bal.div(); } },
+    { pose: 'idle', act: async ctx => { await point($id('mSteps'), ctx, .3, .3); } },
     { pose: 'celebrate' }
   ],
   /* 11 Imager · Anglais */ [
     { pose: 'point' },
-    { pose: 'idle', act: async ctx => { lit($id('enB')); await ghost($('#enChips [data-k="y2015"]'), ctx, { wait: 800 }); } },
+    { pose: 'idle', act: async ctx => { lit($id('enB')); if (!await point($('.tl', slides[10]), ctx, .5, .5)) return; await ghost($('#enChips [data-k="y2015"]'), ctx, { wait: 800 }); } },
     { pose: 'idle', act: async ctx => { lit($id('enC')); if (!await ghost($('#enChips [data-k="since"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2500)) return; lit($id('enA')); } },
     { pose: 'idle', act: async ctx => { if (!await ghost($('#enChips [data-k="ever"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(2200)) return; if (!await ghost($('#enOpts [data-v="worked"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(2600)) return; await ghost($('#enOpts [data-v="has worked"]'), ctx, { wait: 700 }); } },
     { pose: 'celebrate' }
@@ -2741,7 +2802,7 @@ const BEATS = [
     { pose: 'point' },
     { pose: 'idle', act: async ctx => { lit($id('euSa')); if (!await ghost($('#euLetters [data-s="1"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(3500)) return; await ghost($('#euLetters [data-s="2"]'), ctx, { wait: 600 }); } },
     { pose: 'idle', act: async ctx => { lit($id('euSb')); if (!await ghost($('#euLetters [data-s="3"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(2500)) return; await ghost($('#euLetters [data-s="4"]'), ctx, { wait: 600 }); } },
-    { pose: 'idle', act: async ctx => { if (!await ghost($('#euLetters [data-s="5"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(2000)) return; await ghost($('#euLetters [data-s="6"]'), ctx, { wait: 600 }); } },
+    { pose: 'idle', act: async ctx => { if (!await ghost($('#euLetters [data-s="5"]'), ctx, { wait: 600 })) return; if (!await ctx.sleep(2000)) return; if (!await ghost($('#euLetters [data-s="6"]'), ctx, { wait: 600 })) return; await Cursor.to($('svg.lake', slides[11]), ctx, .55, .7); } },
     { pose: 'celebrate', act: async () => { lit($id('euSc')); } }
   ],
   /* 13 */ [
@@ -2776,6 +2837,20 @@ const BEATS = [
   ]
 ];
 
+// Interventions de Puce hors exemples : le curseur désigne l'élément dont elle parle ('diapositive:phrase', à partir de 0).
+const PUCE_CURSEUR = {
+  '1:2': ctx => Cursor.to($$('#track .learner')[2], ctx, .5, .6),          // l'élève qui bloque
+  '2:2': ctx => Cursor.to($id('docLive'), ctx, .5, .5),                     // la page interactive
+  '2:5': ctx => Cursor.to($$('#perks span')[1], ctx, .4, .6),               // s'ouvre sur tout appareil
+  '3:3': ctx => Cursor.to($id('browserWrap'), ctx, .5, .5),                 // la page produite : à tester
+  '4:3': ctx => Cursor.to($$('#forces .force')[2], ctx, .3, .5),            // les indications
+  '12:3': ctx => Cursor.to($id('ideas'), ctx, .5, .5),                      // les idées par matière
+  '13:3': ctx => Cursor.to($id('ruleNo'), ctx, .3, .6),                     // droits d'auteur
+  '14:4': ctx => Cursor.to($id('cyCard'), ctx, .3, .7),                     // décrire les modifications
+  '15:3': ctx => Cursor.to($id('keep'), ctx, .3, .5)                        // réflexes
+};
+Object.keys(PUCE_CURSEUR).forEach(k => { const [d, f] = k.split(':').map(Number), b = BEATS[d] && BEATS[d][f]; if (b && !b.act) b.act = PUCE_CURSEUR[k]; });
+
 /* ==========================================================================
    7. MOTEUR DE PRÉSENTATION
    ========================================================================== */
@@ -2785,7 +2860,7 @@ let cur = 0;
 
 function clearPlaying() { slides.forEach(s => s.classList.remove('playing')); $$('.rv.lit').forEach(e => e.classList.remove('lit')); }
 function cancelRun() {
-  Run.token++; Run.running = false;
+  Run.token++; Run.running = false; Cursor.hide();
   Voice.stop(); Bubble.stopAnim(); Mascot.speaking(false);
 }
 function setPlayUI(state) {
@@ -2984,5 +3059,6 @@ window.addEventListener('DOMContentLoaded', () => {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => Fit.run());
 });
 </script>
+<svg id="vCursor" viewBox="0 0 30 30" aria-hidden="true"><circle class="ring" cx="4" cy="3" r="12"/><path class="arrow" d="M4 3 L4 24 L9.5 19 L13 27 L16.5 25.5 L13 17.6 L20.5 17.6 Z" fill="#fff" stroke="#062E52" stroke-width="2" stroke-linejoin="round"/></svg>
 </body>
 </html>

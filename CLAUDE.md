@@ -36,6 +36,7 @@ Lire aussi `SUIVI.md` (état du projet, historique, points en suspens) avant tou
 - `RESETS` : remise à zéro de chaque diapositive.
 - `DICTION` : texte de diction (la bulle affiche le texte normal, la voix lit la version adaptée). `EN_RE` : passages en anglais lus par une voix anglaise. Les deux-points provoquent une pause de 450 ms.
 - Voix : Pixel prend la meilleure voix française (Antoine dans Edge); Puce préfère Thierry, puis Jean (`Voice.pickAlt`).
+- Curseur virtuel (`Cursor`, `point()`, `ghost()`, `typeInto()`) : désigne l'élément présenté. Chaque phrase de Puce doit faire bouger le curseur : dans son `act`, ou dans `PUCE_CURSEUR` pour les compléments hors exemples.
 - `Fit` : ajuste la taille du texte si une diapositive dépasse (fenêtres plus petites).
 - Fenêtres optionnelles (hors présentation principale) : guide Gmail (`#gModal`) et annexe Moodle (`#mModal`).
 

@@ -42,6 +42,8 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.61** : diapo 10, balance animée pas à pas (les objets retirés s'élèvent un à un et s'effacent, bascule plus lente, retour des unités après l'erreur) et synchronisée avec la narration; diapo 9, l'astuce explique l'image avant de la résumer.
+- **v1.60** : curseur de souris virtuel qui désigne l'élément présenté à chaque intervention de Puce (et lors des démonstrations automatiques); diapo 9, Puce présente l'activité sans réexpliquer la règle.
 - **v1.59** : Puce parle dans la carte de Pixel (carte orangée), entre et sort de profil par la droite; Pixel se tasse pour lui laisser la place; marche de profil et pivot vers le public pour Pixel et Puce, démarche plus naturelle (pas alternés, bras qui balancent, rebond, léger tassement à l'arrêt); bouton « Plan » à gauche (le plan s'ouvre à gauche).
 - **v1.58** : révision de la narration des exemples par Mathieu.
 - **v1.57** : diapo 12 centrée sur l'acronyme NALDOM et l'animation; diapo 15, enregistrement simplifié (bouton de téléchargement de l'IA, sinon le HTML est du texte à coller dans le Bloc-notes).

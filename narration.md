@@ -75,10 +75,10 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 ## 9. Imager : le participe passé
 
 - **Pixel** : Passons maintenant aux documents explicatifs animés, qui permettent d'imager la matière. Commençons par un exemple en français : l'accord du participe passé employé avec avoir. Puce, que voit l'élève?
-- **Puce** : Il lit d'abord la règle, puis une astuce pour la retenir : avoir regarde en arrière.
-- **Puce** : Dans « J'ai mangé les pommes », le complément direct suit le verbe. Avoir ne le voit pas : mangé reste invariable.
-- **Puce** : Un clic place le complément devant le verbe. Une flèche apparaît, et la terminaison s'ajoute : mangées.
-- **Puce** : L'élève applique ensuite l'astuce dans une nouvelle phrase.
+- **Puce** : En haut, l'élève trouve la notion et la consigne, puis la règle et son astuce, réunies dans un encadré.
+- **Puce** : Au centre, la phrase est formée d'étiquettes. Les yeux posés sur « ai » rappellent l'astuce.
+- **Puce** : Quand l'élève clique sur ce bouton, le complément passe devant le verbe, une flèche apparaît et la terminaison s'ajoute.
+- **Puce** : Enfin, il choisit la bonne réponse dans une nouvelle phrase, et un message de rétroaction s'affiche.
 - **Pixel** : L'animation rend la règle visible, et l'élève peut la revoir aussi souvent qu'il le souhaite.
 
 ## 10. Imager : l'équation-balance
