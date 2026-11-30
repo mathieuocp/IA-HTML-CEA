@@ -25,6 +25,13 @@ Ouvrez `index.html` dans un navigateur. Edge est recommandé pour ses voix natur
 - Espace : mettre en pause ou reprendre
 - F : plein écran
 
+## Pour reprendre le travail
+
+- `CLAUDE.md` : règles de rédaction et procédure (chargé automatiquement par Claude Code).
+- `SUIVI.md` : état du projet, structure, décisions et points en suspens.
+- `narration.md` : tout le texte de Pixel et de Puce, pour relecture.
+- `node outils/verifier.js` : vérification automatique (et régénération de `narration.md`).
+
 ## Modifier le texte
 
 Pour corriger une prononciation, ajoutez une règle dans la liste `DICTION` : la bulle garde le texte normal, la voix lit la version adaptée.
