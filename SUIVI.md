@@ -1,6 +1,6 @@
 # Document de suivi — « L'IA et les pages HTML : des alliées pour différencier »
 
-État au 30 novembre 2026 · version **v1.64** · page en ligne : https://claude.ai/artifact/4at6xy5XrX4cmF3o3gzyKy
+État au 30 novembre 2026 · version **v1.65** · page en ligne : https://claude.ai/artifact/4at6xy5XrX4cmF3o3gzyKy
 
 ## Objectif de la présentation
 
@@ -11,14 +11,14 @@ Amener les enseignantes et enseignants du CÉA à créer, avec l'IA, leurs propr
 
 Déroulement prévu : présentation narrée d'une quinzaine de minutes (vitesse de narration réglable), puis questions et mise en application avec Mathieu.
 
-## Structure (11 diapositives)
+## Structure (12 diapositives)
 
 | # | Diapositive | Contenu principal |
 |---|---|---|
 | — | Mise en garde | Écran noir façon cinéma, bouton « Continuer » en bas à droite; l'avertissement descend, la présentation arrive du haut, la narration démarre seule |
 | 1 | Bienvenue | Titre, définition de la différenciation pédagogique, entrée de Pixel en marchant, objectif, durée (une quinzaine de minutes), réflexion sur une notion difficile |
 | 2 | Une classe, plusieurs parcours | Réalité du CÉA (mathématiques, français, anglais, sciences, cours optionnels, intégration sociale); première apparition de Puce |
-| 3 | Une page HTML, c'est quoi? | Fichier ouvert; page web = page HTML; le papier reste excellent, le HTML est une valeur ajoutée; mini-activité 3 × 4; partage (l'élève télécharge le fichier) |
+| 3 | Une page HTML, c'est quoi? | Fichier ouvert; page web = page HTML; le papier reste excellent, le HTML est une valeur ajoutée; mini-activité 3 × 4; format ouvert; partage (l'élève télécharge le fichier) |
 | 4 | Vous décrivez, l'IA construit | Histoire du HTML; demande type à l'IA et page produite; rôles (vous, l'IA); l'IA peut se tromper |
 | 5 | Ce que vos élèves y gagnent | Explications animées, rétroaction, indications au bon moment, manipulations, parcours; annonce des quatre exemples |
 | 6 | Activité 1 · Mathématiques | Problème de rabais, rétroaction ciblée, indices progressifs |
@@ -26,7 +26,8 @@ Déroulement prévu : présentation narrée d'une quinzaine de minutes (vitesse 
 | 8 | Document 1 · Français | Participe passé employé avec avoir : règle, astuce « avoir regarde en arrière » |
 | 9 | Document 2 · Sciences | Changement physique (eau) ou chimique (combustion du méthane), molécules visibles; bouton vers la galerie |
 | 10 | Quelle IA utiliser? | Copilot (compte scolaire), autres IA (compte personnel), règles « Permis / Jamais », droits d'auteur; bouton vers le guide Gmail optionnel |
-| 11 | Créer, tester, partager | Cycle en triangle (demander, enregistrer et ouvrir, vérifier et ajuster) avec les trois conseils de demande; modèle à copier, guide « Enregistrer et partager », annexe Moodle; partage (télécharger avant d'ouvrir; aucun résultat enregistré); retour sur la notion difficile; conclusion, Pixel sort de scène |
+| 11 | Créer, tester, améliorer | Cycle en triangle (demander, enregistrer et ouvrir, vérifier et ajuster) avec les trois conseils de demande; modèle à copier, guide « Enregistrer et partager » |
+| 12 | Partager, puis vous lancer | Partage (télécharger avant d'ouvrir; aucun résultat enregistré), annexe Moodle; retour sur la notion difficile; conclusion, Pixel sort de scène |
 
 Exemples dans les diapos 6 à 9 : Pixel annonce l'exemple, Puce décrit ce qu'on voit pendant la démonstration (le curseur virtuel désigne chaque élément), puis Pixel conclut sur l'intérêt du format.
 

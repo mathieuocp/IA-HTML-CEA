@@ -24,7 +24,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 - **Pixel** : Le papier demeure un excellent support : simple, fiable et familier. C'est toutefois un support statique : le texte est fixe et la correction vient plus tard. Avec l'aide de l'IA, nous pouvons maintenant créer facilement des pages HTML, qui apportent une valeur ajoutée : animations, progression étape par étape, différenciation. C'est un complément au papier, non un remplacement.
 - **Puce** : Avec une page interactive, chaque élève reçoit une réponse liée à ce qu'il vient de faire : c'est la rétroaction immédiate. Plus elle est rapide, mieux elle permet de corriger une erreur avant qu'elle s'installe.
 - **Pixel** : L'élève peut ainsi observer une démarche étape par étape, essayer à son tour, recommencer autant de fois qu'il le souhaite et corriger ses erreurs au fur et à mesure.
-- **Pixel** : Le HTML est aussi un format ouvert, qui n'appartient à aucune entreprise : tout ordinateur muni d'un navigateur peut afficher la page, sans rien installer. Le fichier s'enregistre dans OneDrive et se partage par Teams, comme tout autre document. C'est l'une des raisons pour lesquelles nous nous tournons vers ce format.
+- **Pixel** : Le HTML est aussi un format ouvert, qui n'appartient à aucune entreprise : tout ordinateur muni d'un navigateur peut afficher la page, sans rien installer. C'est l'une des raisons pour lesquelles nous nous tournons vers ce format. Pour le partager, on dépose le fichier dans OneDrive ou Teams; l'élève le télécharge, puis l'ouvre dans son navigateur.
 - **Puce** : En général, la page s'ouvre aussi sur une tablette ou un téléphone, ce qui permet à l'élève de revoir une explication à la maison.
 - **Pixel** : D'ailleurs, la présentation que vous regardez est elle-même une page HTML, créée avec l'IA pour illustrer les possibilités du format : animation, narration, explications étape par étape et activités interactives.
 
@@ -77,7 +77,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 - **Puce** : L'élève fait monter la température de la glace et voit les molécules d'eau s'éloigner peu à peu. Chacune reste une molécule d'eau : c'est un changement physique.
 - **Puce** : Il lance ensuite la combustion du méthane. Les atomes se réarrangent en nouvelles molécules, et un compteur montre qu'aucun atome ne disparaît.
 - **Puce** : Enfin, il répond à une question. En cas d'erreur, un message l'invite à retourner observer les molécules.
-- **Pixel** : Le format rend ainsi visible ce que l'œil ne peut pas voir. D'autres exemples, à explorer librement, sont offerts ici.
+- **Pixel** : Le format rend ainsi visible ce que l'œil ne peut pas voir. D'autres exemples sont offerts ici : vous pourrez les explorer librement après la présentation.
 
 ## 10. Quelle IA utiliser?
 
@@ -87,7 +87,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 - **Puce** : Un exemple concret : plutôt que de copier les exercices d'un cahier publié, demandez à l'IA de créer des exercices originaux sur la même notion, adaptés à vos élèves.
 - **Pixel** : Autre avantage de ce format ouvert : toutes les IA peuvent modifier le même fichier. Si vous atteignez la limite d'utilisation gratuite d'une IA, poursuivez simplement le travail dans une autre.
 
-## 11. Créer, tester, partager
+## 11. Créer, tester, améliorer
 
 - **Pixel** : Votre demande est prête? Voici le cycle de création : trois étapes, à répéter au besoin.
 - **Pixel** : D'abord, la demande. Décrivez la notion, l'objectif, le besoin et le format. Un modèle de demande est prêt à copier : il suffit de cliquer sur ce bouton.
@@ -95,6 +95,9 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 - **Pixel** : Ensuite, enregistrez la page. Si l'IA offre un bouton de téléchargement, utilisez-le. Sinon, retenez ceci : une page HTML, c'est simplement du texte. Copiez-le dans le Bloc-notes et enregistrez-le sous un nom qui se termine par point HTML. Un guide illustré est offert ici.
 - **Pixel** : Puis, vérifiez : faites l'activité comme un élève, validez le contenu et les réponses, et testez-la sur les appareils de vos élèves. Quelque chose à changer? Décrivez la modification à l'IA, puis enregistrez une nouvelle version.
 - **Puce** : Soyez précis dans vos demandes de modification. Plutôt que « ce n'est pas beau », dites « agrandis le texte des questions et mets les boutons en vert ».
+
+## 12. Partager et commencer
+
 - **Pixel** : Une fois la page prête, déposez-la dans OneDrive ou Teams. Demandez à vos élèves de télécharger le fichier, puis de l'ouvrir dans leur navigateur : l'aperçu de Teams ou de OneDrive ne fait pas toujours fonctionner l'activité. Pour Moodle, une annexe est offerte ici.
 - **Puce** : À noter : une page comme celles que nous avons vues n'enregistre pas les résultats de l'élève et ne vous les transmet pas.
 - **Pixel** : Repensez maintenant à la notion difficile choisie au début. Quel format aiderait le plus votre élève : une image, une animation, un jeu-questionnaire ou une manipulation? Ce sera votre point de départ.
