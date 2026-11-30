@@ -5,7 +5,7 @@ Présentation interactive du Centre d'éducation des adultes de Kamouraska–Riv
 Elle compte 16 diapositives, et Pixel, un robot narrateur, les présente à voix haute grâce à la synthèse vocale du navigateur. Trois exemples sont interactifs :
 
 - mathématiques : un problème de rabais, avec indices progressifs;
-- sciences : un laboratoire virtuel sur les changements d'état de l'eau;
+- sciences : changement physique ou chimique, vu à l'échelle des molécules (l'eau qui chauffe, le méthane qui brûle);
 - anglais : un même objectif offert en trois parcours (soutien, régulier, défi).
 
 Quatre diapositives « Imager la matière » montrent ensuite comment rendre une notion difficile visible et mémorable :
@@ -15,7 +15,7 @@ Quatre diapositives « Imager la matière » montrent ensuite comment rendre une
 - anglais : simple past ou present perfect (« le pont du temps »);
 - sciences : l'eutrophisation d'un lac (acronyme NALDOM).
 
-Deux diapositives pratiques complètent la présentation : « Quelle IA utiliser? » (Copilot et les autres IA, règles de confidentialité) et un guide illustré pour créer un compte Google personnel.
+Deux diapositives pratiques complètent la présentation : « Quelle IA utiliser? » (Copilot et les autres IA, règles de confidentialité et droits d'auteur) et « Créer, tester, améliorer » (le cycle de création, une version à la fois). Un guide optionnel pour créer un compte Gmail s'ouvre à partir d'un bouton.
 
 ## Utilisation
 
@@ -33,6 +33,9 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.22** : chaque exemple affiche la notion à l'étude et une consigne simple; molécules plus grandes.
+- **v1.21** : diapositive de sciences refaite (molécules : changement physique de l'eau, changement chimique du méthane, conservation des atomes); avertissement « pour chacun de vos élèves ».
+- **v1.20** : diapositive « Créer, tester, améliorer » (cycle d'itérations : demander, enregistrer et ouvrir, vérifier et ajuster); le guide Gmail devient optionnel, dans une fenêtre ouverte par un bouton.
 - **v1.19** : mise en page adaptée aux fenêtres plus petites (texte proportionnel à la hauteur, ajustement automatique, plus de barres de défilement; en fenêtre étroite, la page entière défile et Pixel reste en bas).
 - **v1.18** : ouverture simplifiée : l'avertissement descend et la présentation arrive du haut, en un seul mouvement.
 - **v1.17** : bouche de Pixel synchronisée avec la voix : elle s'ouvre au premier son, se ferme en douceur à chaque point (selon la vitesse réelle de la voix), courte pause entre les phrases.

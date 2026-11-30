@@ -233,6 +233,11 @@ input[type=range]{width:100%;accent-color:var(--teal);height:1.4rem;cursor:point
 .steam path{animation:steam 2s ease-in-out infinite}
 @keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
 
+svg.mol{width:100%;height:9rem;display:block;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:#F4F9FC}
+#moLabel{font-size:13px;font-weight:800;fill:#062E52}
+.mo-legend text{font-size:10px;font-weight:700;fill:#44566A}
+.mo-count{font-size:.78rem;font-weight:700;color:var(--head)}
+.mo-count b{color:var(--ok)}
 /* Parcours */
 .parcours{display:flex;gap:.5rem;flex-wrap:wrap}
 .parcours .chip{font-size:.9rem;padding:.45rem 1rem}
@@ -361,7 +366,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
 /* ==========================================================================
    DIAPOS 13-14 : QUELLE IA? ET GUIDE DE COMPTE
    ========================================================================== */
-.ai-row{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;padding-top:2.6rem}
+.ai-row{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;padding-top:2.2rem}
 .ai-card{display:flex;flex-direction:column;align-items:center;gap:.2rem;background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-md);padding:.65rem .5rem;text-align:center;transition:border-color .4s,background .4s}
 .ai-card .ini{width:2.3rem;height:2.3rem;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.85rem}
 .ai-card b{color:var(--head);font-size:.95rem}
@@ -369,11 +374,12 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
 .ai-card em{font-style:normal;font-size:.62rem;font-weight:800;background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-line);border-radius:999px;padding:.05rem .45rem}
 .ai-card.here{border-color:var(--teal);background:var(--teal-soft)}
 .ai-file{position:absolute;top:.2rem;left:12%;transform:translateX(-50%);background:var(--dark);color:#fff;font-family:var(--font-mono);font-weight:700;font-size:.75rem;padding:.3rem .65rem;border-radius:.5rem;border:2px solid var(--teal);white-space:nowrap;transition:left .9s cubic-bezier(.3,1.3,.5,1);box-shadow:var(--shadow-card)}
+.guide-link{display:flex;justify-content:center}
 .hop{display:flex;gap:.6rem;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.85rem;color:var(--head);font-weight:600;border-radius:var(--radius-sm);padding:.2rem}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-.rule{border-radius:var(--radius-md);padding:.55rem .9rem}
+.rule{border-radius:var(--radius-md);padding:.45rem .9rem}
 .rule h3{font-size:.95rem;margin-bottom:.25rem}
-.rule ul{list-style:none;display:flex;flex-direction:column;gap:.18rem;font-size:.82rem;font-weight:600}
+.rule ul{list-style:none;display:flex;flex-direction:column;gap:.1rem;font-size:.82rem;font-weight:600}
 .rule.ok{background:var(--ok-bg);border:2px solid var(--ok);color:#14532D}
 .rule.no{background:var(--err-bg);border:2px solid var(--err);color:var(--amber-ink)}
 .gdots{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center}
@@ -395,6 +401,27 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
 .mopt.hl{background:var(--teal-soft);font-weight:800}
 .msso{display:flex;align-items:center;justify-content:center;gap:.5rem;border:1.5px solid var(--border);border-radius:.5rem;padding:.45rem;font-size:.82rem;font-weight:700;color:var(--head)}
 .mock-note{font-size:.68rem;color:var(--muted);text-align:center}
+
+/* ==========================================================================
+   CYCLE DE CRÉATION ET GUIDE OPTIONNEL
+   ========================================================================== */
+.cycle-wrap{background:linear-gradient(180deg,var(--bg),var(--teal-soft));border:2px solid var(--border);border-radius:var(--radius-md);padding:.7rem;display:flex;flex-direction:column;gap:.5rem}
+svg.cycle{width:100%;height:16rem;display:block}
+.cy-edge{fill:none;stroke:#007B93;stroke-width:4;stroke-dasharray:9 7}
+.cy-node{cursor:pointer;outline:none}
+.cy-node circle{fill:#fff;stroke:#C9D8E0;stroke-width:4;transition:fill .3s,stroke .3s,stroke-width .3s}
+.cy-node .emo{font-size:30px;text-anchor:middle}
+.cy-node .lbl{font-size:14px;font-weight:800;text-anchor:middle;fill:#062E52}
+.cy-node:hover circle,.cy-node:focus-visible circle{stroke:#007B93}
+.cy-node.cur circle{fill:#E6F4F7;stroke:#F59E0B;stroke-width:6}
+.cy-ver rect{fill:#062E52}
+.cy-ver text{fill:#fff;font-family:Consolas,monospace;font-weight:700;font-size:14px}
+#cyDot{fill:#F59E0B}
+.cy-list{margin:.4rem 0 0 1.1rem;display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;color:var(--ink)}
+.modal-bg{position:fixed;inset:0;background:rgba(6,46,82,.55);z-index:120;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-bg.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius-lg);border-top:5px solid var(--teal);width:min(64rem,100%);max-height:100%;overflow:auto;padding:1rem 1.3rem;box-shadow:var(--shadow-stage);display:flex;flex-direction:column;gap:.6rem}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 
 /* ==========================================================================
    DIAPO 16 : POUR COMMENCER
@@ -558,7 +585,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
 <div class="warn" id="warn" role="dialog" aria-modal="true" aria-labelledby="warnTitle">
   <div class="warn-box">
     <div class="warn-tag" id="warnTitle">Avertissement</div>
-    <p>Attention : cette présentation pourrait vous donner une folle envie de créer des activités pédagogiques différenciées pour vos élèves en difficulté.</p>
+    <p>Attention : cette présentation pourrait vous donner une folle envie de créer des activités pédagogiques différenciées pour chacun de vos élèves.</p>
   </div>
   <button class="warn-go" id="warnGo" type="button">Continuer ▶</button>
 </div>
@@ -573,7 +600,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.19</span>
+      <span class="pill ver" title="Version de la présentation">v1.22</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -729,7 +756,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
     <div class="demo-grid">
       <div class="activity">
         <span class="act-tag">Activité de l'élève</span>
-        <div class="why"><span><b>🎯 Pourquoi?</b> Calculer un prix après rabais, comme au magasin.</span><span><b>🛠️ Comment?</b> Écris le prix final, puis clique sur « Vérifier ». Tu bloques? Demande un indice.</span></div>
+        <div class="why"><span><b>📚 Notion :</b> les rabais en pourcentage (calculer un prix après rabais)</span><span><b>🛠️ Consigne :</b> Calcule le prix final, puis clique sur « Vérifier ».</span></div>
         <div class="problem">🧥 Un manteau coûte <b>80 $</b>. Il est en rabais de <b>25 %</b>.<br>Quel est le prix après le rabais?</div>
         <div class="controls">
           <input class="num-in" id="mIn" inputmode="decimal" placeholder="? $" aria-label="Votre réponse en dollars">
@@ -755,50 +782,49 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
   </div>
 </section>
 
-<!-- ================= 7 : EXEMPLE SCIENCES ================= -->
-<section class="slide" data-title="Exemple 2 : manipuler pour comprendre">
+<!-- ================= 7 : EXEMPLE SCIENCES (MOLÉCULES) ================= -->
+<section class="slide" data-title="Exemple 2 : voir les molécules">
   <div class="slide-header">
     <span class="kicker">Exemple 2 · Sciences</span>
-    <h2 class="slide-title">Manipuler pour comprendre</h2>
+    <h2 class="slide-title">Changement physique ou chimique? Voir les molécules</h2>
   </div>
   <div class="slide-body">
     <div class="demo-grid">
       <div class="activity">
-        <span class="act-tag">Activité de l'élève</span>
-        <div class="why"><span><b>🎯 Pourquoi?</b> Observer comment l'eau change d'état selon la température.</span><span><b>🛠️ Comment?</b> Déplace le curseur, observe le bécher, puis réponds à la question.</span></div>
-        <div class="lab">
-          <svg class="beaker" viewBox="0 0 120 150" aria-hidden="true">
-            <g class="steam" id="labSteam" fill="none" stroke="#9FB7C7" stroke-width="3" stroke-linecap="round" opacity="0">
-              <path d="M40 22 q-6 -8 0 -16"/><path d="M60 22 q6 -8 0 -16" style="animation-delay:.6s"/><path d="M80 22 q-6 -8 0 -16" style="animation-delay:1.2s"/>
-            </g>
-            <path d="M22 30 h76 v100 a12 12 0 0 1 -12 12 h-52 a12 12 0 0 1 -12 -12 z" fill="#FFFFFF" stroke="#062E52" stroke-width="3"/>
-            <rect id="labWater" x="25" y="62" width="70" height="77" rx="8" fill="#7CC6E8"/>
-            <g id="labIce" fill="#E6F4F7" stroke="#7CC6E8" stroke-width="2">
-              <rect x="32" y="70" width="22" height="20" rx="4"/><rect x="62" y="76" width="22" height="20" rx="4"/><rect x="44" y="100" width="22" height="20" rx="4"/>
-            </g>
-            <g class="bubbles" id="labBubbles" fill="#FFFFFF" opacity="0">
-              <circle cx="40" cy="128" r="3"/><circle cx="60" cy="124" r="4" style="animation-delay:.4s"/><circle cx="78" cy="130" r="3" style="animation-delay:.8s"/>
-            </g>
-            <rect x="34" y="146" width="52" height="4" rx="2" fill="#F59E0B" id="labFlame" opacity="0"/>
-          </svg>
-          <div class="lab-ctrl">
-            <div><span class="temp" id="labTemp">20 °C</span> <span class="state" id="labState">💧 Liquide</span></div>
-            <input type="range" id="labRange" min="-20" max="120" step="1" value="20" aria-label="Température de l'eau">
-            <div class="scale"><span>−20 °C</span><span>0 °C</span><span>50 °C</span><span>100 °C</span><span>120 °C</span></div>
-          </div>
+        <div class="why"><span><b>📚 Notion :</b> changement physique ou chimique (reconnaître une transformation)</span><span><b>🛠️ Consigne :</b> Observe les deux transformations, puis réponds à la question.</span></div>
+        <div class="en-chips" id="moModes" role="group" aria-label="Choix de la transformation">
+          <button class="chip" type="button" data-m="water" aria-pressed="true">💧 Chauffer l'eau</button>
+          <button class="chip" type="button" data-m="ch4" aria-pressed="false">🔥 Brûler du méthane</button>
         </div>
-        <div class="problem" style="font-size:.92rem">À quelle température l'eau commence-t-elle à bouillir?</div>
-        <div class="opts" id="labOpts">
-          <button class="opt" type="button" data-v="0">0 °C</button>
-          <button class="opt" type="button" data-v="50">50 °C</button>
-          <button class="opt" type="button" data-v="100">100 °C</button>
+        <svg class="mol" id="moSvg" viewBox="-90 0 540 200" role="img" aria-label="Modèle moléculaire">
+          <rect x="-90" width="540" height="200" rx="10" fill="#F4F9FC"/>
+          <g id="moBonds" stroke="#44566A" stroke-width="3" stroke-linecap="round"></g>
+          <g id="moAtoms"></g>
+          <text id="moLabel" x="180" y="22" text-anchor="middle"></text>
+          <g class="mo-legend" transform="translate(-80 190)"><circle r="5" cx="4" cy="-3" fill="#E04F3F"/><text x="12" y="1">O</text><circle r="4" cx="32" cy="-3" fill="#fff" stroke="#8AA0B0"/><text x="39" y="1">H</text><circle r="6" cx="60" cy="-3" fill="#3A3A3A"/><text x="69" y="1">C</text></g>
+        </svg>
+        <div class="controls" id="moWaterCtl">
+          <input type="range" id="moTemp" min="-20" max="120" step="1" value="-10" aria-label="Température de l'eau" style="flex:1">
+          <span class="temp" id="moTempTxt" style="font-size:1rem">−10 °C</span>
+          <span class="state" id="moState">🧊 Solide</span>
         </div>
-        <div class="fb" id="labFb" aria-live="polite"></div>
+        <div class="controls" id="moCh4Ctl" style="display:none">
+          <button class="btn btn-teal btn-sm" id="moRun" type="button">▶ Lancer la réaction</button>
+          <button class="btn btn-outline btn-sm" id="moReset" type="button" aria-label="Recommencer la réaction">↺</button>
+          <span class="mo-count" id="moCount"></span>
+        </div>
+                <div class="quiz-row"><div class="problem" style="font-size:.88rem">✍️ Lequel est un changement chimique?</div>
+        <div class="opts" id="moOpts">
+          <button class="opt" type="button" data-v="fond">La glace fond</button>
+          <button class="opt" type="button" data-v="bout">L'eau bout</button>
+          <button class="opt" type="button" data-v="brule">Le méthane brûle</button>
+        </div></div>
+        <div class="fb" id="moFb" aria-live="polite"></div>
       </div>
       <div class="side">
-        <div class="side-card rv" id="l7a"><b>L'élève agit</b><br>Il déplace le curseur et fait varier la température lui-même.</div>
-        <div class="side-card rv" id="l7b"><b>L'invisible devient visible</b><br>La glace fond, des bulles apparaissent, la vapeur s'échappe.</div>
-        <div class="side-card rv" id="l7c"><b>Une question pour vérifier</b><br>En cas d'erreur, un message l'invite à retourner observer.</div>
+        <div class="side-card rv" id="l7a"><b>🔬 Voir l'invisible</b><br>Les molécules deviennent visibles : l'élève observe ce qui se passe à l'échelle microscopique.</div>
+        <div class="side-card rv" id="l7b"><b>⚖️ Physique ou chimique?</b><br>Physique : les mêmes molécules, autrement placées. Chimique : de nouvelles molécules, faites des mêmes atomes.</div>
+        <div class="side-card rv" id="l7c"><b>✍️ Une question pour vérifier</b><br>En cas d'erreur, un message invite l'élève à retourner observer les molécules.</div>
       </div>
     </div>
   </div>
@@ -813,7 +839,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
   <div class="slide-body">
     <div class="demo-grid">
       <div class="activity">
-        <div class="why"><span><b>🎯 Pourquoi?</b> Conjuguer un verbe régulier ou irrégulier au simple past.</span><span><b>🛠️ Comment?</b> Choisis ton parcours, écris le verbe au passé, puis clique sur « Check ».</span></div>
+        <div class="why"><span><b>📚 Notion :</b> le simple past, verbes réguliers et irréguliers (raconter au passé)</span><span><b>🛠️ Consigne :</b> Choisis ton parcours et écris le verbe au passé.</span></div>
         <div class="parcours" id="parcours" role="group" aria-label="Choix du parcours">
           <button class="chip" type="button" data-p="soutien" aria-pressed="false">🌱 Soutien</button>
           <button class="chip" type="button" data-p="regulier" aria-pressed="true">🚶 Régulier</button>
@@ -848,7 +874,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
   <div class="slide-body">
     <div class="demo-grid">
       <div class="activity">
-        <div class="why"><span><b>🎯 Pourquoi?</b> Savoir quand accorder le participe passé employé avec avoir.</span><span><b>🛠️ Comment?</b> Clique sur le bouton pour déplacer le COD et observe la terminaison. Ensuite, choisis la bonne réponse.</span></div>
+        <div class="why"><span><b>📚 Notion :</b> l'accord du participe passé avec avoir (savoir quand accorder)</span><span><b>🛠️ Consigne :</b> Déplace le COD, observe, puis choisis la bonne réponse.</span></div>
         <div class="truc">🧠 Le truc : <b>avoir regarde en arrière.</b> S'il voit le COD placé avant lui, le participe passé s'accorde avec ce COD. Sinon, il reste invariable.</div>
         <div class="pp-stage" id="ppStage">
           <svg class="pp-arc" aria-hidden="true"><defs><marker id="ppHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#F59E0B"/></marker></defs><path id="ppArcPath" d="M0 0" marker-end="url(#ppHead)"/></svg>
@@ -888,7 +914,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
   <div class="slide-body">
     <div class="demo-grid">
       <div class="activity">
-        <div class="why"><span><b>🎯 Pourquoi?</b> Comprendre comment on isole x dans une équation.</span><span><b>🛠️ Comment?</b> Clique sur une opération et observe la balance : elle doit rester en équilibre.</span></div>
+        <div class="why"><span><b>📚 Notion :</b> la résolution d'une équation (isoler x)</span><span><b>🛠️ Consigne :</b> Isole x en gardant la balance en équilibre.</span></div>
         <div class="truc">⚖️ Le truc : <b>l'équation est une balance.</b> Ce qu'on fait d'un côté, on le fait de l'autre, pour garder l'équilibre.</div>
         <svg class="balance" id="balSvg" viewBox="0 0 400 235" role="img" aria-label="Balance : deux boîtes x et trois unités d'un côté, onze unités de l'autre">
           <rect x="150" y="214" width="100" height="12" rx="5" fill="#062E52"/>
@@ -933,7 +959,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
   <div class="slide-body">
     <div class="demo-grid">
       <div class="activity">
-        <div class="why"><span><b>🎯 Pourquoi?</b> Choisir entre le simple past et le present perfect.</span><span><b>🛠️ Comment?</b> Clique sur un repère, observe la ligne et la phrase, puis réponds.</span></div>
+        <div class="why"><span><b>📚 Notion :</b> simple past ou present perfect (choisir le bon temps)</span><span><b>🛠️ Consigne :</b> Choisis un repère de temps, observe, puis réponds.</span></div>
         <div class="truc">🌉 Le truc : <b>le present perfect est un pont</b> entre le passé et maintenant.</div>
         <div class="en-chips" id="enChips" role="group" aria-label="Repères de temps">
           <button class="chip" type="button" data-k="yesterday" aria-pressed="false">yesterday</button>
@@ -978,7 +1004,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
   <div class="slide-body">
     <div class="demo-grid">
       <div class="activity">
-        <div class="why"><span><b>🎯 Pourquoi?</b> Comprendre et retenir les étapes de l'eutrophisation d'un lac.</span><span><b>🛠️ Comment?</b> Clique sur chaque lettre, de N à M, et observe comment le lac change.</span></div>
+        <div class="why"><span><b>📚 Notion :</b> l'eutrophisation d'un lac (les étapes, dans l'ordre)</span><span><b>🛠️ Consigne :</b> Clique sur chaque lettre, de N à M, et observe le lac.</span></div>
         <svg class="lake" id="euSvg" viewBox="-90 0 545 200" role="img" aria-label="Coupe d'un lac qui se transforme selon les étapes de l'eutrophisation">
           <circle cx="305" cy="28" r="15" fill="#F59E0B"/>
           <path d="M-90 58 L104 58 L160 186 L-90 186 Z" fill="#9CC57C"/>
@@ -1091,35 +1117,39 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
         <li>• Votre courriel scolaire pour vous inscrire à une autre IA que Copilot</li>
       </ul></div>
     </div>
+    <div class="guide-link"><button class="btn btn-outline btn-sm" id="openGuide" type="button">📘 Optionnel : comment créer un compte Gmail? Cliquez ici</button></div>
   </div>
 </section>
 
-<!-- ================= 14 : GUIDE COMPTE GOOGLE ================= -->
-<section class="slide" data-title="Guide : créer un compte Google">
+<!-- ================= 15 : CYCLE DE CRÉATION ================= -->
+<section class="slide" data-title="Créer, tester, améliorer">
   <div class="slide-header">
-    <span class="kicker">Guide pas à pas</span>
-    <h2 class="slide-title">Créer un compte Google personnel</h2>
-    <p class="slide-lead">Une méthode d'authentification simple pour accéder gratuitement à plusieurs IA. Ce n'est pas de la publicité : d'autres méthodes existent.</p>
+    <span class="kicker">Le cycle de création</span>
+    <h2 class="slide-title">Créer, tester, améliorer : une version à la fois</h2>
+    <p class="slide-lead">Une page HTML se construit en quelques allers-retours avec l'IA. Chaque tour donne une nouvelle version, un peu meilleure.</p>
   </div>
   <div class="slide-body">
     <div class="demo-grid">
-      <div class="activity">
-        <div class="gdots" id="gDots" role="group" aria-label="Étapes du guide">
-          <button type="button" data-g="0">1</button><button type="button" data-g="1">2</button><button type="button" data-g="2">3</button><button type="button" data-g="3">4</button><button type="button" data-g="4">5</button><button type="button" data-g="5">6</button><button type="button" data-g="6">7</button><button type="button" data-g="7">8</button>
-        </div>
-        <div class="mock" aria-hidden="true">
-          <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span id="gUrl"></span></div>
-          <div class="mock-body" id="gBody"></div>
-        </div>
-        <div class="mock-note">Illustration simplifiée : les écrans réels peuvent varier légèrement.</div>
-        <div class="controls" style="justify-content:space-between">
-          <button class="btn btn-outline btn-sm" id="gPrev" type="button">◀ Étape précédente</button>
-          <button class="btn btn-teal btn-sm" id="gNext" type="button">Étape suivante ▶</button>
+      <div class="cycle-wrap">
+        <svg class="cycle" id="cySvg" viewBox="0 0 400 335" role="img" aria-label="Cycle de création en trois étapes : demander, enregistrer et ouvrir, vérifier et ajuster">
+          <defs><marker id="cyHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#007B93"/></marker></defs>
+          <path class="cy-edge" d="M228 104 L302 217" marker-end="url(#cyHead)"/>
+          <path class="cy-edge" d="M278 262 L122 262" marker-end="url(#cyHead)"/>
+          <path class="cy-edge" d="M96 220 L170 107" marker-end="url(#cyHead)"/>
+          <g class="cy-ver"><rect x="122" y="168" width="156" height="32" rx="8"/><text id="cyVer" x="200" y="189" text-anchor="middle">activite-v1.html</text></g>
+          <circle id="cyDot" r="9" cx="200" cy="62"/>
+          <g class="cy-node" data-i="0" transform="translate(200 62)" tabindex="0" role="button" aria-label="Étape 1 : demander"><circle r="44"/><text y="11" class="emo">💬</text><text y="-52" class="lbl">1. Demander</text></g>
+          <g class="cy-node" data-i="1" transform="translate(332 262)" tabindex="0" role="button" aria-label="Étape 2 : enregistrer et ouvrir"><circle r="44"/><text y="11" class="emo">💾</text><text y="64" class="lbl">2. Enregistrer et ouvrir</text></g>
+          <g class="cy-node" data-i="2" transform="translate(68 262)" tabindex="0" role="button" aria-label="Étape 3 : vérifier et ajuster"><circle r="44"/><text y="11" class="emo">🔍</text><text y="64" class="lbl">3. Vérifier et ajuster</text></g>
+        </svg>
+        <div class="controls" style="justify-content:center">
+          <button class="btn btn-teal btn-sm" id="cyTour" type="button">▶ Faire un tour</button>
+          <button class="btn btn-outline btn-sm" id="cyReset" type="button" aria-label="Recommencer le cycle">↺</button>
         </div>
       </div>
       <div class="side">
-        <div class="side-card"><b id="gTitle"></b><br><span id="gText"></span></div>
-        <div class="truc" id="gTip"></div>
+        <div class="side-card rv" id="cyCard"><b id="cyTitle"></b><ol class="cy-list" id="cyList"></ol></div>
+        <div class="truc rv" id="cyTip">🗂️ Gardez chaque version : activite-v1.html, activite-v2.html, activite-v3.html… Vous pourrez toujours revenir à une version précédente.</div>
       </div>
     </div>
   </div>
@@ -1214,6 +1244,38 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
     <div id="drawerList"></div>
   </aside>
 </div>
+<div class="modal-bg" id="gModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="gModalTitle">
+    <div class="modal-head"><span class="kicker" id="gModalTitle">Guide optionnel</span><button class="icon-btn" id="gClose" type="button" aria-label="Fermer le guide">✕ Fermer</button></div>
+
+  <div class="slide-header">
+    <h2 class="slide-title">Créer un compte Google personnel</h2>
+    <p class="slide-lead">Une méthode d'authentification simple pour accéder gratuitement à plusieurs IA. Ce n'est pas de la publicité : d'autres méthodes existent.</p>
+  </div>
+  <div class="slide-body">
+    <div class="demo-grid">
+      <div class="activity">
+        <div class="gdots" id="gDots" role="group" aria-label="Étapes du guide">
+          <button type="button" data-g="0">1</button><button type="button" data-g="1">2</button><button type="button" data-g="2">3</button><button type="button" data-g="3">4</button><button type="button" data-g="4">5</button><button type="button" data-g="5">6</button><button type="button" data-g="6">7</button><button type="button" data-g="7">8</button>
+        </div>
+        <div class="mock" aria-hidden="true">
+          <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span id="gUrl"></span></div>
+          <div class="mock-body" id="gBody"></div>
+        </div>
+        <div class="mock-note">Illustration simplifiée : les écrans réels peuvent varier légèrement.</div>
+        <div class="controls" style="justify-content:space-between">
+          <button class="btn btn-outline btn-sm" id="gPrev" type="button">◀ Étape précédente</button>
+          <button class="btn btn-teal btn-sm" id="gNext" type="button">Étape suivante ▶</button>
+        </div>
+      </div>
+      <div class="side">
+        <div class="side-card"><b id="gTitle"></b><br><span id="gText"></span></div>
+        <div class="truc" id="gTip"></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1261,15 +1323,16 @@ const CONTENU = {
       "Des indications au bon moment, c'est une manière efficace de favoriser l'apprentissage. Voyons quelques exemples."
     ],
     [ // 6
-      "Premier exemple, en mathématiques : un problème de rabais, comme on en rencontre au magasin. Remarquez l'encadré en haut de l'activité : pour chaque exercice, l'élève doit comprendre pourquoi il le fait et comment le réaliser.",
+      "Premier exemple, en mathématiques : un problème de rabais, comme on en rencontre au magasin. Remarquez l'encadré en haut de l'activité : la notion à l'étude et la consigne, en une phrase. Pour chaque exercice, l'élève doit savoir pourquoi il le fait et comment le réaliser.",
       "L'élève répond vingt dollars. Cette réponse partielle a été prévue : un message lui indique qu'il a trouvé le montant du rabais, et l'encourage à poursuivre.",
       "S'il bloque, il demande un indice. Une indication apparaît alors, selon son besoin, au moment où il est rendu, une étape à la fois.",
       "Quand la réponse est exacte, un message de félicitations s'affiche. L'élève qui comprend avance, et celui qui bloque reçoit un coup de pouce, sans attendre."
     ],
     [ // 7
-      "Deuxième exemple, en sciences : l'élève déplace un curseur pour faire varier la température de l'eau.",
-      "Il observe les changements d'état : la glace fond, puis l'eau se met à bouillir. Une notion abstraite devient visible.",
-      "Ensuite, une question permet de vérifier sa compréhension. En cas d'erreur, un message l'invite à retourner observer, puis à essayer de nouveau."
+      "Deuxième exemple, en sciences : changement physique ou changement chimique? Une distinction difficile, parce qu'on ne voit pas les molécules.",
+      "Quand on chauffe l'eau, l'élève voit les molécules : rangées dans la glace, elles glissent dans l'eau liquide, puis s'éloignent dans la vapeur. Mais chaque molécule reste du H2O. C'est un changement physique.",
+      "Quand le méthane brûle, c'est différent : les liaisons se brisent, et les atomes se réarrangent en dioxyde de carbone et en eau. De nouvelles molécules apparaissent : c'est un changement chimique. Et le compteur le montre, aucun atome ne disparaît.",
+      "Ensuite, une question vérifie la compréhension. En cas d'erreur, un message invite l'élève à retourner observer les molécules."
     ],
     [ // 8
       "Troisième exemple, en anglais : le même objectif, offert en trois parcours.",
@@ -1310,16 +1373,16 @@ const CONTENU = {
     ],
     [ // 13 Quelle IA?
       "Une question revient souvent : quelle IA utiliser? Au centre de services scolaire, on nous encourage à utiliser Copilot, avec notre compte scolaire.",
-      "Les autres IA, comme Claude, ChatGPT ou Gemini, ne sont pas interdites. Vous pouvez les utiliser avec un compte personnel, mais jamais avec votre adresse courriel scolaire.",
+      "Les autres IA, comme Claude, ChatGPT ou Gemini, ne sont pas interdites. Vous pouvez les utiliser avec un compte personnel, mais jamais avec votre adresse courriel scolaire. Pas encore de compte personnel? Un petit guide optionnel est offert : il suffit de cliquer sur le bouton au bas de la diapositive.",
       "Une règle est essentielle : n'y versez jamais de documents confidentiels, ni de renseignements qui permettraient d'identifier un élève. Aucun examen, aucune note. Et en tout temps, respectez les droits d'auteur : ne versez pas de manuels, de cahiers d'exercices ou d'images protégés sans autorisation.",
       "Et voici un autre avantage du format HTML : comme il n'est pas propriétaire, toutes les IA peuvent le modifier. Si vous manquez de crédits, vous passez simplement d'une IA à l'autre, avec le même fichier."
     ],
-    [ // 14 Guide compte Google
-      "Pour accéder facilement et gratuitement à plusieurs IA, un compte Google personnel est une méthode simple. Ce n'est pas de la publicité : c'est simplement pratique, puisque la plupart des IA offrent le bouton « Continuer avec Google ».",
-      "Sur la page de création de compte, choisissez l'usage personnel, puis inscrivez votre prénom, votre nom, votre date de naissance et votre genre.",
-      "Choisissez ensuite une adresse Gmail personnelle, jamais votre adresse scolaire, puis créez un mot de passe long et unique.",
-      "Ajoutez un numéro de téléphone pour sécuriser et récupérer votre compte, puis acceptez les conditions d'utilisation.",
-      "C'est tout! Sur Claude, ChatGPT ou Gemini, cliquez sur « Continuer avec Google », puis choisissez votre compte. Vous êtes prêts à créer vos premiers documents animés et vos premières activités."
+    [ // 15 Cycle de création
+      "Une fois votre demande faite, comment passer du code de l'IA à une vraie page? Voici le cycle de création : trois étapes, qu'on répète au besoin.",
+      "D'abord, vous faites votre demande. Pour une première version, décrivez la notion, l'objectif, le besoin et le format. L'IA vous répond avec du code.",
+      "Ensuite, vous copiez ce code dans le Bloc-notes et vous l'enregistrez avec l'extension point HTML, par exemple activité, tiret, v1. Un double-clic, et la page s'ouvre dans votre navigateur.",
+      "Puis, vous vérifiez : vous faites l'activité comme un élève, vous validez le contenu et les réponses. Quelque chose à changer? Retournez à l'IA et décrivez les modifications. Vous recevez un nouveau code, que vous enregistrez sous une nouvelle version.",
+      "Chaque tour donne une version améliorée : v1, v2, v3. Gardez-les toutes : vous pourrez revenir en arrière au besoin. C'est ainsi qu'on peaufine une page, une itération à la fois."
     ],
     [ // 16
       "Pour commencer, quatre petits pas : décrivez à l'IA la notion, le besoin et le profil de votre élève, enregistrez le fichier en point HTML, testez-le et ajustez-le, puis enregistrez-le dans OneDrive et partagez-le par Teams.",
@@ -1713,30 +1776,132 @@ const Math6 = {
   }
 };
 
-const Lab = {
-  answered: false,
-  set(t) {
-    t = Math.round(t); $id('labRange').value = t; $id('labTemp').textContent = t + ' °C';
-    const st = t <= 0 ? '🧊 Solide' : t < 100 ? '💧 Liquide' : '♨️ Ébullition';
-    $id('labState').textContent = st;
-    const water = $id('labWater');
-    water.setAttribute('fill', t <= 0 ? '#BFE3F2' : t < 100 ? (t > 60 ? '#5FB4DF' : '#7CC6E8') : '#4FA6D6');
-    $id('labIce').style.opacity = t <= 0 ? 1 : t < 8 ? (8 - t) / 8 : 0;
-    $id('labBubbles').style.opacity = t >= 100 ? 1 : t > 85 ? (t - 85) / 30 : 0;
-    $id('labSteam').style.opacity = t >= 100 ? 1 : 0;
-    $id('labFlame').style.opacity = t > 20 ? Math.min(1, (t - 20) / 60) : 0;
+const MOL = {
+  water: { cap: "Changement physique : les molécules restent des H₂O. Seules leur distance et leur vitesse changent." },
+  // Méthane : positions des atomes au départ, une fois séparés, puis dans les produits
+  atoms: [
+    { k: 'C', a: [70, 105], b: [180, 108], c: [80, 108] },
+    { k: 'H', a: [70, 83], b: [100, 50], c: [264, 84] },
+    { k: 'H', a: [92, 105], b: [255, 46], c: [296, 84] },
+    { k: 'H', a: [70, 127], b: [95, 168], c: [264, 154] },
+    { k: 'H', a: [48, 105], b: [268, 170], c: [296, 154] },
+    { k: 'O', a: [250, 75], b: [20, 100], c: [56, 108] },
+    { k: 'O', a: [272, 75], b: [345, 104], c: [104, 108] },
+    { k: 'O', a: [250, 140], b: [178, 44], c: [280, 70] },
+    { k: 'O', a: [272, 140], b: [182, 172], c: [280, 140] }
+  ],
+  bondsA: [[0, 1], [0, 2], [0, 3], [0, 4], [5, 6], [7, 8]],
+  bondsC: [[0, 5], [0, 6], [7, 1], [7, 2], [8, 3], [8, 4]],
+  labels: ['CH₄  +  2 O₂', 'Les liaisons se brisent…', 'CO₂  +  2 H₂O']
+};
+const Mol = {
+  mode: 'water', T: -10, mols: [], raf: 0, stage: 0, tok: 0, pos: [],
+  color(k) { return k === 'O' ? '#E04F3F' : k === 'C' ? '#3A3A3A' : '#FFFFFF'; },
+  radius(k) { return k === 'O' ? 10.5 : k === 'C' ? 11.5 : 6.5; },
+  // --- Eau : 12 molécules H₂O, toujours entières ---
+  initWater() {
+    this.mols = [];
+    for (let i = 0; i < 12; i++) {
+      const gx = 120 + (i % 4) * 40, gy = 104 + Math.floor(i / 4) * 34;
+      this.mols.push({ x: gx, y: gy, gx, gy, vx: 0, vy: 0, r: (i % 2) ? 0.4 : -0.3, vr: 0 });
+    }
+    $id('moAtoms').innerHTML = this.mols.map((m, i) =>
+      '<g class="h2o" id="mw' + i + '"><circle r="6" cx="-9" cy="6.5" fill="#fff" stroke="#8AA0B0" stroke-width="1.4"/><circle r="6" cx="9" cy="6.5" fill="#fff" stroke="#8AA0B0" stroke-width="1.4"/><circle r="10.5" fill="#E04F3F"/></g>').join('');
+    $id('moBonds').innerHTML = '';
   },
-  reset() { this.set(20); this.answered = false; $$('#labOpts .opt').forEach(b => b.classList.remove('good', 'bad')); const f = $id('labFb'); f.className = 'fb'; f.textContent = ''; },
+  stateOf(T) { return T <= 0 ? 'solid' : T < 100 ? 'liquid' : 'gas'; },
+  setT(T) {
+    this.T = Math.round(T); $id('moTemp').value = this.T;
+    $id('moTempTxt').textContent = (this.T < 0 ? '−' + Math.abs(this.T) : this.T) + ' °C';
+    const st = this.stateOf(this.T);
+    $id('moState').textContent = st === 'solid' ? '🧊 Solide' : st === 'liquid' ? '💧 Liquide' : '♨️ Gazeux';
+    $id('moLabel').textContent = '12 molécules de H₂O : ' + (st === 'solid' ? 'rangées et serrées' : st === 'liquid' ? 'proches, elles glissent' : 'éloignées et rapides');
+  },
+  tick() {
+    cancelAnimationFrame(this.raf);
+    const step = () => {
+      if (this.mode !== 'water') return;
+      const st = this.stateOf(this.T), sp = st === 'solid' ? 0 : st === 'liquid' ? 0.9 : 2.6;
+      this.mols.forEach((m, i) => {
+        if (st === 'solid') {
+          m.x += (m.gx - m.x) * 0.12 + (Math.random() - .5) * 1.1; m.y += (m.gy - m.y) * 0.12 + (Math.random() - .5) * 1.1;
+          m.r += (0 - m.r) * 0.1;
+        } else {
+          m.vx += (Math.random() - .5) * sp * 0.5; m.vy += (Math.random() - .5) * sp * 0.5;
+          const max = sp * 1.6, v = Math.hypot(m.vx, m.vy); if (v > max) { m.vx *= max / v; m.vy *= max / v; }
+          if (st === 'gas' && v < sp) { m.vx *= 1.08; m.vy *= 1.08; }
+          m.x += m.vx; m.y += m.vy; m.r += (Math.random() - .5) * (st === 'gas' ? .25 : .1);
+          const top = st === 'liquid' ? 108 : 38, bot = 176, l = st === 'liquid' ? 40 : -70, r = st === 'liquid' ? 320 : 430;
+          if (m.y < top) { m.y += (top - m.y) * 0.15; m.vy = Math.abs(m.vy); } if (m.y > bot) { m.y = bot; m.vy = -Math.abs(m.vy); }
+          if (m.x < l) { m.x += (l - m.x) * 0.15; m.vx = Math.abs(m.vx); } if (m.x > r) { m.x -= (m.x - r) * 0.15; m.vx = -Math.abs(m.vx); }
+        }
+        const g = $id('mw' + i); if (g) g.setAttribute('transform', 'translate(' + m.x.toFixed(1) + ' ' + m.y.toFixed(1) + ') rotate(' + (m.r * 57.3).toFixed(0) + ')');
+      });
+      this.raf = REDUCED ? 0 : requestAnimationFrame(step);
+    };
+    step();
+  },
+  // --- Méthane : les atomes se séparent puis se réarrangent ---
+  initCh4() {
+    cancelAnimationFrame(this.raf); this.stage = 0; this.tok++;
+    this.pos = MOL.atoms.map(a => a.a.slice());
+    $id('moAtoms').innerHTML = MOL.atoms.map((a, i) => '<circle id="ma' + i + '" r="' + this.radius(a.k) + '" fill="' + this.color(a.k) + '"' + (a.k === 'H' ? ' stroke="#8AA0B0" stroke-width="1.2"' : '') + '/>').join('');
+    this.drawCh4(MOL.bondsA, 1);
+    $id('moLabel').textContent = MOL.labels[0];
+    $id('moCount').innerHTML = 'Atomes : C 1 · H 4 · O 4';
+    $id('moRun').disabled = false;
+  },
+  drawCh4(bonds, op) {
+    MOL.atoms.forEach((a, i) => { const c = $id('ma' + i); c.setAttribute('cx', this.pos[i][0].toFixed(1)); c.setAttribute('cy', this.pos[i][1].toFixed(1)); });
+    $id('moBonds').innerHTML = bonds.map(([x, y]) => '<line x1="' + this.pos[x][0] + '" y1="' + this.pos[x][1] + '" x2="' + this.pos[y][0] + '" y2="' + this.pos[y][1] + '" opacity="' + op.toFixed(2) + '"/>').join('');
+  },
+  async tween(key, bonds, fadeIn, ms, tok) {
+    const from = this.pos.map(p => p.slice()), to = MOL.atoms.map(a => a[key]), t0 = performance.now();
+    await new Promise(res => {
+      const f = t => {
+        if (tok !== this.tok) return res();
+        const k = REDUCED ? 1 : Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        this.pos = from.map((p, i) => [p[0] + (to[i][0] - p[0]) * e, p[1] + (to[i][1] - p[1]) * e]);
+        this.drawCh4(bonds, fadeIn ? e : 1 - e);
+        if (k < 1) requestAnimationFrame(f); else res();
+      };
+      requestAnimationFrame(f);
+    });
+    return tok === this.tok;
+  },
+  async run() {
+    if (this.mode !== 'ch4' || this.stage !== 0) return;
+    const tok = this.tok; $id('moRun').disabled = true;
+    this.stage = 1; $id('moLabel').textContent = MOL.labels[1];
+    if (!await this.tween('b', MOL.bondsA, false, 1400, tok)) return;
+    await wait(500); if (tok !== this.tok) return;
+    if (!await this.tween('c', MOL.bondsC, true, 1600, tok)) return;
+    this.stage = 2; $id('moLabel').textContent = MOL.labels[2];
+    $id('moCount').innerHTML = 'Atomes : C 1 → 1 · H 4 → 4 · O 4 → 4 <b>✔ aucun ne disparaît</b>';
+  },
+  setMode(m) {
+    this.mode = m; this.tok++;
+    $$('#moModes .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.m === m)));
+    $id('moWaterCtl').style.display = m === 'water' ? '' : 'none';
+    $id('moCh4Ctl').style.display = m === 'ch4' ? '' : 'none';
+    if (m === 'water') { this.initWater(); this.setT(this.T); this.tick(); }
+    else { this.initCh4(); }
+  },
   async sweep(ctx, from, to, ms) {
     const steps = 40;
-    for (let i = 0; i <= steps; i++) { if (!ctx.alive()) return false; this.set(from + (to - from) * i / steps); if (!await ctx.sleep(ms / steps)) return false; }
+    for (let i = 0; i <= steps; i++) { if (!ctx.alive()) return false; this.setT(from + (to - from) * i / steps); if (!await ctx.sleep(ms / steps)) return false; }
     return true;
   },
   answer(v) {
-    const f = $id('labFb'); $$('#labOpts .opt').forEach(b => b.classList.remove('good', 'bad'));
-    const b = $('#labOpts [data-v="' + v + '"]');
-    if (v === '100') { b.classList.add('good'); f.className = 'fb show ok'; f.textContent = '✅ Exact! À 100 °C, des bulles se forment : l\'eau bout et devient vapeur.'; }
-    else { b.classList.add('bad'); f.className = 'fb show info'; f.textContent = v === '0' ? '💡 À 0 °C, il se passe autre chose : la glace fond. Déplace le curseur et observe le moment où les bulles apparaissent.' : '💡 À 50 °C, l\'eau est chaude, mais regarde : y a-t-il des bulles? Déplace le curseur pour vérifier.'; }
+    const f = $id('moFb'); $$('#moOpts .opt').forEach(b => b.classList.remove('good', 'bad'));
+    const b = $('#moOpts [data-v="' + v + '"]');
+    if (v === 'brule') { b.classList.add('good'); f.className = 'fb show ok'; f.textContent = "✅ Exact! En brûlant, le méthane devient du CO₂ et de l'eau : de nouvelles molécules se forment."; }
+    else { b.classList.add('bad'); f.className = 'fb show info'; f.textContent = "💡 Retourne observer les molécules : quand l'eau fond ou bout, elle reste du H₂O. Est-ce que de nouvelles molécules apparaissent?"; }
+  },
+  reset() {
+    this.T = -10; $$('#moOpts .opt').forEach(b => b.classList.remove('good', 'bad'));
+    const f = $id('moFb'); f.className = 'fb'; f.textContent = '';
+    this.setMode('water');
   }
 };
 
@@ -2076,12 +2241,52 @@ const Fit = {
   later() { clearTimeout(this.timer); this.timer = setTimeout(() => this.run(), 180); }
 };
 
+/* ---------- Cycle de création (itérations) ---------- */
+const CY = [
+  { t: '💬 1. Demander', d: ["Première version : décrivez la notion, l'objectif, le besoin et le format.", "Versions suivantes : décrivez précisément ce qui doit changer.", "L'IA répond avec le code de la page."] },
+  { t: '💾 2. Enregistrer et ouvrir', d: ["Copiez tout le code reçu, ou utilisez le bouton de téléchargement s'il y en a un.", "Collez-le dans le Bloc-notes (Windows) ou TextEdit en mode texte (Mac), puis « Enregistrer sous » : activite-v1.html (type : Tous les fichiers, encodage UTF-8).", "Double-cliquez sur le fichier : la page s'ouvre dans votre navigateur."] },
+  { t: '🔍 3. Vérifier et ajuster', d: ["Faites l'activité comme un élève : contenu, réponses, affichage.", "Notez ce qui doit changer.", "Retournez à l'IA : dans la même conversation, décrivez les modifications. Dans une nouvelle conversation, joignez d'abord votre dernier fichier."] }
+];
+const Cycle = {
+  i: 0, v: 1, loops: 0, tok: 0, P: [[200, 62], [332, 262], [68, 262]],
+  render() {
+    $$('#cySvg .cy-node').forEach((n, k) => n.classList.toggle('cur', k === this.i));
+    $id('cyVer').textContent = 'activite-v' + this.v + '.html';
+    const c = CY[this.i]; $id('cyTitle').textContent = c.t;
+    $id('cyList').innerHTML = c.d.map(x => '<li>' + x + '</li>').join('');
+    const d = $id('cyDot'); d.setAttribute('cx', this.P[this.i][0]); d.setAttribute('cy', this.P[this.i][1]);
+  },
+  set(i) { this.tok++; this.i = i; this.render(); },
+  async step(tok) {
+    const from = this.P[this.i], ni = (this.i + 1) % 3, to = this.P[ni], d = $id('cyDot'), dur = REDUCED ? 0 : 900, t0 = performance.now();
+    await new Promise(res => {
+      const f = t => {
+        const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        d.setAttribute('cx', from[0] + (to[0] - from[0]) * e); d.setAttribute('cy', from[1] + (to[1] - from[1]) * e);
+        if (k < 1 && tok === this.tok) requestAnimationFrame(f); else res();
+      };
+      requestAnimationFrame(f);
+    });
+    if (tok !== this.tok) return false;
+    if (ni === 0) this.loops++;
+    if (ni === 1 && this.loops > 0) this.v++;
+    this.i = ni; this.render(); return true;
+  },
+  async tour() { const tok = ++this.tok; for (let k = 0; k < 3; k++) { if (!await this.step(tok)) return; await wait(1300); if (tok !== this.tok) return; } },
+  reset() { this.tok++; this.i = 0; this.v = 1; this.loops = 0; this.render(); }
+};
+const GuideModal = {
+  isOpen() { return $id('gModal').classList.contains('open'); },
+  open() { if (Run.running) pauseRun(); Guide.reset(); $id('gModal').classList.add('open'); setTimeout(() => $id('gClose').focus(), 50); },
+  close() { $id('gModal').classList.remove('open'); try { $id('openGuide').focus(); } catch (e) { } }
+};
+
 /* Remise à zéro de chaque diapositive */
 const RESETS = [
   () => Hero.reset(), () => Track.reset(), () => Live.reset(), () => Prompt.reset(), () => { },
-  () => Math6.reset(), () => Lab.reset(), () => Par.reset(),
+  () => Math6.reset(), () => Mol.reset(), () => Par.reset(),
   () => FrPP.reset(), () => Bal.reset(), () => EnTl.reset(), () => Eu.reset(),
-  () => { }, () => AiHop.reset(), () => Guide.reset(), () => { }
+  () => { }, () => AiHop.reset(), () => Cycle.reset(), () => { }
 ];
 
 /* ==========================================================================
@@ -2125,14 +2330,10 @@ const BEATS = [
     { pose: 'celebrate', act: async ctx => { lit($id('m6c')); if (Math6.solved) return; if (!await typeInto($id('mIn'), '60', ctx, 4)) return; await ghost($id('mCheck'), ctx, { wait: 600 }); } }
   ],
   /* 7 */ [
-    { pose: 'point', act: async ctx => { lit($id('l7a')); await ghost($id('labRange'), ctx, { click: false, wait: 900 }); } },
-    { pose: 'think', act: async ctx => { lit($id('l7b')); if (!await Lab.sweep(ctx, 20, -15, 1800)) return; if (!await ctx.sleep(700)) return; if (!await Lab.sweep(ctx, -15, 110, 5200)) return; } },
-    { pose: 'point', act: async ctx => {
-      lit($id('l7c')); Lab.set(20);
-      if (!await ghost($('#labOpts [data-v="50"]'), ctx, { wait: 800 })) return;
-      if (!await ctx.sleep(2600)) return;
-      if (!await Lab.sweep(ctx, 20, 105, 2200)) return;
-      await ghost($('#labOpts [data-v="100"]'), ctx, { wait: 700 }); } }
+    { pose: 'point', act: async () => { lit($id('l7a')); } },
+    { pose: 'think', act: async ctx => { Mol.setMode('water'); if (!await Mol.sweep(ctx, -10, 50, 3500)) return; if (!await ctx.sleep(1500)) return; await Mol.sweep(ctx, 50, 110, 3000); } },
+    { pose: 'point', act: async ctx => { lit($id('l7b')); if (!await ghost($('#moModes [data-m="ch4"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(1200)) return; await ghost($id('moRun'), ctx, { wait: 700 }); } },
+    { pose: 'celebrate', act: async ctx => { lit($id('l7c')); if (!await ghost($('#moOpts [data-v="bout"]'), ctx, { wait: 800 })) return; if (!await ctx.sleep(2800)) return; await ghost($('#moOpts [data-v="brule"]'), ctx, { wait: 700 }); } }
   ],
   /* 8 */ [
     { pose: 'point', act: async () => { } },
@@ -2177,12 +2378,12 @@ const BEATS = [
     { pose: 'think', act: async () => { lit($id('ruleNo')); } },
     { pose: 'celebrate', act: async ctx => { lit($id('aiHopWrap')); for (let k = 0; k < 3; k++) { if (!await ghost($id('aiHop'), ctx, { wait: 900 })) return; if (!await ctx.sleep(1800)) return; } } }
   ],
-  /* 14 Guide compte Google */ [
-    { pose: 'wave', act: async () => { Guide.set(0); } },
-    { pose: 'point', act: async ctx => { if (!await ghost($('#gDots [data-g="1"]'), ctx, { wait: 900 })) return; if (!await ctx.sleep(4500)) return; await ghost($('#gDots [data-g="2"]'), ctx, { wait: 600 }); } },
-    { pose: 'point', act: async ctx => { if (!await ghost($('#gDots [data-g="3"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(4000)) return; await ghost($('#gDots [data-g="4"]'), ctx, { wait: 600 }); } },
-    { pose: 'point', act: async ctx => { if (!await ghost($('#gDots [data-g="5"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(4200)) return; await ghost($('#gDots [data-g="6"]'), ctx, { wait: 600 }); } },
-    { pose: 'celebrate', act: async ctx => { await ghost($('#gDots [data-g="7"]'), ctx, { wait: 700 }); } }
+  /* 15 Cycle de création */ [
+    { pose: 'think', act: async () => { Cycle.reset(); } },
+    { pose: 'point', act: async () => { lit($id('cyCard')); Cycle.set(0); } },
+    { pose: 'point', act: async () => { await Cycle.step(Cycle.tok); } },
+    { pose: 'think', act: async ctx => { await Cycle.step(Cycle.tok); if (!await ctx.sleep(5500)) return; await Cycle.step(Cycle.tok); if (!await ctx.sleep(1200)) return; await Cycle.step(Cycle.tok); } },
+    { pose: 'celebrate', act: async ctx => { lit($id('cyTip')); if (!await ctx.sleep(600)) return; await Cycle.tour(); } }
   ],
   /* 16 */ [
     { pose: 'point', act: async ctx => { await litSeq($$('#steps4 .s4'), ctx, 2300); } },
@@ -2313,8 +2514,11 @@ function wire() {
   $id('mHint').addEventListener('click', () => Math6.hint());
   $id('mReset').addEventListener('click', () => Math6.reset());
   $id('mIn').addEventListener('keydown', e => { if (e.key === 'Enter') Math6.check(); });
-  $id('labRange').addEventListener('input', e => Lab.set(+e.target.value));
-  $id('labOpts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) Lab.answer(b.dataset.v); });
+  $id('moTemp').addEventListener('input', e => Mol.setT(+e.target.value));
+  $id('moModes').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) Mol.setMode(b.dataset.m); });
+  $id('moRun').addEventListener('click', () => Mol.run());
+  $id('moReset').addEventListener('click', () => Mol.initCh4());
+  $id('moOpts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) Mol.answer(b.dataset.v); });
   $id('parcours').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) Par.set(b.dataset.p); });
   $id('pBank').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $id('pIn').value = b.dataset.w; Par.check(); } });
   $id('pCheck').addEventListener('click', () => Par.check());
@@ -2335,6 +2539,12 @@ function wire() {
   $id('euReset').addEventListener('click', () => Eu.reset());
   window.addEventListener('resize', () => { if (FrPP.before) FrPP.arc(); });
   $id('aiHop').addEventListener('click', () => AiHop.next());
+  $id('openGuide').addEventListener('click', () => GuideModal.open());
+  $id('gClose').addEventListener('click', () => GuideModal.close());
+  $id('gModal').addEventListener('click', e => { if (e.target.id === 'gModal') GuideModal.close(); });
+  $id('cySvg').addEventListener('click', e => { const n = e.target.closest('.cy-node'); if (n) Cycle.set(+n.dataset.i); });
+  $id('cyTour').addEventListener('click', () => Cycle.tour());
+  $id('cyReset').addEventListener('click', () => Cycle.reset());
   $id('gDots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) Guide.set(+b.dataset.g); });
   $id('gPrev').addEventListener('click', () => Guide.set(Guide.n - 1));
   $id('gNext').addEventListener('click', () => Guide.set(Guide.n + 1));
@@ -2344,6 +2554,8 @@ function wire() {
   $id('warnGo').addEventListener('click', () => Intro.go());
   document.addEventListener('keydown', e => {
     if (Intro.active) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); Intro.go(); } return; }
+    if (GuideModal.isOpen()) { if (e.key === 'Escape') GuideModal.close(); return; }
+    if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('cy-node')) { Cycle.set(+e.target.dataset.i); return; }
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     const t = e.target, tag = t.tagName;
     if ((tag === 'INPUT' && t.type !== 'checkbox') || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -2371,6 +2583,7 @@ window.addEventListener('DOMContentLoaded', () => {
   RESETS.forEach(r => r()); Prompt.full();
   slides.forEach(s => s.classList.remove('active')); slides[0].classList.add('active');
   chrome(); setPlayUI('idle'); Mascot.pose('idle'); Mascot.mouthLoop(); Bubble.showAll(CONTENU.accueil);
+  Guide.reset();
   Intro.prepare();
   Fit.run();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => Fit.run());
