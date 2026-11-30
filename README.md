@@ -1,4 +1,4 @@
-# L'IA et une page HTML : un allié pour différencier
+# L'IA et les pages HTML : des alliées pour différencier
 
 Présentation interactive du Centre d'éducation des adultes de Kamouraska–Rivière-du-Loup.
 
@@ -35,6 +35,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.40** : révision linguistique complète (titre « des alliées pour différencier », narration resserrée, registre soutenu, formulations épicènes).
 - **v1.39** : nouvelle voix par défaut pour Puce (Thierry, puis Jean); texte de diction (sigles, formules, noms anglais, pourcentages) et passages en anglais lus par une voix anglaise.
 - **v1.38** : diapo 3, le HTML présenté comme une valeur ajoutée qui complète le papier, sans le remplacer.
 - **v1.37** : diapo 3, passage sur le papier et la page animée reformulé.
