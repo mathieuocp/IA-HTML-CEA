@@ -33,6 +33,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.33** : diapo 4, le HTML est arrivé avec la démocratisation d'Internet et a évolué au fil du temps.
 - **v1.32** : « Trois petits trucs pour créer de bonnes requêtes », reformulés.
 - **v1.31** : Puce intervient dans toute la présentation (un complément par diapositive); durée annoncée : environ 25 minutes (de 20 à 30).
 - **v1.30** : meilleure voix pour Puce (même qualité que Pixel, voix contrastée, sans hauteur modifiée) et menu « Voix de Puce ».
