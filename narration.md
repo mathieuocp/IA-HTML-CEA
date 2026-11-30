@@ -15,15 +15,15 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 - **Pixel** : Au Centre d'éducation des adultes, chaque élève avance à son rythme, souvent dans un autre cours que son voisin.
 - **Pixel** : Que vous enseigniez les mathématiques, le français, l'anglais, les sciences ou un cours optionnel, ou que vous interveniez en intégration sociale, le constat est le même : plusieurs élèves ont besoin de vous au même moment.
-- **Puce** : Bonjour! Je m'appelle Puce. J'interviendrai à l'occasion pour apporter un complément d'information. Le premier : chaque minute qu'un élève passe à attendre de l'aide est une minute où il n'apprend pas, et sa motivation en souffre.
-- **Pixel** : Vous ne pouvez pas être partout à la fois, et c'est normal. C'est là qu'une page HTML conçue pour l'élève devient un outil de plus pour le soutenir.
+- **Puce** : Bonjour! Je m'appelle Puce. J'interviendrai à l'occasion pour apporter un complément d'information. Le premier : l'élève en difficulté n'ose pas toujours poser ses questions. Il a besoin de situations d'apprentissage stimulantes, qui le mettent en action.
+- **Pixel** : Vous ne pouvez pas être partout à la fois, et c'est normal. Avec une page HTML conçue pour lui, l'élève découvre une autre façon d'apprendre : il est actif, il s'exerce et il progresse.
 
 ## 3. Une page HTML, c'est quoi?
 
 - **Pixel** : Une page HTML est un fichier, comme un PDF ou un document Word. Elle s'ouvre dans n'importe quel navigateur web : Edge, Chrome, Firefox ou Safari. On parle aussi de page web : les deux expressions désignent la même chose, et nous les emploierons indifféremment au fil de la présentation.
-- **Pixel** : Le papier demeure un excellent support : simple, fiable et familier. C'est toutefois un support statique : le texte est fixe et, si l'élève bloque, il attend. Avec l'aide de l'IA, nous pouvons maintenant créer facilement des pages HTML, qui apportent une valeur ajoutée : animations, progression étape par étape, différenciation. C'est un complément au papier, non un remplacement.
+- **Pixel** : Le papier demeure un excellent support : simple, fiable et familier. C'est toutefois un support statique : le texte est fixe et la correction vient plus tard. Avec l'aide de l'IA, nous pouvons maintenant créer facilement des pages HTML, qui apportent une valeur ajoutée : animations, progression étape par étape, différenciation. C'est un complément au papier, non un remplacement.
 - **Puce** : Avec une page interactive, chaque élève reçoit une réponse liée à ce qu'il vient de faire : c'est la rétroaction immédiate. Plus elle est rapide, mieux elle permet de corriger une erreur avant qu'elle s'installe.
-- **Pixel** : L'élève peut ainsi observer une démarche étape par étape, essayer à son tour et corriger ses erreurs au fur et à mesure.
+- **Pixel** : L'élève peut ainsi observer une démarche étape par étape, essayer à son tour, recommencer autant de fois qu'il le souhaite et corriger ses erreurs au fur et à mesure.
 - **Pixel** : Le HTML est aussi un format ouvert, qui n'appartient à aucune entreprise : tout ordinateur muni d'un navigateur peut afficher la page, sans rien installer. Le fichier s'enregistre dans OneDrive et s'envoie par Teams, comme tout autre document. C'est l'une des raisons pour lesquelles nous nous tournons vers ce format.
 - **Puce** : En général, la page s'ouvre aussi sur une tablette ou un téléphone, ce qui permet à l'élève de revoir une explication à la maison.
 - **Pixel** : D'ailleurs, la présentation que vous regardez est elle-même une page HTML, créée avec l'IA pour illustrer les possibilités du format : animation, narration, explications étape par étape et activités interactives.
@@ -41,12 +41,12 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 ## 5. Ce que vos élèves y gagnent
 
 - **Pixel** : Une page HTML peut prendre deux formes. La première : un document explicatif animé, pour présenter une notion autrement ou démontrer une démarche étape par étape. L'élève peut le revoir aussi souvent qu'il le souhaite.
-- **Pixel** : La seconde : une activité interactive, pour s'exercer. La rétroaction est immédiate : l'élève sait tout de suite s'il est sur la bonne voie.
+- **Pixel** : La seconde : une activité interactive, pour s'exercer. L'élève peut recommencer autant de fois qu'il le souhaite, et la rétroaction, ciblée sur ses erreurs, lui indique tout de suite s'il est sur la bonne voie.
 - **Pixel** : L'élément central de ces pages : des indications préparées à l'avance, que l'élève consulte selon son besoin, à l'étape où il en est.
 - **Puce** : Pourquoi une indication plutôt que la réponse? Parce que l'élève qui trouve lui-même, avec un coup de pouce, retient bien mieux que celui qui lit la solution. L'indice le garde actif.
 - **Pixel** : L'élève peut aussi manipuler des objets : les déplacer, les ajuster et observer le résultat.
-- **Pixel** : Enfin, la page peut comporter des parcours différenciés, pour que chacun avance à son rythme.
-- **Pixel** : Retenez l'essentiel : offertes au bon moment, des indications favorisent l'apprentissage. Voyons maintenant trois exemples.
+- **Pixel** : Enfin, la page peut comporter des parcours différenciés, pour que chacun avance à son rythme. Elle peut aussi présenter, à la fin, un bilan des résultats, avec les notions à retravailler.
+- **Pixel** : Retenez l'essentiel : une activité interactive met l'élève en action. Il s'exerce, il recommence et il reçoit, au bon moment, les indications dont il a besoin. Voyons maintenant trois exemples.
 
 ## 6. Exemple 1 : rétroaction et indications
 
@@ -54,7 +54,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 - **Pixel** : L'élève répond vingt dollars. Cette réponse partielle a été prévue : un message lui signale qu'il a trouvé le montant du rabais et l'encourage à poursuivre.
 - **Puce** : Dans ce message, on reconnaît d'abord ce que l'élève a réussi, puis on indique la prochaine étape. Prévoir les erreurs fréquentes : c'est là que votre expertise fait toute la différence.
 - **Pixel** : S'il bloque, l'élève demande un indice. Une indication apparaît alors, une étape à la fois, selon son besoin.
-- **Pixel** : Quand la réponse est exacte, un message de félicitations s'affiche. L'élève qui comprend avance; celui qui bloque reçoit un coup de pouce, sans attendre.
+- **Pixel** : Quand la réponse est exacte, un message de félicitations s'affiche. L'élève qui comprend avance; celui qui éprouve une difficulté reçoit un coup de pouce et peut recommencer.
 
 ## 7. Exemple 2 : voir les molécules
 
