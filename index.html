@@ -636,7 +636,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.40</span>
+      <span class="pill ver" title="Version de la présentation">v1.41</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -1828,7 +1828,14 @@ const Diction = {
       out.push({ t: m[0], en: true }); last = m.index + m[0].length;
     }
     if (last < t.length) out.push({ t: t.slice(last), en: false });
-    return out.filter(x => /[\p{L}\d]/u.test(x.t)).map(x => ({ t: x.t.trim(), en: x.en }));
+    // Deux-points : la phrase est coupée et une vraie pause est insérée (la voix de synthèse la marque à peine).
+    const res = [];
+    out.filter(x => /[\p{L}\d]/u.test(x.t)).forEach(x => {
+      if (x.en) { res.push({ t: x.t.trim(), en: true }); return; }
+      const segs = x.t.split(/:\s+/);
+      segs.forEach((sg, k) => { const last = k === segs.length - 1; if (/[\p{L}\d]/u.test(sg)) res.push({ t: sg.trim() + (last ? '' : ' :'), en: false, pause: !last }); });
+    });
+    return res;
   }
 };
 
@@ -1880,6 +1887,7 @@ const Narr = {
               const useEn = part.en && enV;
               res = await speakOne(part.t, useEn ? enV : v, Settings.rate, null, () => who.speaking(true), useEn ? 1 : pitch);
               if (!res.ok) break;
+              if (part.pause) { who.speaking(false); if (!await ctxFor(token).sleep(450)) return false; }
             }
             who.speaking(false);
           }
