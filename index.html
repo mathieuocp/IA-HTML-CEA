@@ -633,7 +633,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.29</span>
+      <span class="pill ver" title="Version de la présentation">v1.30</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -1281,11 +1281,12 @@ svg.cycle{width:100%;height:16rem;display:block}
           <label class="n-toggle"><input type="checkbox" id="voiceChk" checked> Voix</label>
         </div>
         <div class="n-row">
-          <select class="sel" id="voiceSel" aria-label="Choix de la voix"></select>
+          <select class="sel" id="voiceSel" aria-label="Voix de Pixel"></select>
           <select class="sel" id="rateSel" aria-label="Vitesse de la voix">
             <option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option>
           </select>
         </div>
+        <div class="n-row"><select class="sel" id="voiceSel2" aria-label="Voix de Puce"></select></div>
         <div class="voice-status" id="voiceStatus"></div>
       </div>
     </aside>
@@ -1602,7 +1603,7 @@ function toggleFullscreen() {
 const Voice = (() => {
   const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
   const failed = new Set();
-  let userURI = 'auto';
+  let userURI = 'auto', userAlt = 'auto';
   const norm = l => String(l || '').toLowerCase().replace('_', '-');
   const all = () => synth ? (synth.getVoices() || []).filter(v => /^fr/i.test(v.lang)) : [];
   function score(v) {
@@ -1629,25 +1630,39 @@ const Voice = (() => {
   const shortName = v => v.name.replace(/^Microsoft\s+/i, '').replace(/\s*[-–]\s*French.*$/i, '').trim();
   return {
     synth, supported: !!synth, all, pick, score, shortName,
-    pickAlt() { const main = pick(); const r = ranked(); return r.find(v => main && v.voiceURI !== main.voiceURI && norm(v.lang) === 'fr-ca') || r.find(v => main && v.voiceURI !== main.voiceURI) || main; },
+    pickAlt() {
+      const main = pick(), r = ranked().filter(v => !main || v.voiceURI !== main.voiceURI);
+      if (userAlt !== 'auto') { const u = r.find(v => v.voiceURI === userAlt); if (u) return u; }
+      if (!r.length) return main;
+      // Contraste : voix féminine si Pixel a une voix masculine, et l'inverse.
+      const MASC = /(antoine|jean|thierry|henri|r[ée]my|alain|claude|maurice|yves|paul|nicolas|thomas|daniel|guillaume|fabrice|jérôme|jerome|louis)/i;
+      const FEM = /(sylvie|denise|vivienne|[ée]lo[ïi]se|brigitte|celeste|c[ée]leste|coralie|jacqueline|jos[ée]phine|yvette|julie|hortense|audrey|am[ée]lie|aur[ée]lie|caroline|chantal|marie|virginie|charline|ariane)/i;
+      const want = main && MASC.test(main.name) ? FEM : main && FEM.test(main.name) ? MASC : null;
+      const best = score(r[0]);
+      const good = r.filter(v => score(v) >= best - 80);   // même niveau de qualité que la meilleure restante
+      return (want && good.find(v => want.test(v.name))) || good[0];
+    },
+    setUserAlt(u) { userAlt = u; }, getUserAlt() { return userAlt; },
     fail(v) { failed.add(v.voiceURI); }, resetFails() { failed.clear(); },
     setUser(u) { userURI = u; }, getUser() { return userURI; },
     stop() { if (synth) { try { synth.cancel(); } catch (e) { } } }
   };
 })();
 function refreshVoiceUI() {
-  const sel = $id('voiceSel'), st = $id('voiceStatus'), cur = Voice.getUser();
-  sel.innerHTML = '';
-  const o0 = document.createElement('option'); o0.value = 'auto'; o0.textContent = 'Voix : automatique (la meilleure)'; sel.appendChild(o0);
-  Voice.all().slice().sort((a, b) => Voice.score(b) - Voice.score(a)).forEach(v => {
-    const o = document.createElement('option'); o.value = v.voiceURI;
-    o.textContent = Voice.shortName(v) + (v.localService ? ' · locale' : ' · en ligne'); sel.appendChild(o);
-  });
-  sel.value = Array.from(sel.options).some(o => o.value === cur) ? cur : 'auto';
-  const v = Voice.pick();
+  const st = $id('voiceStatus');
+  const sorted = Voice.all().slice().sort((a, b) => Voice.score(b) - Voice.score(a));
+  const fill = (sel, label, cur) => {
+    sel.innerHTML = '';
+    const o0 = document.createElement('option'); o0.value = 'auto'; o0.textContent = label; sel.appendChild(o0);
+    sorted.forEach(v => { const o = document.createElement('option'); o.value = v.voiceURI; o.textContent = Voice.shortName(v) + (v.localService ? ' · locale' : ' · en ligne'); sel.appendChild(o); });
+    sel.value = Array.from(sel.options).some(o => o.value === cur) ? cur : 'auto';
+  };
+  fill($id('voiceSel'), 'Pixel : voix automatique (la meilleure)', Voice.getUser());
+  fill($id('voiceSel2'), 'Puce : voix automatique (contrastée)', Voice.getUserAlt());
+  const v = Voice.pick(), a = Voice.pickAlt();
   if (!Voice.supported) st.textContent = "Ce navigateur n'a pas de synthèse vocale : la narration s'affiche en texte.";
   else if (!v) st.textContent = "Aucune voix française trouvée : la narration s'affiche en texte.";
-  else st.textContent = 'Voix utilisée : ' + Voice.shortName(v) + (v.localService ? ' (locale)' : ' (en ligne)') + ' · idéal dans Edge';
+  else st.textContent = 'Pixel : ' + Voice.shortName(v) + ' · Puce : ' + (a && a !== v ? Voice.shortName(a) : Voice.shortName(v) + ' (plus aiguë)') + ' · idéal dans Edge';
 }
 if (Voice.supported) {
   Voice.synth.addEventListener && Voice.synth.addEventListener('voiceschanged', refreshVoiceUI);
@@ -1787,7 +1802,7 @@ const Narr = {
             if (t0) { lbI = e.charIndex; lbT = performance.now(); }
             const w = e.charLength || ((ch.text.slice(e.charIndex).match(/^\S+/) || [''])[0].length);
             if (e.charIndex + w >= core) { clearTimeout(closeT); closeT = setTimeout(() => who.speaking(false), 1000 * (w + 1) / (VoiceSpeed.cps * Settings.rate)); }
-          }, () => { t0 = performance.now(); who.speaking(true); }, who === Puce ? (Voice.pickAlt() === Voice.pick() ? 1.35 : 1.08) : 1);
+          }, () => { t0 = performance.now(); who.speaking(true); }, who === Puce ? (Voice.pickAlt() === Voice.pick() ? 1.15 : 1) : 1);
           clearTimeout(closeT); who.speaking(false);
           if (res.ok && t0) { if (lbI > 15) VoiceSpeed.learn(lbI, lbT - t0, Settings.rate); else VoiceSpeed.learn(ch.text.length, performance.now() - t0, Settings.rate); }
           if (token !== Run.token) return false;
@@ -2735,6 +2750,7 @@ function wire() {
   $id('voiceChk').addEventListener('change', e => { Settings.voice = e.target.checked; if (!Settings.voice) Voice.stop(); });
   $id('rateSel').addEventListener('change', e => { Settings.rate = parseFloat(e.target.value) || 1; });
   $id('voiceSel').addEventListener('change', e => { Voice.setUser(e.target.value); refreshVoiceUI(); });
+  $id('voiceSel2').addEventListener('change', e => { Voice.setUserAlt(e.target.value); refreshVoiceUI(); });
   $id('startAutoBtn').addEventListener('click', e => { Run.auto = true; $id('autoChk').checked = true; Run.paused = false; e.currentTarget.blur(); runSlide(0, 0); });
   $id('startManualBtn').addEventListener('click', e => { Run.auto = false; $id('autoChk').checked = false; Run.paused = false; e.currentTarget.blur(); goToSlide(1); });
   $id('liveOpts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) Live.answer(b.dataset.v); });

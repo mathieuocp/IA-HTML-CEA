@@ -33,6 +33,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.30** : meilleure voix pour Puce (même qualité que Pixel, voix contrastée, sans hauteur modifiée) et menu « Voix de Puce ».
 - **v1.29** : annexe Moodle optionnelle (HTML et Moodle, coller dans TinyMCE en 6 étapes, PowerPoint vers HTML, SCORM et H5P); avertissement « Mise en garde ».
 - **v1.28** : preuve de concept d'une co-animatrice, Puce (coin inférieur gauche, autre voix, compléments d'explication), aux diapos 2 et 3.
 - **v1.27** : durée recalculée : environ 20 minutes (de 16 à 25 selon la vitesse de la voix).
