@@ -42,6 +42,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.55** : diapo 11, intervention de Puce simplifiée (moins d'alternance entre les voix française et anglaise).
 - **v1.54** : diapos 6 à 12, mots de liaison pour introduire chaque exemple (« Voici un premier exemple… », « Passons maintenant à… », « Terminons par… »).
 - **v1.53** : diapos 2, 3, 5 et 6, l'argument du temps d'attente est remplacé par la mise en action de l'élève (s'exercer, recommencer, rétroaction sur ses erreurs, bilan final).
 - **v1.52** : Puce surgit, sa bulle s'ouvre, elle parle, la bulle se ferme, puis Puce se cache; l'ancien texte ne réapparaît plus à son retour.
