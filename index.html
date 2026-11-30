@@ -417,6 +417,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
 .narrator-side{background:linear-gradient(180deg,var(--teal-soft),var(--surface));border-left:1px solid var(--border);padding:.6rem .8rem;display:flex;flex-direction:column;gap:.5rem;min-height:0;overflow-y:auto;overflow-x:hidden}
 .mascot{width:7rem;height:auto;display:block;margin:0 auto;overflow:visible;transition:transform 2.4s cubic-bezier(.25,.8,.35,1)}
 .mascot.off{transform:translateX(20rem);transition:none}
+.mascot.leaving{transform:translateX(20rem)}
 .mascot.walking .m-all{animation:walkBob .3s ease-in-out infinite alternate}
 @keyframes walkBob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-6px) rotate(4deg)}}
 .mascot .m-eyes{transform-origin:60px 44px;animation:blink 4.8s infinite}
@@ -535,7 +536,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.9</span>
+      <span class="pill ver" title="Version de la présentation">v1.10</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -1277,7 +1278,8 @@ const CONTENU = {
       "Pour commencer, quatre petits pas : décrivez à l'IA la notion, le besoin et le profil de votre élève, enregistrez le fichier en point HTML, testez-le et ajustez-le, puis enregistrez-le dans OneDrive et partagez-le par Teams.",
       "Gardez quelques réflexes : vérifiez toujours le contenu, n'inscrivez aucun renseignement personnel, et rappelez-vous que vous restez l'expert pédagogique.",
       "Un modèle de demande est prêt à copier, juste ici.",
-      "Commencez petit : une notion, une page. Avec bienveillance, pour vos élèves et pour vous-mêmes. Merci de votre attention!"
+      "Commencez petit : une notion, une page. Avec bienveillance, pour vos élèves et pour vous-mêmes. Merci de votre attention!",
+      "Au revoir, et bonne création!"
     ]
   ]
 };
@@ -1431,8 +1433,15 @@ function speakOne(text, v, rate, onboundary) {
 const Mascot = {
   el: $id('mascot'),
   st: 'off',
-  off() { this.st = 'off'; this.el.classList.remove('walking'); this.el.classList.add('off'); },
-  out() { this.st = 'out'; this.el.classList.remove('off', 'walking'); },
+  off() { this.st = 'off'; this.el.classList.remove('walking', 'leaving'); this.el.classList.add('off'); },
+  out() { this.st = 'out'; this.el.classList.remove('off', 'walking', 'leaving'); },
+  async leave(ctx) {
+    this.pose('wave');
+    if (!await ctx.sleep(1600)) return;
+    this.pose('idle'); this.el.classList.add('walking', 'leaving');
+    await ctx.sleep(2400);
+    this.off();
+  },
   async enter(ctx) {
     if (this.st === 'out') return;
     this.st = 'out'; this.el.classList.add('walking');
@@ -2039,7 +2048,8 @@ const BEATS = [
     { pose: 'point', act: async ctx => { await litSeq($$('#steps4 .s4'), ctx, 2300); } },
     { pose: 'think', act: async () => { lit($id('keep')); } },
     { pose: 'point', act: async ctx => { lit($id('starterCopy')); await ghost($id('starterCopy'), ctx, { click: false, wait: 1600 }); } },
-    { pose: 'celebrate', act: async () => { lit($id('final')); confetti($id('final')); } }
+    { pose: 'celebrate', act: async () => { lit($id('final')); confetti($id('final')); } },
+    { pose: 'wave', act: async ctx => { await Mascot.leave(ctx); } }
   ]
 ];
 
