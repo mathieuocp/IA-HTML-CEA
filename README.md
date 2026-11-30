@@ -33,6 +33,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.16** : Pixel plus naturel (bouche fermée aux pauses, tête penchée aux questions, mouvements limités), intro adaptée à la visioconférence, respect des droits d'auteur.
 - **v1.15** : introduction en récit; la présentation distingue les documents explicatifs animés (expliquer, démontrer étape par étape) et les activités interactives (s'exercer).
 - **v1.14** : Pixel précise qu'il est une voix de synthèse, sans émotion ni intonation, et que l'important est le concept.
 - **v1.13** : période de questions annoncée au début (présentation courte) et rappelée à la fin.

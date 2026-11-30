@@ -444,12 +444,15 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
 .mascot .m-arm-l{transform-origin:29px 98px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
 .mascot .m-arm-r{transform-origin:91px 98px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
 .mascot.pose-point .m-arm-l{transform:rotate(105deg)}
-.mascot.pose-wave .m-arm-r{animation:wave .5s ease-in-out infinite alternate}
+.mascot.pose-wave .m-arm-r{animation:wave .5s ease-in-out 4 alternate}
 @keyframes wave{from{transform:rotate(-120deg)}to{transform:rotate(-165deg)}}
 .mascot.pose-celebrate .m-arm-l{transform:rotate(150deg)}
 .mascot.pose-celebrate .m-arm-r{transform:rotate(-150deg)}
-.mascot.pose-celebrate .m-all{animation:hop .5s ease-in-out infinite}
+.mascot.pose-celebrate .m-all{animation:hop .5s ease-in-out 2}
 @keyframes hop{50%{transform:translateY(-7px)}}
+.mascot .m-head{transform-origin:60px 80px;transition:transform .5s ease}
+.mascot.tilt-l .m-head{transform:rotate(-9deg)}
+.mascot.tilt-r .m-head{transform:rotate(9deg)}
 .mascot .m-think{opacity:0}
 .mascot.pose-think .m-think{opacity:1}
 .mascot.pose-think .m-pupils{transform:translate(2px,-3px)}
@@ -557,7 +560,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.15</span>
+      <span class="pill ver" title="Version de la présentation">v1.16</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -1071,6 +1074,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
         <li>• Des documents confidentiels</li>
         <li>• Des renseignements qui permettent d'identifier un élève</li>
         <li>• Des examens ou des notes</li>
+        <li>• Du contenu protégé (manuels, cahiers, images) sans autorisation : respectez les droits d'auteur</li>
         <li>• Votre courriel scolaire pour vous inscrire à une autre IA que Copilot</li>
       </ul></div>
     </div>
@@ -1125,7 +1129,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
       <div class="start-side">
         <div class="keep rv" id="keep">
           <h3>🛡️ À garder en tête</h3>
-          <ul><li>✔ Vérifiez toujours le contenu et les réponses.</li><li>✔ N'inscrivez aucun renseignement personnel.</li><li>✔ Chaque activité dit à l'élève pourquoi et comment la faire.</li><li>✔ Vous restez l'expert pédagogique.</li></ul>
+          <ul><li>✔ Vérifiez toujours le contenu et les réponses.</li><li>✔ N'inscrivez aucun renseignement personnel.</li><li>✔ Respectez les droits d'auteur en tout temps.</li><li>✔ Chaque activité dit à l'élève pourquoi et comment la faire.</li><li>✔ Vous restez l'expert pédagogique.</li></ul>
         </div>
         <button class="btn btn-teal rv" id="starterCopy" type="button">📋 Copier un modèle de demande</button>
       </div>
@@ -1156,6 +1160,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
           <g class="m-arm-r"><rect x="86" y="94" width="11" height="26" rx="5.5" fill="#007B93"/><circle cx="91.5" cy="123" r="6" fill="#E6F4F7" stroke="#062E52" stroke-width="2"/></g>
           <rect x="32" y="84" width="56" height="42" rx="14" fill="#007B93"/>
           <circle cx="60" cy="105" r="7" fill="#E6F4F7"/><circle cx="60" cy="105" r="3" fill="#F59E0B"/>
+          <g class="m-head">
           <line x1="60" y1="16" x2="60" y2="6" stroke="#062E52" stroke-width="3" stroke-linecap="round"/>
           <circle class="m-bulb" cx="60" cy="5" r="5" fill="#007B93"/>
           <rect x="22" y="16" width="76" height="62" rx="20" fill="#062E52"/>
@@ -1164,6 +1169,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
             <g class="m-pupils"><circle cx="48" cy="42" r="2.2" fill="#fff"/><circle cx="76" cy="42" r="2.2" fill="#fff"/></g></g>
           <circle class="m-blush" cx="38" cy="56" r="4" fill="#F4A9A0" opacity=".7"/><circle class="m-blush" cx="82" cy="56" r="4" fill="#F4A9A0" opacity=".7"/>
           <ellipse class="m-mouth" cx="60" cy="58" rx="9" ry="4" fill="#062E52"/>
+          </g>
         </g>
         <g class="m-think" fill="#007B93"><circle cx="100" cy="22" r="3"/><circle cx="108" cy="13" r="4"/><circle cx="114" cy="2" r="5"/></g>
       </svg>
@@ -1292,7 +1298,7 @@ const CONTENU = {
     [ // 13 Quelle IA?
       "Une question revient souvent : quelle IA utiliser? Au centre de services scolaire, on nous encourage à utiliser Copilot, avec notre compte scolaire.",
       "Les autres IA, comme Claude, ChatGPT ou Gemini, ne sont pas interdites. Vous pouvez les utiliser avec un compte personnel, mais jamais avec votre adresse courriel scolaire.",
-      "Une règle est essentielle : n'y versez jamais de documents confidentiels, ni de renseignements qui permettraient d'identifier un élève. Aucun examen, aucune note.",
+      "Une règle est essentielle : n'y versez jamais de documents confidentiels, ni de renseignements qui permettraient d'identifier un élève. Aucun examen, aucune note. Et en tout temps, respectez les droits d'auteur : ne versez pas de manuels, de cahiers d'exercices ou d'images protégés sans autorisation.",
       "Et voici un autre avantage du format HTML : comme il n'est pas propriétaire, toutes les IA peuvent le modifier. Si vous manquez de crédits, vous passez simplement d'une IA à l'autre, avec le même fichier."
     ],
     [ // 14 Guide compte Google
@@ -1304,7 +1310,7 @@ const CONTENU = {
     ],
     [ // 16
       "Pour commencer, quatre petits pas : décrivez à l'IA la notion, le besoin et le profil de votre élève, enregistrez le fichier en point HTML, testez-le et ajustez-le, puis enregistrez-le dans OneDrive et partagez-le par Teams.",
-      "Gardez quelques réflexes : vérifiez toujours le contenu, n'inscrivez aucun renseignement personnel, et rappelez-vous que vous restez l'expert pédagogique.",
+      "Gardez quelques réflexes : vérifiez toujours le contenu, n'inscrivez aucun renseignement personnel, respectez en tout temps les droits d'auteur, et rappelez-vous que vous restez l'expert pédagogique.",
       "Un modèle de demande est prêt à copier, juste ici.",
       "Commencez petit : une notion, une page. Avec bienveillance, pour vos élèves et pour vous-mêmes. Merci de votre attention! Place maintenant à vos questions.",
       "Au revoir, et bonne création!"
@@ -1327,7 +1333,7 @@ Crée une page web autonome en un seul fichier HTML (HTML, CSS et JavaScript int
 - Rétroaction : immédiate et bienveillante à chaque réponse. Indications progressives, une à la fois, seulement si l'élève les demande.
 - Style : ton encourageant, phrases courtes, design simple et lisible.
 
-Ne demande aucun renseignement personnel.
+Ne demande aucun renseignement personnel. Utilise seulement du contenu libre de droits ou créé pour l'occasion.
 Avant de créer la page, pose-moi les questions dont tu as besoin pour bien comprendre ma demande.`;
 
 /* ==========================================================================
@@ -1481,7 +1487,14 @@ const Mascot = {
     this.pose('idle');
   },
   pose(p) { this.el.classList.remove('pose-point', 'pose-think', 'pose-celebrate', 'pose-wave', 'pose-shy'); if (p && p !== 'idle') this.el.classList.add('pose-' + p); },
-  speaking(b) { this.el.classList.toggle('speaking', !!b); }
+  talk: false, mt: 0, side: 1,
+  speaking(b) { this.talk = !!b; clearTimeout(this.mt); this.el.classList.toggle('speaking', this.talk); },
+  boundary(text, i) {
+    if (typeof i !== 'number' || !this.talk) return;
+    const prev = text.slice(0, i).trimEnd().slice(-1);
+    if (prev && ',;:—'.includes(prev)) { this.el.classList.remove('speaking'); clearTimeout(this.mt); this.mt = setTimeout(() => { if (this.talk) this.el.classList.add('speaking'); }, 260); }
+  },
+  tilt(q) { this.el.classList.remove('tilt-l', 'tilt-r'); if (q) { this.side = -this.side; this.el.classList.add(this.side > 0 ? 'tilt-r' : 'tilt-l'); } }
 };
 const Bubble = {
   vis: $id('bubVis'), hid: $id('bubHid'), full: '', shown: 0, target: 0, raf: 0,
@@ -1517,19 +1530,20 @@ const readTime = (text, rate) => Math.max(900, text.length / (15 * rate) * 1000)
 const Run = { token: 0, auto: false, running: false, paused: false, beat: 0 };
 const Narr = {
   async say(text, token) {
-    Bubble.set(text); Mascot.speaking(true);
+    Bubble.set(text);
     try {
       await wait(70);
       for (const ch of splitChunks(text)) {
         if (token !== Run.token) return false;
         Bubble.reveal(ch.end, 17 * Settings.rate);
+        Mascot.tilt(ch.text.indexOf('?') >= 0); Mascot.speaking(true);
         let done = false, tries = 0;
         while (!done) {
           if (token !== Run.token) return false;
           const v = (Settings.voice && Voice.supported) ? Voice.pick() : null;
           const useDefault = !v && Settings.voice && Voice.supported && !window.__voixDefautKO; // iOS : voix par defaut si aucune voix fr listee
           if (!v && !useDefault) { await wait(readTime(ch.text, Settings.rate)); break; }
-          const res = await speakOne(ch.text, v, Settings.rate, e => { if (typeof e.charIndex === 'number' && e.name !== 'sentence') Bubble.bump(ch.start + e.charIndex + (e.charLength || 0)); });
+          const res = await speakOne(ch.text, v, Settings.rate, e => { if (typeof e.charIndex === 'number' && e.name !== 'sentence') Bubble.bump(ch.start + e.charIndex + (e.charLength || 0)); Mascot.boundary(ch.text, e.charIndex); });
           if (token !== Run.token) return false;
           if (res.ok) done = true;
           else if (res.reason === 'not-allowed') return 'blocked';
@@ -1541,10 +1555,11 @@ const Narr = {
             if (tries > 4) { await wait(readTime(ch.text, Settings.rate)); done = true; }
           }
         }
+        Mascot.speaking(false);
         Bubble.snap(ch.end);
       }
       return true;
-    } finally { if (token === Run.token) Mascot.speaking(false); }
+    } finally { if (token === Run.token) { Mascot.speaking(false); Mascot.tilt(false); } }
   }
 };
 function ctxFor(token) {
@@ -1978,11 +1993,11 @@ const Intro = {
     if (!this.active) return; this.active = false;
     const w = $id('warn'); w.classList.add('out'); setTimeout(() => w.remove(), 1000);
     await wait(REDUCED ? 0 : 800);
-    const off = { top: 'translateY(-100vh)', bottom: 'translateY(100vh)', left: 'translateX(-100vw)', right: 'translateX(100vw)' };
+    const off = { top: 'translateY(-60px)', bottom: 'translateY(60px)', left: 'translateX(-80px)', right: 'translateX(80px)' };
     for (const [el, f] of this.els()) {
       el.style.visibility = '';
-      if (!REDUCED && el.animate) el.animate([{ transform: off[f], opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1000, easing: 'cubic-bezier(.2,.85,.25,1.05)' });
-      await wait(REDUCED ? 0 : 380);
+      if (!REDUCED && el.animate) el.animate([{ transform: off[f], opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1200, easing: 'cubic-bezier(.25,.8,.3,1)' });
+      await wait(REDUCED ? 0 : 480);
     }
     await wait(REDUCED ? 0 : 1200);
     Run.auto = true; $id('autoChk').checked = true; Run.paused = false; runSlide(0, 0);
