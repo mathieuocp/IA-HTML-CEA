@@ -42,6 +42,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.72** : diapo 1, introduction retravaillée (enchaînement, concision, vocabulaire « documents explicatifs animés »); texte à l'écran harmonisé.
 - **v1.71** : diapo 1, nouvelle présentation des pages HTML (expliquer autrement, démontrer, s'exercer avec rétroaction; créer ses propres documents et activités).
 - **v1.70** : écran d'avertissement : proportions inversées (« AVERTISSEMENT » en grand, phrase plus petite).
 - **v1.69** : écran d'avertissement : « Mise en garde : » retiré, phrase nettement plus grande.

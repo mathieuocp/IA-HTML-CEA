@@ -4,12 +4,12 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 1. Bienvenue
 
-- **Pixel** : Bonjour à tous et à toutes, et bienvenue! La présentation d'aujourd'hui s'intitule « L'IA et les pages HTML : des alliées pour différencier ». Différencier renvoie ici à la différenciation pédagogique : adapter nos interventions aux besoins, au rythme et aux capacités de chaque élève, afin que chacun puisse progresser.
-- **Pixel** : Je m'appelle Pixel et je vous accompagnerai tout au long de la présentation. Ma voix de synthèse manque un peu d'émotion, mais l'important, c'est le contenu que nous allons explorer ensemble.
-- **Pixel** : Grâce à l'intelligence artificielle, nous pouvons maintenant créer des pages web animées, que l'on appelle aussi des pages HTML. Elles permettent d'expliquer une notion autrement, par d'autres moyens que le texte : démontrer une démarche étape par étape, ou permettre à l'élève de s'exercer et d'obtenir une rétroaction immédiate sur ses réponses. Comme vous le découvrirez au fil de cette présentation, vous pourrez créer vos propres documents explicatifs animés et activités interactives.
-- **Pixel** : La présentation dure une quinzaine de minutes, et la vitesse de la narration se règle sous ma bulle. Ensuite, Mathieu répondra à vos questions et vous guidera dans la mise en application.
-- **Pixel** : Avant de commencer, une réflexion : pensez à une notion difficile pour l'un de vos élèves. Qu'est-ce qui l'aiderait à la comprendre? Une image, une animation, un jeu-questionnaire, une manipulation?
-- **Pixel** : Gardez cette idée en tête : ce sera peut-être votre première création. Et rassurez-vous, nul besoin de savoir programmer. Vous apportez votre expertise; l'IA s'occupe du code.
+- **Pixel** : Bonjour à toutes et à tous, et bienvenue! La présentation d'aujourd'hui s'intitule « L'IA et les pages HTML : des alliées pour différencier ». Différencier, c'est adapter nos interventions aux besoins, au rythme et aux capacités de chaque élève, afin que chacun puisse progresser.
+- **Pixel** : Je m'appelle Pixel, et je vous accompagnerai tout au long de la présentation. Ma voix de synthèse manque un peu d'émotion, mais l'essentiel est ailleurs : dans les idées que nous allons explorer ensemble.
+- **Pixel** : Grâce à l'intelligence artificielle, nous pouvons maintenant créer des pages web animées, aussi appelées pages HTML. Avec elles, on peut expliquer une notion autrement : démontrer une démarche étape par étape, ou faire pratiquer l'élève en lui indiquant aussitôt s'il a bien répondu. Au fil de cette présentation, vous verrez comment créer vos propres documents explicatifs animés et activités interactives.
+- **Pixel** : La présentation dure une quinzaine de minutes, et la vitesse de la narration se règle sous ma bulle. Mathieu répondra ensuite à vos questions et vous guidera dans la mise en application.
+- **Pixel** : Avant de commencer, pensez à une notion difficile pour l'un de vos élèves. Qu'est-ce qui l'aiderait à la comprendre : une image, une animation, un jeu-questionnaire, une manipulation?
+- **Pixel** : Gardez cette idée en tête : ce sera peut-être votre première création. Et rassurez-vous, nul besoin de savoir programmer : vous apportez votre expertise pédagogique, et l'IA s'occupe du code.
 
 ## 2. Une classe, plusieurs parcours
 
