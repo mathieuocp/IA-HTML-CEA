@@ -557,7 +557,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.14</span>
+      <span class="pill ver" title="Version de la présentation">v1.15</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -584,7 +584,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
       </div>
     </div>
     <h1 class="hero-title" id="heroTitle">L'IA et une page HTML :<br><span>un allié pour différencier</span></h1>
-    <p class="hero-sub">Une possibilité offerte par l'IA : créer des activités interactives, avec rétroaction, manipulations et indications adaptées au besoin de chaque élève, pour l'aider à s'approprier les notions qui lui donnent le plus de difficulté.</p>
+    <p class="hero-sub">Une possibilité offerte par l'IA : créer des documents explicatifs animés et des activités interactives, adaptés au besoin de chaque élève, pour l'aider à s'approprier les notions qui lui donnent le plus de difficulté.</p>
     <div class="think rv" id="think1" style="max-width:38rem;font-size:.88rem">🤔 Avant de débuter : pensez à une notion difficile pour l'un de vos élèves. Qu'est-ce qui l'aiderait à comprendre? Une image, une animation, un jeu-questionnaire, une manipulation?</div>
     <div class="orbit" aria-hidden="true">
       <div class="file">📄 activite.html</div>
@@ -623,7 +623,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
       <span class="subject rv">🔬 Sciences</span>
       <span class="subject rv">🧰 Cours optionnels</span>
     </div>
-    <div class="key-msg rv" id="msg2">Vous ne pouvez pas être partout à la fois… et c'est normal. <b>Une activité interactive en HTML est un outil de plus pour soutenir chaque élève.</b></div>
+    <div class="key-msg rv" id="msg2">Vous ne pouvez pas être partout à la fois… et c'est normal. <b>Un document animé ou une activité interactive en HTML : un outil de plus pour soutenir chaque élève.</b></div>
   </div>
 </section>
 
@@ -632,7 +632,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
   <div class="slide-header">
     <span class="kicker">Démystifier</span>
     <h2 class="slide-title">Une page HTML, c'est quoi?</h2>
-    <p class="slide-lead">Un fichier, comme un PDF ou un document Word. La différence : l'élève a devant lui une activité interactive, conçue spécifiquement pour lui.</p>
+    <p class="slide-lead">Un fichier, comme un PDF ou un document Word. La différence : l'élève a devant lui une explication animée ou une activité interactive, conçue spécifiquement pour lui.</p>
   </div>
   <div class="slide-body">
     <div class="compare">
@@ -681,7 +681,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
       <div class="role you rv" id="roleYou"><span class="emo">👩‍🏫</span><div><b>Vous</b>Votre connaissance des élèves et de votre matière.</div></div>
       <div class="role ai rv" id="roleAi"><span class="emo">🤖</span><div><b>L'IA</b>Le code de la page, ajusté par simple conversation.</div></div>
     </div>
-    <div class="adapt rv" id="adapt4"><b>🎯 Vous pouvez même préciser à qui s'adresse l'activité :</b><span>🧩 un élève avec une difficulté d'apprentissage précise</span><span>🌍 un élève qui vient d'un autre pays (adaptations culturelles et linguistiques)</span><span>📶 un niveau soutien, régulier ou défi</span></div>
+    <div class="adapt rv" id="adapt4"><b>🎯 Vous pouvez même préciser à qui s'adresse votre création :</b><span>🧩 un élève avec une difficulté d'apprentissage précise</span><span>🌍 un élève qui vient d'un autre pays (adaptations culturelles et linguistiques)</span><span>📶 un niveau soutien, régulier ou défi</span></div>
   </div>
 </section>
 
@@ -693,6 +693,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
   </div>
   <div class="slide-body">
     <div class="forces" id="forces">
+      <div class="force rv" style="grid-column:1/-1"><span class="emo">📘</span><div><h3>Explications animées</h3><p>Une notion présentée autrement, une démarche démontrée étape par étape, que l'élève peut revoir à son rythme.</p></div></div>
       <div class="force rv"><span class="emo">✅</span><div><h3>Rétroaction immédiate</h3><p>L'élève sait tout de suite s'il est sur la bonne voie.</p></div></div>
       <div class="force star rv"><span class="emo">💡</span><div><h3>Indications au bon moment</h3><p>Des indications préparées à l'avance, accessibles selon le besoin de l'élève, au moment où il est rendu.</p></div></div>
       <div class="force rv"><span class="emo">🖐️</span><div><h3>Manipulations</h3><p>L'élève déplace, ajuste, observe et découvre par lui-même.</p></div></div>
@@ -1208,35 +1209,36 @@ const CONTENU = {
     [ // 1
       "Bonjour à toutes et à tous, et bienvenue! Aujourd'hui, j'animerai cette présentation : « L'IA et une page HTML : un allié pour différencier ».",
       "Permettez-moi de me présenter : je m'appelle Pixel, et c'est moi qui vous accompagnerai tout au long de la présentation. Je suis une voix de synthèse : performante, mais sans les émotions ni l'intonation des voix plus évoluées. Ma voix peut sembler un peu étrange, mais l'important, c'est le concept. Et dans le futur, les voix comme la mienne auront certainement plus d'intonation.",
-      "Aujourd'hui, nous allons découvrir l'une des possibilités que l'intelligence artificielle met à notre disposition : créer des activités interactives, sous forme de page web, pour aider nos élèves à s'approprier les notions avec lesquelles ils ont habituellement de la difficulté.",
-      "La présentation n'est pas très longue : environ quinze minutes. Nous prendrons vos questions à la fin. Ensuite, vous aurez du temps pour expérimenter et créer votre propre activité, à votre rythme.",
+      "Aujourd'hui, grâce aux nouvelles possibilités que nous offre l'intelligence artificielle, nous pouvons créer des pages web animées. Des documents explicatifs, pour présenter une notion autrement ou démontrer une démarche, étape par étape. Et des activités interactives, pour que l'élève s'exerce et reçoive une rétroaction. Le but : aider nos élèves à s'approprier les notions avec lesquelles ils ont habituellement de la difficulté.",
+      "La présentation n'est pas très longue : environ quinze minutes. Nous prendrons vos questions à la fin. Ensuite, vous aurez du temps pour expérimenter et créer votre propre document animé ou votre propre activité, à votre rythme.",
       "Avant de débuter, je vous invite à réfléchir. Pensez à une notion difficile pour l'un de vos élèves. Qu'est-ce qui pourrait l'aider à la comprendre? Une image, une animation, un jeu-questionnaire, une manipulation?",
-      "Gardez cette idée en tête tout au long de la présentation : c'est peut-être votre première activité. Et rassurez-vous, pas besoin de savoir programmer. Vous apportez votre expertise, et l'IA s'occupe du code."
+      "Gardez cette idée en tête tout au long de la présentation : c'est peut-être votre première création. Et rassurez-vous, pas besoin de savoir programmer. Vous apportez votre expertise, et l'IA s'occupe du code."
     ],
     [ // 2
       "Au Centre d'éducation des adultes, chaque élève avance à son propre rythme, souvent dans un cours différent de celui de son voisin.",
       "Que vous enseigniez les mathématiques, le français, l'anglais, les sciences ou un cours optionnel, la réalité est la même : plusieurs élèves ont besoin de vous au même moment.",
-      "Vous ne pouvez pas être partout à la fois, et c'est tout à fait normal. C'est justement là qu'une activité interactive en HTML devient un outil de plus pour soutenir chaque élève."
+      "Vous ne pouvez pas être partout à la fois, et c'est tout à fait normal. C'est justement là qu'un document explicatif animé ou une activité interactive en HTML devient un outil de plus pour soutenir chaque élève."
     ],
     [ // 3
       "Une page HTML, c'est un fichier, comme un PDF ou un document Word. Il s'ouvre simplement dans un navigateur web : Edge, Chrome, Firefox ou Safari.",
       "La différence est importante. Dans un cahier d'exercices ou sur une feuille, le texte est fixe : il n'y a aucune interaction, et si l'élève bloque, il attend. Nous passons d'une époque où les pages affichaient de l'information statique à une époque où elles peuvent être animées et interactives.",
-      "Grâce à une page HTML, l'élève a devant lui une activité interactive, conçue spécifiquement pour lui. Il essaie, et la rétroaction que vous avez prévue s'affiche aussitôt.",
-      "Et surtout, c'est un format ouvert, non propriétaire : n'importe quel ordinateur muni d'un navigateur web peut afficher la page et permettre à l'élève de faire l'activité. Rien à installer, et le fichier s'enregistre dans OneDrive et s'envoie par Teams, comme n'importe quel document. C'est d'ailleurs une des raisons pour lesquelles nous nous dirigeons vers ce format pour créer des supports dynamiques qui aident nos élèves à comprendre.",
-      "D'ailleurs, la présentation que vous regardez en ce moment est elle-même une page HTML. Elle a été créée avec l'IA pour vous montrer les possibilités de ce format : l'animation, la narration et les activités interactives."
+      "Grâce à une page HTML, l'élève a devant lui une explication animée ou une activité interactive, conçue spécifiquement pour lui. Il observe une démarche, étape par étape. Il essaie, et la rétroaction que vous avez prévue s'affiche aussitôt.",
+      "Et surtout, c'est un format ouvert, non propriétaire : n'importe quel ordinateur muni d'un navigateur web peut afficher la page, que l'élève consulte une explication ou fasse une activité. Rien à installer, et le fichier s'enregistre dans OneDrive et s'envoie par Teams, comme n'importe quel document. C'est d'ailleurs une des raisons pour lesquelles nous nous dirigeons vers ce format pour créer des supports dynamiques qui aident nos élèves à comprendre.",
+      "D'ailleurs, la présentation que vous regardez en ce moment est elle-même une page HTML. Elle a été créée avec l'IA pour vous montrer les possibilités de ce format : l'animation, la narration, les explications étape par étape et les activités interactives."
     ],
     [ // 4
-      "Le HTML existe depuis des décennies. Pourtant, on l'utilisait très peu pour créer des activités, parce qu'il fallait des compétences particulières en programmation. Ce n'était pas notre métier.",
+      "Le HTML existe depuis des décennies. Pourtant, on l'utilisait très peu pour créer des documents animés ou des activités, parce qu'il fallait des compétences particulières en programmation. Ce n'était pas notre métier.",
       "Aujourd'hui, l'IA sait coder en HTML. Vous décrivez votre demande en français, comme à un collègue : la notion à l'étude, l'objectif, le besoin de l'élève, la différenciation, le format souhaité, la consigne et le mode d'emploi. Et demandez à l'IA de vous poser des questions : elle comprendra mieux votre besoin.",
       "En quelques secondes, l'IA produit la page. Vous la testez, puis vous demandez des ajustements, toujours en conversation.",
       "Et vous gardez le rôle le plus important : c'est vous qui connaissez vos élèves et votre matière.",
-      "Vous pouvez même préciser, dès votre demande, à qui s'adresse l'activité : un élève qui a une difficulté particulière dans son apprentissage, ou un élève qui vient d'un autre pays, pour faire des adaptations culturelles ou linguistiques."
+      "Vous pouvez même préciser, dès votre demande, à qui s'adresse le document ou l'activité : un élève qui a une difficulté particulière dans son apprentissage, ou un élève qui vient d'un autre pays, pour faire des adaptations culturelles ou linguistiques."
     ],
     [ // 5
-      "Concrètement, grâce à une activité interactive en HTML, vos élèves profitent de quatre choses. D'abord, une rétroaction immédiate : l'élève sait tout de suite s'il est sur la bonne voie.",
-      "Ensuite, et c'est le cœur de l'idée : des indications préparées à l'avance sont accessibles selon le besoin de l'élève, au moment où il est rendu.",
+      "Concrètement, une page HTML peut prendre deux formes. D'abord, un document explicatif animé, pour présenter une notion autrement ou démontrer une démarche, étape par étape. L'élève peut le revoir autant de fois qu'il le souhaite.",
+      "Ensuite, une activité interactive, pour s'exercer. La rétroaction est immédiate : l'élève sait tout de suite s'il est sur la bonne voie.",
+      "Et c'est le cœur de l'idée : des indications préparées à l'avance sont accessibles selon le besoin de l'élève, au moment où il est rendu.",
       "L'élève peut aussi manipuler : déplacer, ajuster, observer.",
-      "Enfin, l'activité peut comprendre des parcours différenciés, pour que chacun avance à sa mesure.",
+      "Enfin, la page peut comprendre des parcours différenciés, pour que chacun avance à sa mesure.",
       "Des indications au bon moment, c'est une manière efficace de favoriser l'apprentissage. Voyons quelques exemples."
     ],
     [ // 6
@@ -1257,7 +1259,7 @@ const CONTENU = {
       "Au parcours défi, un verbe irrégulier, sans aide visible. Chaque élève avance à sa mesure, et personne n'est laissé de côté."
     ],
     [ // 9 Imager · Français
-      "Voyons maintenant comment l'IA peut aider à imager la matière. D'abord en français, avec une notion qui donne du fil à retordre à bien des élèves : l'accord du participe passé avec l'auxiliaire avoir.",
+      "Passons maintenant aux documents explicatifs animés, pour imager la matière. D'abord en français, avec une notion qui donne du fil à retordre à bien des élèves : l'accord du participe passé avec l'auxiliaire avoir.",
       "Un truc simple aide à retenir la règle : avoir regarde en arrière. Quand le complément direct est placé après le verbe, avoir ne voit rien derrière lui, et le participe reste invariable.",
       "Mais quand le complément direct passe devant, avoir le voit, et le participe s'accorde avec lui. L'élève voit le mot se déplacer, la flèche apparaître et la terminaison s'ajouter.",
       "Ensuite, l'élève met le truc en pratique avec une nouvelle phrase. Une image et un truc simple valent souvent mieux qu'une longue explication."
@@ -1298,7 +1300,7 @@ const CONTENU = {
       "Sur la page de création de compte, choisissez l'usage personnel, puis inscrivez votre prénom, votre nom, votre date de naissance et votre genre.",
       "Choisissez ensuite une adresse Gmail personnelle, jamais votre adresse scolaire, puis créez un mot de passe long et unique.",
       "Ajoutez un numéro de téléphone pour sécuriser et récupérer votre compte, puis acceptez les conditions d'utilisation.",
-      "C'est tout! Sur Claude, ChatGPT ou Gemini, cliquez sur « Continuer avec Google », puis choisissez votre compte. Vous êtes prêts à créer vos premières activités."
+      "C'est tout! Sur Claude, ChatGPT ou Gemini, cliquez sur « Continuer avec Google », puis choisissez votre compte. Vous êtes prêts à créer vos premiers documents animés et vos premières activités."
     ],
     [ // 16
       "Pour commencer, quatre petits pas : décrivez à l'IA la notion, le besoin et le profil de votre élève, enregistrez le fichier en point HTML, testez-le et ajustez-le, puis enregistrez-le dans OneDrive et partagez-le par Teams.",
@@ -1319,7 +1321,7 @@ Crée une page web autonome en un seul fichier HTML (HTML, CSS et JavaScript int
 - Objectif : à la fin de l'activité, l'élève sera capable de [objectif].
 - Besoin : cette notion est difficile pour mon élève parce que [difficulté observée].
 - Différenciation : [profil de l'élève : difficulté d'apprentissage précise, élève issu de l'immigration, adaptations culturelles ou linguistiques, etc.]. Propose aussi trois parcours : soutien, régulier et défi.
-- Format de sortie : [image animée, manipulation, jeu-questionnaire, démonstration étape par étape, etc.].
+- Format de sortie : [document explicatif animé, démonstration étape par étape, manipulation, activité interactive, jeu-questionnaire, etc.].
 - Consigne de l'activité : [ce que l'élève doit faire, en une ou deux phrases].
 - Mode d'emploi : en haut de la page, explique en phrases courtes pourquoi l'élève fait cette activité et comment la réaliser.
 - Rétroaction : immédiate et bienveillante à chaque réponse. Indications progressives, une à la fois, seulement si l'élève les demande.
@@ -2024,6 +2026,7 @@ const BEATS = [
     { pose: 'point', act: async () => { lit($$('#forces .force')[1]); } },
     { pose: 'point', act: async () => { lit($$('#forces .force')[2]); } },
     { pose: 'point', act: async () => { lit($$('#forces .force')[3]); } },
+    { pose: 'point', act: async () => { lit($$('#forces .force')[4]); } },
     { pose: 'celebrate', act: async () => { lit($id('msg5')); } }
   ],
   /* 6 */ [
