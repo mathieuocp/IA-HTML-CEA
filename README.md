@@ -33,6 +33,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.9** : encadré « Pourquoi? / Comment? » dans chaque activité, explications de l'anglais reformulées, demande à l'IA enrichie (notion, objectif, besoin, différenciation, format, consigne, mode d'emploi, questions de l'IA).
 - **v1.8** : Pixel n'est plus caché. La voix commence seule, puis Pixel entre par la droite en marchant, salue et se place au-dessus de la bulle.
 - **v1.7** : entrée timide de Pixel, caché derrière la bulle de texte avant de se présenter.
 - **v1.6** : page 3, contraste entre le texte fixe d'un cahier ou d'une feuille et une page animée et interactive.
