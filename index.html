@@ -479,7 +479,8 @@ svg.cycle{width:100%;height:16rem;display:block}
 #puce .m-eyes{transform-origin:50px 44px}
 #puce .m-mouth{transform-origin:50px 59px}
 #puce .m-head{transform-origin:50px 78px}
-.pbubble{position:relative;background:#fff;border:2.5px solid var(--amber-line);border-radius:1rem;padding:.45rem .75rem .55rem;max-width:25rem;font-size:.9rem;line-height:1.45;color:var(--ink);box-shadow:0 10px 26px rgba(6,46,82,.16);margin-bottom:1.8rem}
+.pbubble{position:relative;background:#fff;border:2.5px solid var(--amber-line);border-radius:1rem;padding:.45rem .75rem .55rem;max-width:25rem;font-size:.9rem;line-height:1.45;color:var(--ink);box-shadow:0 10px 26px rgba(6,46,82,.16);margin-bottom:1.8rem;opacity:0;transform:scale(.6) translateY(.6rem);transform-origin:0 100%;transition:opacity .3s,transform .4s cubic-bezier(.3,1.4,.5,1)}
+.puce-wrap.talk .pbubble{opacity:1;transform:none}
 .pbubble::before{content:"";position:absolute;left:-.6rem;bottom:1rem;width:1rem;height:1rem;background:#fff;border-left:2.5px solid var(--amber-line);border-bottom:2.5px solid var(--amber-line);transform:rotate(45deg)}
 .pbubble .hid{visibility:hidden}
 .pbubble .who{font-size:.6rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink);margin-bottom:.1rem}
@@ -636,7 +637,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.51</span>
+      <span class="pill ver" title="Version de la présentation">v1.52</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -1849,6 +1850,7 @@ const Narr = {
     const tag = /^Puce\s*:\s*/.exec(text);
     if (tag) { who = Puce; B = PBubble; text = text.slice(tag[0].length); await Puce.popIn(); }
     B.set(text);
+    if (who === Puce) await Puce.bubbleIn();
     try {
       await wait(70);
       for (const ch of splitChunks(text)) {
@@ -1908,7 +1910,7 @@ const Narr = {
         if (!await ctxFor(token).sleep(320)) return false;
       }
       return true;
-    } finally { if (token === Run.token) { who.speaking(false); who.tilt(false); } if (who === Puce) Puce.popOut(2600); }
+    } finally { if (token === Run.token) { who.speaking(false); who.tilt(false); } if (who === Puce) { Puce.bubbleOut(); Puce.popOut(REDUCED ? 0 : 900); } }
   }
 };
 function ctxFor(token) {
@@ -2540,17 +2542,29 @@ const PAUSES = {
 
 /* ---------- Puce : co-animatrice (compléments d'explication) ---------- */
 const Puce = {
-  el: null, talk: false, mt: 0, side: 1, pauseUntil: 0, st: 'off', hideT: 0,
+  el: null, talk: false, mt: 0, side: 1, pauseUntil: 0, st: 'off', hideT: 0, clearT: 0,
   speaking: Mascot.speaking, boundary: Mascot.boundary, tilt: Mascot.tilt, mouthLoop: Mascot.mouthLoop, pose: Mascot.pose,
+  // Séquence : Puce surgit, la bulle s'ouvre, Puce parle, la bulle se ferme, puis Puce se cache.
   async popIn() {
-    clearTimeout(this.hideT);
+    clearTimeout(this.hideT); clearTimeout(this.clearT);
     if (this.st === 'on') return;
     this.st = 'on'; $id('puceWrap').classList.add('on');
     await wait(REDUCED ? 0 : 650);
   },
+  async bubbleIn() {
+    const w = $id('puceWrap');
+    if (w.classList.contains('talk')) return;
+    w.classList.add('talk');
+    await wait(REDUCED ? 0 : 350);
+  },
+  bubbleOut() { $id('puceWrap').classList.remove('talk'); },
   popOut(delay) {
     clearTimeout(this.hideT);
-    this.hideT = setTimeout(() => { this.st = 'off'; $id('puceWrap').classList.remove('on'); this.speaking(false); }, delay || 0);
+    this.hideT = setTimeout(() => {
+      this.st = 'off'; $id('puceWrap').classList.remove('on', 'talk'); this.speaking(false);
+      // Le texte est effacé une fois Puce cachée : à son retour, la bulle s'ouvre sur le nouveau texte.
+      clearTimeout(this.clearT); this.clearT = setTimeout(() => { PBubble.vis.textContent = ''; PBubble.hid.textContent = ''; }, 800);
+    }, delay || 0);
   }
 };
 const PBubble = Object.assign(Object.create(Bubble), { vis: $id('pBubVis'), hid: $id('pBubHid'), box: $id('puceBubble'), full: '', shown: 0, target: 0, raf: 0 });
