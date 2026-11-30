@@ -495,10 +495,10 @@ svg.cycle{width:100%;height:16rem;display:block}
    ========================================================================== */
 .warn{position:fixed;inset:0;z-index:200;background:#000;color:#EDEDED;display:flex;align-items:center;justify-content:center;padding:2rem;transition:opacity .9s}
 .warn.out{opacity:0;pointer-events:none}
-.warn-box{max-width:40rem;text-align:center;display:flex;flex-direction:column;gap:1.1rem;animation:warnIn 2.2s ease both}
+.warn-box{max-width:62rem;text-align:center;display:flex;flex-direction:column;gap:1.1rem;animation:warnIn 2.2s ease both}
 @keyframes warnIn{from{opacity:0}to{opacity:1}}
-.warn-tag{align-self:center;font-size:.85rem;font-weight:800;letter-spacing:.35em;text-transform:uppercase;border:2px solid #EDEDED;padding:.35rem 1rem}
-.warn-box p{font-size:1.35rem;line-height:1.5;font-family:Georgia,"Times New Roman",serif}
+.warn-tag{align-self:center;font-size:1.05rem;font-weight:800;letter-spacing:.35em;text-transform:uppercase;border:2px solid #EDEDED;padding:.35rem 1rem}
+.warn-box p{font-size:2.6rem;line-height:1.5;font-family:Georgia,"Times New Roman",serif}
 .warn-box p.small{font-size:.95rem;color:#A3A3A3;font-style:italic}
 .warn-go{position:absolute;right:1.6rem;bottom:1.3rem;background:transparent;color:#EDEDED;border:1.5px solid #6B6B6B;border-radius:999px;padding:.45rem 1.1rem;font-size:.85rem;font-weight:700;letter-spacing:.05em;cursor:pointer;opacity:0;animation:warnIn 1s 2.2s ease forwards;transition:border-color .3s,background .3s}
 .warn-go:hover,.warn-go:focus-visible{border-color:#EDEDED;background:rgba(255,255,255,.08)}
@@ -688,7 +688,7 @@ svg.cycle{width:100%;height:16rem;display:block}
 <div class="warn" id="warn" role="dialog" aria-modal="true" aria-labelledby="warnTitle">
   <div class="warn-box">
     <div class="warn-tag" id="warnTitle">Avertissement</div>
-    <p>Mise en garde : cette présentation pourrait vous donner une folle envie de créer des activités pédagogiques différenciées pour chacun de vos élèves.</p>
+    <p>Cette présentation pourrait vous donner une folle envie de créer des activités pédagogiques différenciées pour chacun de vos élèves.</p>
   </div>
   <button class="warn-go" id="warnGo" type="button">Continuer ▶</button>
 </div>
@@ -704,7 +704,7 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.68</span>
+      <span class="pill ver" title="Version de la présentation">v1.69</span>
       <span class="pill" id="slideCounter">1 / 12</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>

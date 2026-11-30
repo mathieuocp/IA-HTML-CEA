@@ -42,6 +42,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.69** : écran d'avertissement : « Mise en garde : » retiré, phrase nettement plus grande.
 - **v1.68** : galerie d'activités sur la dernière diapositive (elle reste affichée après le départ de Pixel); Puce entre seule, invite à choisir une activité et attend; à l'ouverture d'une activité, Puce la présente (voix et curseur), puis l'activité devient utilisable (boutons « Passer l'explication » et « Réentendre l'explication »); à la fermeture, Puce invite à en choisir une autre.
 - **v1.66** : Puce reste en scène pendant toutes ses répliques consécutives (elle ne sort qu'après la dernière); « à sa mesure » remplacé par « progresse selon ses besoins » (diapos 5 et 7).
 - **v1.65** : diapo 11 scindée (11 « Créer, tester, améliorer », 12 « Partager, puis vous lancer », plus aérée); diapo 3, la narration précise que l'élève télécharge le fichier; diapo 9, la galerie s'explore après la présentation; compteur initial corrigé (1 / 12).
