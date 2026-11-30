@@ -42,6 +42,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.48** : « page web » et « page HTML » présentées comme synonymes (diapo 3); diapo 1 emploie « pages HTML ».
 - **v1.47** : diapo 1, présentation de Pixel : « performante, certes, mais… ».
 - **v1.46** : diapo 2, ajout de l'intégration sociale.
 - **v1.45** : révision de fond : termes définis avant leur emploi, enchaînements logiques, phrases complètes, redites retirées, registre soutenu.
