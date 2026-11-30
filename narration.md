@@ -83,6 +83,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 - **Pixel** : Une question revient souvent : quelle IA utiliser? Le centre de services scolaire encourage l'utilisation de Copilot, avec le compte scolaire.
 - **Pixel** : Les autres IA, comme Claude, ChatGPT ou Gemini, ne sont pas interdites. Utilisez-les avec un compte personnel, jamais avec votre adresse courriel scolaire. Pas encore de compte personnel? Un guide optionnel est offert : cliquez sur le bouton au bas de la diapositive.
+- **Puce** : Pour éviter les sites frauduleux qui imitent ces outils, repérez le logo officiel et l'adresse exacte du site, affichés sous chaque nom.
 - **Pixel** : Une règle essentielle : n'y versez jamais de documents confidentiels ni de renseignements permettant d'identifier un élève. Aucun examen, aucune note. Respectez aussi en tout temps les droits d'auteur : pas de manuels, de cahiers d'exercices ni d'images protégés sans autorisation.
 - **Puce** : Un exemple concret : plutôt que de copier les exercices d'un cahier publié, demandez à l'IA de créer des exercices originaux sur la même notion, adaptés à vos élèves.
 - **Pixel** : Autre avantage de ce format ouvert : toutes les IA peuvent modifier le même fichier. Si vous atteignez la limite d'utilisation gratuite d'une IA, poursuivez simplement le travail dans une autre.

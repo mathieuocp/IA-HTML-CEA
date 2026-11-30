@@ -42,6 +42,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.74** : diapo 10, logos officiels de Copilot, Claude, ChatGPT et Gemini, avec l'adresse exacte de chaque site; nouvelle réplique de Puce : repérer le logo et l'adresse pour éviter les sites frauduleux.
 - **v1.73** : logos officiels du CÉA (barre du haut, page titre) et du centre de services scolaire (page titre), intégrés au fichier.
 - **v1.72** : diapo 1, introduction retravaillée (enchaînement, concision, vocabulaire « documents explicatifs animés »); texte à l'écran harmonisé.
 - **v1.71** : diapo 1, nouvelle présentation des pages HTML (expliquer autrement, démontrer, s'exercer avec rétroaction; créer ses propres documents et activités).
