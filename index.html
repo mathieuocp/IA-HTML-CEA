@@ -351,7 +351,45 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
 .think{background:var(--amber-bg);border:2px solid var(--amber-line);border-radius:var(--radius-md);padding:.6rem 1rem;color:var(--amber-ink);font-weight:700;text-align:center;font-size:.95rem}
 
 /* ==========================================================================
-   DIAPO 14 : POUR COMMENCER
+   DIAPOS 13-14 : QUELLE IA? ET GUIDE DE COMPTE
+   ========================================================================== */
+.ai-row{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;padding-top:2.6rem}
+.ai-card{display:flex;flex-direction:column;align-items:center;gap:.2rem;background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-md);padding:.65rem .5rem;text-align:center;transition:border-color .4s,background .4s}
+.ai-card .ini{width:2.3rem;height:2.3rem;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.85rem}
+.ai-card b{color:var(--head);font-size:.95rem}
+.ai-card small{font-size:.7rem;color:var(--muted)}
+.ai-card em{font-style:normal;font-size:.62rem;font-weight:800;background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-line);border-radius:999px;padding:.05rem .45rem}
+.ai-card.here{border-color:var(--teal);background:var(--teal-soft)}
+.ai-file{position:absolute;top:.2rem;left:12%;transform:translateX(-50%);background:var(--dark);color:#fff;font-family:var(--font-mono);font-weight:700;font-size:.75rem;padding:.3rem .65rem;border-radius:.5rem;border:2px solid var(--teal);white-space:nowrap;transition:left .9s cubic-bezier(.3,1.3,.5,1);box-shadow:var(--shadow-card)}
+.hop{display:flex;gap:.6rem;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.85rem;color:var(--head);font-weight:600;border-radius:var(--radius-sm);padding:.2rem}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.rule{border-radius:var(--radius-md);padding:.55rem .9rem}
+.rule h3{font-size:.95rem;margin-bottom:.25rem}
+.rule ul{list-style:none;display:flex;flex-direction:column;gap:.18rem;font-size:.82rem;font-weight:600}
+.rule.ok{background:var(--ok-bg);border:2px solid var(--ok);color:#14532D}
+.rule.no{background:var(--err-bg);border:2px solid var(--err);color:var(--amber-ink)}
+.gdots{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center}
+.gdots button{width:1.75rem;height:1.75rem;border-radius:50%;border:2px solid var(--border);background:var(--surface);font-weight:800;font-size:.75rem;color:var(--head);cursor:pointer;transition:background .3s,box-shadow .3s}
+.gdots button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.gdots button.cur{box-shadow:0 0 0 3px var(--amber-line)}
+.mock{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;box-shadow:var(--shadow-card)}
+.mock-bar{background:var(--bg);border-bottom:1px solid var(--border);padding:.3rem .5rem;display:flex;gap:.3rem;align-items:center;font-size:.68rem;color:var(--muted)}
+.mock-bar span:last-child{font-family:var(--font-mono);margin-left:.4rem}
+.mock-body{padding:.8rem 1rem;min-height:13rem;display:flex;flex-direction:column;gap:.55rem;max-width:23rem;margin:0 auto}
+.mock-body h4{font-size:1rem;color:var(--head);text-align:center}
+.mock-body p{font-size:.72rem;color:var(--muted);text-align:center}
+.mf{border:1.5px solid var(--border);border-radius:.4rem;padding:.4rem .6rem;font-size:.78rem;color:var(--ink);background:#fff;position:relative;margin-top:.2rem}
+.mf label{position:absolute;top:-.6rem;left:.5rem;background:#fff;padding:0 .25rem;font-size:.6rem;color:var(--teal-text);font-weight:700}
+.mf.hl,.mopt.hl,.msso.hl{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,123,147,.18)}
+.mrow{display:flex;gap:.5rem}.mrow .mf{flex:1}
+.mbtn{align-self:flex-end;background:var(--blue);color:#fff;border-radius:999px;padding:.3rem .9rem;font-size:.75rem;font-weight:700}
+.mopt{border:1.5px solid var(--border);border-radius:.4rem;padding:.4rem .6rem;font-size:.78rem;color:var(--head)}
+.mopt.hl{background:var(--teal-soft);font-weight:800}
+.msso{display:flex;align-items:center;justify-content:center;gap:.5rem;border:1.5px solid var(--border);border-radius:.5rem;padding:.45rem;font-size:.82rem;font-weight:700;color:var(--head)}
+.mock-note{font-size:.68rem;color:var(--muted);text-align:center}
+
+/* ==========================================================================
+   DIAPO 16 : POUR COMMENCER
    ========================================================================== */
 .start{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem}
 .steps4{display:flex;flex-direction:column;gap:.5rem}
@@ -421,6 +459,8 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
   .arrow-big{transform:rotate(90deg);text-align:center}
   .ideas{grid-template-columns:1fr 1fr}
   .naldom{grid-template-columns:repeat(3,1fr)}
+  .ai-row{grid-template-columns:1fr 1fr}
+  .rules{grid-template-columns:1fr}
   .brand-sub,.hide-xs,.nav-dots{display:none}
   .slide{padding:.9rem}
 }
@@ -486,8 +526,8 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.4</span>
-      <span class="pill" id="slideCounter">1 / 14</span>
+      <span class="pill ver" title="Version de la présentation">v1.5</span>
+      <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
       <button class="icon-btn" id="fsBtn" type="button" title="Plein écran (touche F)">⛶ <span class="hide-xs">Plein écran</span></button>
@@ -961,7 +1001,73 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
   </div>
 </section>
 
-<!-- ================= 14 : POUR COMMENCER ================= -->
+<!-- ================= 13 : QUELLE IA? ================= -->
+<section class="slide" data-title="Quelle IA utiliser?">
+  <div class="slide-header">
+    <span class="kicker">Sans parti pris</span>
+    <h2 class="slide-title">Quelle IA utiliser?</h2>
+    <p class="slide-lead">Copilot est encouragé par le centre de services scolaire. Les autres IA ne sont pas interdites, à condition de respecter quelques règles.</p>
+  </div>
+  <div class="slide-body">
+    <div class="ai-row" id="aiRow">
+      <div class="ai-card rv" data-ai="copilot"><span class="ini">Co</span><b>Copilot</b><small>Compte scolaire Microsoft 365</small><em>Encouragé par le CSS</em></div>
+      <div class="ai-card rv" data-ai="claude"><span class="ini">Cl</span><b>Claude</b><small>Compte personnel</small></div>
+      <div class="ai-card rv" data-ai="chatgpt"><span class="ini">Ch</span><b>ChatGPT</b><small>Compte personnel</small></div>
+      <div class="ai-card rv" data-ai="gemini"><span class="ini">Ge</span><b>Gemini</b><small>Compte personnel</small></div>
+      <span class="ai-file" id="aiFile" aria-hidden="true">📄 activite.html</span>
+    </div>
+    <div class="hop rv" id="aiHopWrap">
+      <button class="btn btn-teal btn-sm" id="aiHop" type="button">🔁 Changer d'IA</button>
+      <span id="aiMsg" aria-live="polite"></span>
+    </div>
+    <div class="rules">
+      <div class="rule ok rv" id="ruleOk"><h3>✅ Permis</h3><ul>
+        <li>• Utiliser l'IA de votre choix</li>
+        <li>• Vous connecter avec un compte personnel</li>
+        <li>• Décrire une notion, un besoin, un profil général d'élève</li>
+      </ul></div>
+      <div class="rule no rv" id="ruleNo"><h3>🚫 Jamais</h3><ul>
+        <li>• Des documents confidentiels</li>
+        <li>• Des renseignements qui permettent d'identifier un élève</li>
+        <li>• Des examens ou des notes</li>
+        <li>• Votre courriel scolaire pour vous inscrire à une autre IA que Copilot</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 14 : GUIDE COMPTE GOOGLE ================= -->
+<section class="slide" data-title="Guide : créer un compte Google">
+  <div class="slide-header">
+    <span class="kicker">Guide pas à pas</span>
+    <h2 class="slide-title">Créer un compte Google personnel</h2>
+    <p class="slide-lead">Une méthode d'authentification simple pour accéder gratuitement à plusieurs IA. Ce n'est pas de la publicité : d'autres méthodes existent.</p>
+  </div>
+  <div class="slide-body">
+    <div class="demo-grid">
+      <div class="activity">
+        <div class="gdots" id="gDots" role="group" aria-label="Étapes du guide">
+          <button type="button" data-g="0">1</button><button type="button" data-g="1">2</button><button type="button" data-g="2">3</button><button type="button" data-g="3">4</button><button type="button" data-g="4">5</button><button type="button" data-g="5">6</button><button type="button" data-g="6">7</button><button type="button" data-g="7">8</button>
+        </div>
+        <div class="mock" aria-hidden="true">
+          <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span id="gUrl"></span></div>
+          <div class="mock-body" id="gBody"></div>
+        </div>
+        <div class="mock-note">Illustration simplifiée : les écrans réels peuvent varier légèrement.</div>
+        <div class="controls" style="justify-content:space-between">
+          <button class="btn btn-outline btn-sm" id="gPrev" type="button">◀ Étape précédente</button>
+          <button class="btn btn-teal btn-sm" id="gNext" type="button">Étape suivante ▶</button>
+        </div>
+      </div>
+      <div class="side">
+        <div class="side-card"><b id="gTitle"></b><br><span id="gText"></span></div>
+        <div class="truc" id="gTip"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 16 : POUR COMMENCER ================= -->
 <section class="slide" data-title="Pour commencer">
   <div class="slide-header">
     <span class="kicker">À vous de jouer</span>
@@ -1137,7 +1243,20 @@ const CONTENU = {
       "En sciences, un laboratoire virtuel où l'on fait varier une donnée. Et dans les cours optionnels, des mises en situation concrètes, comme un budget ou une entrevue d'emploi.",
       "Repensez maintenant à la notion difficile à laquelle vous avez réfléchi au début. Quel format aiderait le plus votre élève : une image, une animation, un jeu-questionnaire ou une manipulation? Ce sera votre point de départ."
     ],
-    [ // 14
+    [ // 13 Quelle IA?
+      "Une question revient souvent : quelle IA utiliser? Au centre de services scolaire, on nous encourage à utiliser Copilot, avec notre compte scolaire.",
+      "Les autres IA, comme Claude, ChatGPT ou Gemini, ne sont pas interdites. Vous pouvez les utiliser avec un compte personnel, mais jamais avec votre adresse courriel scolaire.",
+      "Une règle est essentielle : n'y versez jamais de documents confidentiels, ni de renseignements qui permettraient d'identifier un élève. Aucun examen, aucune note.",
+      "Et voici un autre avantage du format HTML : comme il n'est pas propriétaire, toutes les IA peuvent le modifier. Si vous manquez de crédits, vous passez simplement d'une IA à l'autre, avec le même fichier."
+    ],
+    [ // 14 Guide compte Google
+      "Pour accéder facilement et gratuitement à plusieurs IA, un compte Google personnel est une méthode simple. Ce n'est pas de la publicité : c'est simplement pratique, puisque la plupart des IA offrent le bouton « Continuer avec Google ».",
+      "Sur la page de création de compte, choisissez l'usage personnel, puis inscrivez votre prénom, votre nom, votre date de naissance et votre genre.",
+      "Choisissez ensuite une adresse Gmail personnelle, jamais votre adresse scolaire, puis créez un mot de passe long et unique.",
+      "Ajoutez un numéro de téléphone pour sécuriser et récupérer votre compte, puis acceptez les conditions d'utilisation.",
+      "C'est tout! Sur Claude, ChatGPT ou Gemini, cliquez sur « Continuer avec Google », puis choisissez votre compte. Vous êtes prêts à créer vos premières activités."
+    ],
+    [ // 16
       "Pour commencer, quatre petits pas : décrivez à l'IA la notion, le besoin et le profil de votre élève, enregistrez le fichier en point HTML, testez-le et ajustez-le, puis enregistrez-le dans OneDrive et partagez-le par Teams.",
       "Gardez quelques réflexes : vérifiez toujours le contenu, n'inscrivez aucun renseignement personnel, et rappelez-vous que vous restez l'expert pédagogique.",
       "Un modèle de demande est prêt à copier, juste ici.",
@@ -1721,12 +1840,70 @@ const Eu = {
   reset() { this.set(0); }
 };
 
+/* ---------- Quelle IA? : le même fichier passe d'une IA à l'autre ---------- */
+const AiHop = {
+  i: 0, names: ['Copilot', 'Claude', 'ChatGPT', 'Gemini'],
+  place() {
+    const cards = $$('#aiRow .ai-card'), c = cards[this.i];
+    $id('aiFile').style.left = (c.offsetLeft + c.offsetWidth / 2) + 'px';
+    cards.forEach((x, k) => x.classList.toggle('here', k === this.i));
+    $id('aiMsg').innerHTML = this.i === 0
+      ? 'Activité créée avec <b>Copilot</b>.'
+      : 'Plus de crédits? Le même fichier se modifie dans <b>' + this.names[this.i] + '</b>.';
+  },
+  next() { this.i = (this.i + 1) % 4; this.place(); },
+  reset() { this.i = 0; this.place(); }
+};
+
+/* ---------- Guide : créer un compte Google ---------- */
+const GUIDE = [
+  { url: 'accounts.google.com', t: 'Ouvrir la création de compte', x: "Allez à accounts.google.com, cliquez sur « Créer un compte », puis choisissez « Pour mon usage personnel ».",
+    tip: "👤 Usage personnel : ce compte vous appartient. Il n'est pas lié au centre de services.",
+    b: '<h4>Créer un compte</h4><p>À qui ce compte est-il destiné?</p><div class="mopt hl">👤 Pour mon usage personnel</div><div class="mopt">👶 Pour mon enfant</div><div class="mopt">💼 Pour mon travail ou mon entreprise</div>' },
+  { url: 'accounts.google.com/signup', t: 'Votre nom', x: "Inscrivez votre prénom et votre nom, puis cliquez sur « Suivant ».",
+    tip: "💡 Les écrans peuvent varier légèrement selon l'appareil et les mises à jour.",
+    b: '<h4>Créer un compte Google</h4><p>Saisissez votre nom</p><div class="mf hl"><label>Prénom</label>Marie</div><div class="mf hl"><label>Nom</label>Tremblay</div><span class="mbtn">Suivant</span>' },
+  { url: 'accounts.google.com/signup', t: 'Date de naissance et genre', x: "Entrez votre date de naissance. Pour le genre, vous pouvez choisir de ne pas répondre.",
+    tip: "🎂 La date de naissance sert à vérifier l'âge minimal requis.",
+    b: '<h4>Informations générales</h4><p>Date de naissance et genre</p><div class="mrow"><div class="mf hl"><label>Jour</label>14</div><div class="mf hl"><label>Mois</label>mars</div><div class="mf hl"><label>Année</label>1985</div></div><div class="mf"><label>Genre</label>Je préfère ne pas répondre</div><span class="mbtn">Suivant</span>' },
+  { url: 'accounts.google.com/signup', t: 'Votre adresse Gmail', x: "Choisissez une adresse suggérée ou créez la vôtre. Notez-la bien : ce sera votre identifiant.",
+    tip: "🚫 N'utilisez jamais votre adresse courriel scolaire pour vous inscrire à une IA.",
+    b: '<h4>Choisir votre adresse Gmail</h4><div class="mopt">○ marie.tremblay8452@gmail.com</div><div class="mopt hl">◉ Créer votre propre adresse Gmail</div><div class="mf hl"><label>Adresse Gmail</label>marie.tremblay.enseigne@gmail.com</div><span class="mbtn">Suivant</span>' },
+  { url: 'accounts.google.com/signup', t: 'Le mot de passe', x: "Créez un mot de passe long et unique, puis confirmez-le.",
+    tip: "🔐 Astuce : une phrase de passe de trois ou quatre mots, avec chiffres et symboles, est facile à retenir et difficile à deviner.",
+    b: '<h4>Créer un mot de passe fort</h4><div class="mf hl"><label>Mot de passe</label>••••••••••••••••</div><div class="mf hl"><label>Confirmer</label>••••••••••••••••</div><p>Lettres, chiffres et symboles</p><span class="mbtn">Suivant</span>' },
+  { url: 'accounts.google.com/signup', t: 'Sécuriser le compte', x: "Ajoutez un numéro de téléphone. Selon le cas, un code de validation est envoyé par texto.",
+    tip: "📱 Le téléphone permet de récupérer le compte si vous oubliez votre mot de passe.",
+    b: '<h4>Sécuriser votre compte</h4><div class="mf hl"><label>Numéro de téléphone</label>+1 418 555-0123</div><p>Un code de validation peut être envoyé par texto.</p><div class="mf"><label>Adresse de récupération (facultatif)</label>une autre adresse personnelle</div><span class="mbtn">Suivant</span>' },
+  { url: 'accounts.google.com/signup', t: 'Les conditions', x: "Lisez les conditions, puis cliquez sur « J'accepte ». Votre compte est créé!",
+    tip: "🛡️ Ensuite, activez la validation en deux étapes dans les paramètres de sécurité du compte.",
+    b: '<h4>Confidentialité et conditions</h4><p>Lisez les conditions d\'utilisation et les règles de confidentialité.</p><div class="mopt">📄 Conditions d\'utilisation</div><div class="mopt">🔒 Règles de confidentialité</div><span class="mbtn">J\'accepte</span>' },
+  { url: 'claude.ai · chatgpt.com · gemini.google.com', t: 'Utiliser le compte avec une IA', x: "Sur Claude, ChatGPT ou Gemini, cliquez sur « Continuer avec Google » et choisissez votre compte. C'est tout!",
+    tip: "🏫 Copilot, lui, s'utilise avec votre compte scolaire Microsoft 365.",
+    b: '<h4>Bienvenue</h4><p>Connectez-vous pour continuer</p><div class="msso hl">🔑 Continuer avec Google</div><div class="msso">✉️ Continuer avec un courriel</div><p>✅ Le même compte fonctionne avec plusieurs IA.</p>' }
+];
+const Guide = {
+  n: 0,
+  set(n) {
+    n = Math.max(0, Math.min(GUIDE.length - 1, n)); this.n = n; const g = GUIDE[n];
+    $id('gUrl').textContent = g.url;
+    const body = $id('gBody'); body.innerHTML = g.b;
+    if (!REDUCED && body.animate) body.animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'ease-out' });
+    $id('gTitle').textContent = 'Étape ' + (n + 1) + ' · ' + g.t;
+    $id('gText').textContent = g.x;
+    $id('gTip').textContent = g.tip;
+    $$('#gDots button').forEach((b, i) => { b.classList.toggle('on', i <= n); b.classList.toggle('cur', i === n); });
+    $id('gPrev').disabled = n === 0; $id('gNext').disabled = n === GUIDE.length - 1;
+  },
+  reset() { this.set(0); }
+};
+
 /* Remise à zéro de chaque diapositive */
 const RESETS = [
   () => Hero.reset(), () => Track.reset(), () => Live.reset(), () => Prompt.reset(), () => { },
   () => Math6.reset(), () => Lab.reset(), () => Par.reset(),
   () => FrPP.reset(), () => Bal.reset(), () => EnTl.reset(), () => Eu.reset(),
-  () => { }, () => { }
+  () => { }, () => AiHop.reset(), () => Guide.reset(), () => { }
 ];
 
 /* ==========================================================================
@@ -1814,7 +1991,20 @@ const BEATS = [
     { pose: 'point', act: async ctx => { lit($$('#ideas .idea')[3]); if (!await ctx.sleep(3200)) return; lit($$('#ideas .idea')[4]); } },
     { pose: 'think', act: async () => { lit($id('think9')); } }
   ],
-  /* 14 */ [
+  /* 13 Quelle IA? */ [
+    { pose: 'point', act: async () => { lit($('#aiRow [data-ai="copilot"]')); } },
+    { pose: 'point', act: async ctx => { if (!await litSeq($$('#aiRow .ai-card').slice(1), ctx, 700)) return; lit($id('ruleOk')); } },
+    { pose: 'think', act: async () => { lit($id('ruleNo')); } },
+    { pose: 'celebrate', act: async ctx => { lit($id('aiHopWrap')); for (let k = 0; k < 3; k++) { if (!await ghost($id('aiHop'), ctx, { wait: 900 })) return; if (!await ctx.sleep(1800)) return; } } }
+  ],
+  /* 14 Guide compte Google */ [
+    { pose: 'wave', act: async () => { Guide.set(0); } },
+    { pose: 'point', act: async ctx => { if (!await ghost($('#gDots [data-g="1"]'), ctx, { wait: 900 })) return; if (!await ctx.sleep(4500)) return; await ghost($('#gDots [data-g="2"]'), ctx, { wait: 600 }); } },
+    { pose: 'point', act: async ctx => { if (!await ghost($('#gDots [data-g="3"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(4000)) return; await ghost($('#gDots [data-g="4"]'), ctx, { wait: 600 }); } },
+    { pose: 'point', act: async ctx => { if (!await ghost($('#gDots [data-g="5"]'), ctx, { wait: 700 })) return; if (!await ctx.sleep(4200)) return; await ghost($('#gDots [data-g="6"]'), ctx, { wait: 600 }); } },
+    { pose: 'celebrate', act: async ctx => { await ghost($('#gDots [data-g="7"]'), ctx, { wait: 700 }); } }
+  ],
+  /* 16 */ [
     { pose: 'point', act: async ctx => { await litSeq($$('#steps4 .s4'), ctx, 2300); } },
     { pose: 'think', act: async () => { lit($id('keep')); } },
     { pose: 'point', act: async ctx => { lit($id('starterCopy')); await ghost($id('starterCopy'), ctx, { click: false, wait: 1600 }); } },
@@ -1961,6 +2151,11 @@ function wire() {
   $id('euNext').addEventListener('click', () => Eu.set(Eu.n + 1));
   $id('euReset').addEventListener('click', () => Eu.reset());
   window.addEventListener('resize', () => { if (FrPP.before) FrPP.arc(); });
+  $id('aiHop').addEventListener('click', () => AiHop.next());
+  $id('gDots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) Guide.set(+b.dataset.g); });
+  $id('gPrev').addEventListener('click', () => Guide.set(Guide.n - 1));
+  $id('gNext').addEventListener('click', () => Guide.set(Guide.n + 1));
+  window.addEventListener('resize', () => AiHop.place());
   $id('starterCopy').addEventListener('click', () => copyText(STARTER_PROMPT, 'Modèle copié! Collez-le dans l\'IA de votre choix, puis remplacez les crochets.'));
   $id('restartBtn').addEventListener('click', () => { Run.auto = true; $id('autoChk').checked = true; Run.paused = false; goToSlide(0); });
   document.addEventListener('keydown', e => {

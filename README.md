@@ -2,7 +2,7 @@
 
 Présentation interactive du Centre d'éducation des adultes de Kamouraska–Rivière-du-Loup.
 
-Elle compte 14 diapositives, et Pixel, un robot narrateur, les présente à voix haute grâce à la synthèse vocale du navigateur. Trois exemples sont interactifs :
+Elle compte 16 diapositives, et Pixel, un robot narrateur, les présente à voix haute grâce à la synthèse vocale du navigateur. Trois exemples sont interactifs :
 
 - mathématiques : un problème de rabais, avec indices progressifs;
 - sciences : un laboratoire virtuel sur les changements d'état de l'eau;
@@ -14,6 +14,8 @@ Quatre diapositives « Imager la matière » montrent ensuite comment rendre une
 - mathématiques : l'équation-balance, avec une démarche étape par étape;
 - anglais : simple past ou present perfect (« le pont du temps »);
 - sciences : l'eutrophisation d'un lac (acronyme NALDOM).
+
+Deux diapositives pratiques complètent la présentation : « Quelle IA utiliser? » (Copilot et les autres IA, règles de confidentialité) et un guide illustré pour créer un compte Google personnel.
 
 ## Utilisation
 
@@ -31,6 +33,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.5** : diapositives « Quelle IA utiliser? » et guide pas à pas pour créer un compte Google personnel.
 - **v1.4** : quatre diapositives « Imager la matière » (français, maths, anglais, sciences), démarche étape par étape et numéro de version.
 - **v1.3** : introduction bonifiée (réflexion sur une notion difficile), profil de l'élève dans la demande à l'IA, « s'enregistre dans OneDrive et s'envoie par Teams ».
 - **v1.2** : argument du format ouvert et non propriétaire.
