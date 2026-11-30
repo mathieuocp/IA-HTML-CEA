@@ -557,7 +557,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.11</span>
+      <span class="pill ver" title="Version de la présentation">v1.12</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
@@ -654,6 +654,7 @@ svg.lake{width:100%;height:10.5rem;display:block;background:#EAF6FB;border-radiu
       </div>
     </div>
     <div class="perks rv" id="perks"><span>🔓 Format ouvert, non propriétaire</span><span>💻 S'ouvre sur tout ordinateur muni d'un navigateur web</span><span>✅ Rien à installer</span><span>☁️ S'enregistre dans OneDrive et s'envoie par Teams</span></div>
+    <div class="key-msg rv" id="selfHtml">🎬 D'ailleurs, la présentation que vous regardez est elle-même <b>une page HTML</b>, créée avec l'IA pour vous montrer ce que ce format permet.</div>
   </div>
 </section>
 
@@ -1220,7 +1221,8 @@ const CONTENU = {
       "Une page HTML, c'est un fichier, comme un PDF ou un document Word. Il s'ouvre simplement dans un navigateur web : Edge, Chrome, Firefox ou Safari.",
       "La différence est importante. Dans un cahier d'exercices ou sur une feuille, le texte est fixe : il n'y a aucune interaction, et si l'élève bloque, il attend. Nous passons d'une époque où les pages affichaient de l'information statique à une époque où elles peuvent être animées et interactives.",
       "Grâce à une page HTML, l'élève a devant lui une activité interactive, conçue spécifiquement pour lui. Il essaie, et la rétroaction que vous avez prévue s'affiche aussitôt.",
-      "Et surtout, c'est un format ouvert, non propriétaire : n'importe quel ordinateur muni d'un navigateur web peut afficher la page et permettre à l'élève de faire l'activité. Rien à installer, et le fichier s'enregistre dans OneDrive et s'envoie par Teams, comme n'importe quel document. C'est d'ailleurs une des raisons pour lesquelles nous nous dirigeons vers ce format pour créer des supports dynamiques qui aident nos élèves à comprendre."
+      "Et surtout, c'est un format ouvert, non propriétaire : n'importe quel ordinateur muni d'un navigateur web peut afficher la page et permettre à l'élève de faire l'activité. Rien à installer, et le fichier s'enregistre dans OneDrive et s'envoie par Teams, comme n'importe quel document. C'est d'ailleurs une des raisons pour lesquelles nous nous dirigeons vers ce format pour créer des supports dynamiques qui aident nos élèves à comprendre.",
+      "D'ailleurs, la présentation que vous regardez en ce moment est elle-même une page HTML. Elle a été créée avec l'IA pour vous montrer les possibilités de ce format : l'animation, la narration et les activités interactives."
     ],
     [ // 4
       "Le HTML existe depuis des décennies. Pourtant, on l'utilisait très peu pour créer des activités, parce qu'il fallait des compétences particulières en programmation. Ce n'était pas notre métier.",
@@ -2006,7 +2008,8 @@ const BEATS = [
     { pose: 'point', act: async () => { lit($id('docStatic')); } },
     { pose: 'think', act: async () => { lit($id('docStatic')); } },
     { pose: 'point', act: async ctx => { lit($id('docLive')); if (!await ghost($('#liveOpts [data-v="7"]'), ctx, { wait: 900 })) return; if (!await ctx.sleep(2600)) return; await ghost($('#liveOpts [data-v="12"]'), ctx, { wait: 700 }); } },
-    { pose: 'celebrate', act: async () => { lit($id('perks')); } }
+    { pose: 'point', act: async () => { lit($id('perks')); } },
+    { pose: 'celebrate', act: async () => { lit($id('selfHtml')); } }
   ],
   /* 4 */ [
     { pose: 'think', act: async () => { } },

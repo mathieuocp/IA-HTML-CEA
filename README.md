@@ -33,6 +33,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.12** : page 3, la présentation précise qu'elle est elle-même une page HTML créée avec l'IA.
 - **v1.11** : écran d'avertissement de style cinéma, entrée animée des éléments de la page d'accueil, narration lancée automatiquement, durée annoncée (environ 15 minutes, suivie d'un temps d'expérimentation).
 - **v1.10** : à la fin, Pixel dit au revoir, salue et quitte la scène par la droite en marchant.
 - **v1.9** : encadré « Pourquoi? / Comment? » dans chaque activité, explications de l'anglais reformulées, demande à l'IA enrichie (notion, objectif, besoin, différenciation, format, consigne, mode d'emploi, questions de l'IA).
