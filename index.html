@@ -47,7 +47,7 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 .icon-btn:hover{border-color:var(--teal);background:var(--teal-soft)}
 .progress-track{height:5px;background:var(--border);flex-shrink:0}
 .progress-fill{height:100%;width:10%;background:linear-gradient(90deg,var(--head),var(--blue),var(--teal));transition:width .45s}
-.main{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 20rem}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 20rem}
 .stage-col{display:flex;flex-direction:column;min-height:0;min-width:0}
 .stage-wrapper{flex:1;min-height:0;display:flex;padding:.7rem .9rem .3rem}
 .slide-card{width:100%;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-stage);border:1px solid var(--border);position:relative;overflow:hidden;display:flex;flex-direction:column}
@@ -473,24 +473,21 @@ svg.cycle{width:100%;height:16rem;display:block}
 
 /* ---------- Puce : co-animatrice, coin inférieur gauche ---------- */
 .stage-col{position:relative;overflow:hidden}
-.puce-wrap{position:absolute;left:1.3rem;bottom:2.8rem;z-index:30;display:flex;align-items:flex-end;gap:.5rem;pointer-events:none;transform:translateY(140%);opacity:0;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .35s}
-.puce-wrap.on{transform:none;opacity:1}
-.mascot.puce{width:5rem;margin:0;flex-shrink:0}
+.duo{display:flex;justify-content:center;align-items:flex-end;flex-shrink:0}
+.duo .mascot{margin:0}
+/* Puce entre par la droite et se place à côté de Pixel, qui se tasse vers la gauche. */
+.mascot.puce{width:5.2rem;margin:0 -5.2rem 0 0;flex-shrink:0;opacity:0;transform:translateX(18rem);transition:margin 1.1s ease,transform 1.6s cubic-bezier(.45,0,.8,.6),opacity .3s 1.4s}
+.duo.with-puce .mascot.puce{margin:0 0 0 .5rem;opacity:1;transform:none;transition:margin 1.1s ease,transform 1.3s cubic-bezier(.25,.8,.35,1),opacity .2s}
+/* La carte de narration prend la couleur de Puce quand elle parle. */
+.bubble{transition:border-color .4s,background .4s}
+.bubble::before{transition:left .6s,background .4s,border-color .4s}
+.bubble .who{display:none;font-size:.62rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink);margin-bottom:.15rem}
+.bubble.puce{border-color:var(--amber-line);background:#FFFBEB}
+.bubble.puce::before{left:76%;background:#FFFBEB;border-color:var(--amber-line)}
+.bubble.puce .who{display:block}
 #puce .m-eyes{transform-origin:50px 44px}
 #puce .m-mouth{transform-origin:50px 59px}
 #puce .m-head{transform-origin:50px 78px}
-.pbubble{position:relative;background:#fff;border:2.5px solid var(--amber-line);border-radius:1rem;padding:.45rem .75rem .55rem;max-width:25rem;font-size:.9rem;line-height:1.45;color:var(--ink);box-shadow:0 10px 26px rgba(6,46,82,.16);margin-bottom:1.8rem;opacity:0;transform:scale(.6) translateY(.6rem);transform-origin:0 100%;transition:opacity .3s,transform .4s cubic-bezier(.3,1.4,.5,1)}
-.puce-wrap.talk .pbubble{opacity:1;transform:none}
-/* Grand écran : Puce répond dans le panneau de Pixel, par-dessus sa bulle, pour ne rien cacher des démonstrations. */
-.puce-wrap.side{flex-direction:column-reverse;justify-content:flex-end;align-items:stretch;gap:.35rem;transform:translateY(1.2rem) scale(.96);transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .35s}
-.puce-wrap.side.on{transform:none}
-.main.puce-on #bubble > span{visibility:hidden}
-.puce-wrap.side .mascot.puce{width:4rem;align-self:flex-start;margin-left:.3rem}
-.puce-wrap.side .pbubble{flex:0 1 auto;min-height:0;max-width:none;margin:0;overflow-y:auto;scrollbar-width:none;transform-origin:1.6rem 100%}
-.puce-wrap.side .pbubble::before{left:1.4rem;bottom:-.6rem;transform:rotate(-45deg)}
-.pbubble::before{content:"";position:absolute;left:-.6rem;bottom:1rem;width:1rem;height:1rem;background:#fff;border-left:2.5px solid var(--amber-line);border-bottom:2.5px solid var(--amber-line);transform:rotate(45deg)}
-.pbubble .hid{visibility:hidden}
-.pbubble .who{font-size:.6rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink);margin-bottom:.1rem}
 
 /* ==========================================================================
    NARRATEUR
@@ -499,8 +496,34 @@ svg.cycle{width:100%;height:16rem;display:block}
 .mascot{width:7rem;height:auto;display:block;margin:0 auto;overflow:visible;transition:transform 2.4s cubic-bezier(.25,.8,.35,1)}
 .mascot.off{transform:translateX(20rem);transition:none}
 .mascot.leaving{transform:translateX(20rem)}
-.mascot.walking .m-all{animation:walkBob .3s ease-in-out infinite alternate}
-@keyframes walkBob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-6px) rotate(4deg)}}
+.mascot .m-all{transform-box:fill-box;transform-origin:50% 100%}
+/* Démarche : un pas toutes les 0,45 s; le corps rebondit à chaque pas et se balance légèrement, les pieds et les bras alternent. */
+.mascot.walking .m-all{animation:walkBob .9s ease-in-out infinite}
+@keyframes walkBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}25%{transform:translateY(-5px) rotate(0)}50%{transform:translateY(0) rotate(1.5deg)}75%{transform:translateY(-5px) rotate(0)}}
+.mascot .m-foot{transform-box:fill-box;transform-origin:50% 50%}
+.mascot.walking .m-foot-l{animation:step .9s ease-in-out infinite}
+.mascot.walking .m-foot-r{animation:step .9s ease-in-out infinite;animation-delay:-.45s}
+@keyframes step{0%,100%{transform:translate(-4px,0)}25%{transform:translate(0,-4px)}50%{transform:translate(4px,0)}75%{transform:translate(0,0)}}
+.mascot.walking .m-head{animation:headBob .9s ease-in-out infinite;animation-delay:-.12s}
+@keyframes headBob{0%,50%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(1px) rotate(-2deg)}75%{transform:translateY(1px) rotate(2deg)}}
+.mascot.puce.walking .m-all{animation-name:waddle}
+@keyframes waddle{0%,100%{transform:translateY(0) rotate(-5deg)}25%{transform:translateY(-5px) rotate(0)}50%{transform:translateY(0) rotate(5deg)}75%{transform:translateY(-5px) rotate(0)}}
+/* À l'arrêt : petit tassement, comme un pas qui se pose. */
+.mascot.settle .m-all{animation:settle .55s ease-out}
+@keyframes settle{0%{transform:translateY(0)}35%{transform:translateY(2px) scale(1.03,.95)}70%{transform:translateY(-1px) scale(.99,1.02)}100%{transform:none}}
+/* Profil : le personnage marche de côté (vers la gauche ou la droite), puis pivote vers le public. */
+.mascot .m-turn{transform-box:fill-box;transform-origin:50% 50%;transition:transform .45s ease}
+.mascot .m-face{transform-box:fill-box;transform-origin:50% 50%;transition:transform .45s ease,opacity .3s}
+.mascot.profile .m-turn{transform:scaleX(.74)}
+.mascot.profile.face-l .m-turn{transform:scaleX(.74) rotate(-3deg)}
+.mascot.profile.face-r .m-turn{transform:scaleX(.74) rotate(3deg)}
+.mascot.profile.face-l .m-face{transform:translateX(-30%) scaleX(.62)}
+.mascot.profile.face-r .m-face{transform:translateX(30%) scaleX(.62)}
+.mascot.profile.face-l .m-arm-r,.mascot.profile.face-r .m-arm-l{opacity:0}
+.mascot .m-arm-l,.mascot .m-arm-r{transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.mascot.profile.walking .m-arm-l{animation:armSwing .9s ease-in-out infinite}
+.mascot.profile.walking .m-arm-r{animation:armSwing .9s ease-in-out infinite;animation-delay:-.45s}
+@keyframes armSwing{0%,100%{transform:rotate(20deg)}50%{transform:rotate(-20deg)}}
 .mascot .m-eyes{transform-origin:60px 44px;animation:blink 4.8s infinite}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 .mascot .m-mouth{transform-origin:60px 58px;transform:scaleY(.35)}
@@ -533,9 +556,9 @@ svg.cycle{width:100%;height:16rem;display:block}
 #voiceSel,#voiceSel2{flex:1;min-width:0}
 #rateSel{flex:none}
 .voice-status{font-size:.65rem;color:var(--muted);line-height:1.3}
-.drawer-backdrop{position:fixed;inset:0;background:rgba(6,46,82,.45);z-index:50;display:none;justify-content:flex-end}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(6,46,82,.45);z-index:50;display:none;justify-content:flex-start}
 .drawer-backdrop.open{display:flex}
-.drawer{width:min(23rem,90vw);height:100%;background:var(--surface);padding:1rem;display:flex;flex-direction:column;gap:.7rem;overflow-y:auto;border-left:4px solid var(--teal)}
+.drawer{width:min(23rem,90vw);height:100%;background:var(--surface);padding:1rem;display:flex;flex-direction:column;gap:.7rem;overflow-y:auto;border-right:4px solid var(--teal)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:.5rem;border-bottom:1px solid var(--border);color:var(--head)}
 .drawer-item{display:flex;gap:.6rem;align-items:center;padding:.5rem .7rem;border-radius:var(--radius-sm);border:1.5px solid transparent;background:var(--bg);text-align:left;cursor:pointer;font-size:.85rem;font-weight:600;width:100%;margin-bottom:.35rem}
 .drawer-item:hover{border-color:var(--teal)}
@@ -551,9 +574,7 @@ svg.cycle{width:100%;height:16rem;display:block}
   .narrator-side{border-left:none;border-top:1px solid var(--border);display:grid;grid-template-columns:5rem 1fr;grid-template-areas:"m b" "c c";max-height:45vh}
   .mascot{width:5rem;grid-area:m}.bubble{grid-area:b;min-height:4rem;font-size:.85rem}.bubble::before{display:none}
   .n-extra{grid-area:c}
-  .puce-wrap{position:fixed;left:.4rem;bottom:8.5rem}
-  .mascot.puce{width:3.4rem}
-  .pbubble{max-width:calc(100vw - 5rem);font-size:.82rem}
+  .duo{grid-area:m}.duo.with-puce .mascot{width:2.4rem}.mascot.puce{width:2.4rem;margin-right:-2.4rem}.duo.with-puce .mascot.puce{margin:0 0 0 .2rem}
   .compare,.build,.roles,.forces,.demo-grid,.start,.lab{grid-template-columns:1fr}
   .arrow-big{transform:rotate(90deg);text-align:center}
   .ideas{grid-template-columns:1fr 1fr}
@@ -637,6 +658,7 @@ svg.cycle{width:100%;height:16rem;display:block}
 
   <header class="topbar">
     <div class="brand">
+      <button class="icon-btn" id="menuBtn" type="button" title="Plan de la présentation">☰ <span class="hide-xs">Plan</span></button>
       <span class="cea-badge" aria-hidden="true">CÉA</span>
       <div style="min-width:0">
         <div class="brand-title">Centre d'éducation des adultes de Kamouraska–Rivière-du-Loup</div>
@@ -644,12 +666,11 @@ svg.cycle{width:100%;height:16rem;display:block}
       </div>
     </div>
     <div class="topbar-actions">
-      <span class="pill ver" title="Version de la présentation">v1.57</span>
+      <span class="pill ver" title="Version de la présentation">v1.59</span>
       <span class="pill" id="slideCounter">1 / 16</span>
       <button class="icon-btn" id="zoomMinus" type="button" aria-label="Réduire la taille du texte">A−</button>
       <button class="icon-btn" id="zoomPlus" type="button" aria-label="Agrandir la taille du texte">A+</button>
       <button class="icon-btn" id="fsBtn" type="button" title="Plein écran (touche F)">⛶ <span class="hide-xs">Plein écran</span></button>
-      <button class="icon-btn" id="menuBtn" type="button" title="Plan de la présentation">☰ <span class="hide-xs">Plan</span></button>
     </div>
   </header>
   <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
@@ -1232,24 +1253,6 @@ svg.cycle{width:100%;height:16rem;display:block}
 
         </div>
       </main>
-      <div class="puce-wrap" id="puceWrap" aria-live="polite">
-        <svg class="mascot puce" id="puce" viewBox="0 0 100 120" role="img" aria-label="Puce, la co-animatrice">
-          <g class="m-all">
-            <rect x="30" y="80" width="40" height="32" rx="12" fill="#E8913A"/>
-            <circle cx="50" cy="96" r="5" fill="#FFF4DC"/>
-            <g class="m-head">
-              <line x1="50" y1="15" x2="50" y2="6" stroke="#7A3A06" stroke-width="3" stroke-linecap="round"/>
-              <path class="m-bulb" d="M50 0 l2.4 4.8 5.3 .8 -3.8 3.7 .9 5.3 -4.8 -2.5 -4.8 2.5 .9 -5.3 -3.8 -3.7 5.3 -.8z" fill="#F59E0B"/>
-              <circle cx="50" cy="46" r="32" fill="#7A3A06"/>
-              <circle cx="50" cy="47" r="25" fill="#FFF4DC"/>
-              <g class="m-eyes"><ellipse cx="41" cy="44" rx="4.5" ry="6" fill="#062E52"/><ellipse cx="59" cy="44" rx="4.5" ry="6" fill="#062E52"/><circle cx="42.5" cy="42" r="1.6" fill="#fff"/><circle cx="60.5" cy="42" r="1.6" fill="#fff"/></g>
-              <circle class="m-blush" cx="34" cy="55" r="3.5" fill="#F4A9A0" opacity=".8"/><circle class="m-blush" cx="66" cy="55" r="3.5" fill="#F4A9A0" opacity=".8"/>
-              <ellipse class="m-mouth" cx="50" cy="59" rx="6.5" ry="3.2" fill="#7A3A06"/>
-            </g>
-          </g>
-        </svg>
-        <div class="pbubble" id="puceBubble"><div class="who">Puce · complément</div><span id="pBubVis"></span><span class="hid" id="pBubHid"></span></div>
-      </div>
       <nav class="nav-bar" aria-label="Navigation">
         <button class="btn btn-outline btn-sm" id="prevBtn" type="button">← Précédent</button>
         <div class="nav-dots" id="navDots"></div>
@@ -1258,9 +1261,10 @@ svg.cycle{width:100%;height:16rem;display:block}
     </section>
 
     <aside class="narrator-side" aria-label="Narrateur Pixel">
+      <div class="duo" id="duo">
       <svg class="mascot off" id="mascot" viewBox="0 0 120 140" role="img" aria-label="Pixel, le robot narrateur">
-        <g class="m-all">
-          <rect x="40" y="124" width="16" height="9" rx="4" fill="#062E52"/><rect x="64" y="124" width="16" height="9" rx="4" fill="#062E52"/>
+        <g class="m-all"><g class="m-turn">
+          <rect class="m-foot m-foot-l" x="40" y="124" width="16" height="9" rx="4" fill="#062E52"/><rect class="m-foot m-foot-r" x="64" y="124" width="16" height="9" rx="4" fill="#062E52"/>
           <g class="m-arm-l"><rect x="23" y="94" width="11" height="26" rx="5.5" fill="#007B93"/><circle cx="28.5" cy="123" r="6" fill="#E6F4F7" stroke="#062E52" stroke-width="2"/></g>
           <g class="m-arm-r"><rect x="86" y="94" width="11" height="26" rx="5.5" fill="#007B93"/><circle cx="91.5" cy="123" r="6" fill="#E6F4F7" stroke="#062E52" stroke-width="2"/></g>
           <rect x="32" y="84" width="56" height="42" rx="14" fill="#007B93"/>
@@ -1270,15 +1274,31 @@ svg.cycle{width:100%;height:16rem;display:block}
           <circle class="m-bulb" cx="60" cy="5" r="5" fill="#007B93"/>
           <rect x="22" y="16" width="76" height="62" rx="20" fill="#062E52"/>
           <rect x="30" y="24" width="60" height="46" rx="14" fill="#E6F4F7"/>
-          <g class="m-eyes"><circle cx="46" cy="44" r="6.5" fill="#062E52"/><circle cx="74" cy="44" r="6.5" fill="#062E52"/>
+          <g class="m-face"><g class="m-eyes"><circle cx="46" cy="44" r="6.5" fill="#062E52"/><circle cx="74" cy="44" r="6.5" fill="#062E52"/>
             <g class="m-pupils"><circle cx="48" cy="42" r="2.2" fill="#fff"/><circle cx="76" cy="42" r="2.2" fill="#fff"/></g></g>
           <circle class="m-blush" cx="38" cy="56" r="4" fill="#F4A9A0" opacity=".7"/><circle class="m-blush" cx="82" cy="56" r="4" fill="#F4A9A0" opacity=".7"/>
-          <ellipse class="m-mouth" cx="60" cy="58" rx="9" ry="4" fill="#062E52"/>
+          <ellipse class="m-mouth" cx="60" cy="58" rx="9" ry="4" fill="#062E52"/></g>
           </g>
-        </g>
+        </g></g>
         <g class="m-think" fill="#007B93"><circle cx="100" cy="22" r="3"/><circle cx="108" cy="13" r="4"/><circle cx="114" cy="2" r="5"/></g>
       </svg>
-      <div class="bubble" id="bubble" aria-live="polite"><span id="bubVis"></span><span class="hid" id="bubHid"></span></div>
+      <svg class="mascot puce" id="puce" viewBox="0 0 100 120" role="img" aria-label="Puce, la co-animatrice">
+          <g class="m-all"><g class="m-turn">
+            <rect x="30" y="80" width="40" height="32" rx="12" fill="#E8913A"/>
+            <circle cx="50" cy="96" r="5" fill="#FFF4DC"/>
+            <g class="m-head">
+              <line x1="50" y1="15" x2="50" y2="6" stroke="#7A3A06" stroke-width="3" stroke-linecap="round"/>
+              <path class="m-bulb" d="M50 0 l2.4 4.8 5.3 .8 -3.8 3.7 .9 5.3 -4.8 -2.5 -4.8 2.5 .9 -5.3 -3.8 -3.7 5.3 -.8z" fill="#F59E0B"/>
+              <circle cx="50" cy="46" r="32" fill="#7A3A06"/>
+              <circle cx="50" cy="47" r="25" fill="#FFF4DC"/>
+              <g class="m-face"><g class="m-eyes"><ellipse cx="41" cy="44" rx="4.5" ry="6" fill="#062E52"/><ellipse cx="59" cy="44" rx="4.5" ry="6" fill="#062E52"/><circle cx="42.5" cy="42" r="1.6" fill="#fff"/><circle cx="60.5" cy="42" r="1.6" fill="#fff"/></g>
+              <circle class="m-blush" cx="34" cy="55" r="3.5" fill="#F4A9A0" opacity=".8"/><circle class="m-blush" cx="66" cy="55" r="3.5" fill="#F4A9A0" opacity=".8"/>
+              <ellipse class="m-mouth" cx="50" cy="59" rx="6.5" ry="3.2" fill="#7A3A06"/></g>
+            </g>
+          </g></g>
+        </svg>
+      </div>
+      <div class="bubble" id="bubble" aria-live="polite"><div class="who">Puce</div><span id="bubVis"></span><span class="hid" id="bubHid"></span></div>
       <div class="n-extra" style="display:flex;flex-direction:column;gap:.4rem">
         <div class="n-controls">
           <button class="btn btn-teal btn-sm" id="playBtn" type="button">▶ Lire</button>
@@ -1430,7 +1450,7 @@ const CONTENU = {
     [ // 1 Bienvenue
       "Bonjour à tous et à toutes, et bienvenue! La présentation d'aujourd'hui s'intitule « L'IA et les pages HTML : des alliées pour différencier ». Différencier renvoie ici à la différenciation pédagogique : adapter nos interventions aux besoins, au rythme et aux capacités de chaque élève, afin que chacun puisse progresser.",
       "Je m'appelle Pixel et je vous accompagnerai tout au long de la présentation. Ma voix de synthèse manque un peu d'émotion, mais l'important, c'est le contenu que nous allons explorer ensemble.",
-      "Grâce à l'intelligence artificielle, nous pouvons maintenant créer des pages web animées, appelées pages HTML. Elles peuvent être utilisées pour expliquer une notion autrement, démontrer une démarche étape par étape ou permettre à l'élève de s'exercer avec un retour immédiat sur ses réponses. Comme on peut les adapter à chaque élève, elles soutiennent la différenciation pédagogique. À la fin de cette présentation, vous pourrez créer les vôtres avec l'IA.",
+      "Grâce à l'intelligence artificielle, nous pouvons maintenant créer des pages web animées, appelées pages HTML. Elles peuvent être utilisées pour expliquer une notion autrement, démontrer une démarche étape par étape ou permettre à l'élève de s'exercer avec un retour immédiat sur ses réponses. À la fin de cette présentation, vous pourrez créer les vôtres avec l'IA.",
       "La présentation dure une vingtaine de minutes, et la vitesse de la narration se règle sous ma bulle. Ensuite, Mathieu répondra à vos questions et vous guidera dans la mise en application.",
       "Avant de commencer, une réflexion : pensez à une notion difficile pour l'un de vos élèves. Qu'est-ce qui l'aiderait à la comprendre? Une image, une animation, un jeu-questionnaire, une manipulation?",
       "Gardez cette idée en tête : ce sera peut-être votre première création. Et rassurez-vous, nul besoin de savoir programmer. Vous apportez votre expertise; l'IA s'occupe du code."
@@ -1476,14 +1496,14 @@ const CONTENU = {
       "Voilà l'intérêt du format HTML : chaque réponse reçoit une rétroaction que vous avez prévue, et l'élève peut recommencer autant de fois qu'il le souhaite."
     ],
     [ // 7 Exemple 2 : voir les molécules
-      "Passons maintenant à un deuxième exemple, en sciences : changement physique ou changement chimique? Puce, qu'observe l'élève?",
-      "Puce : Il fait monter la température de la glace et voit les molécules d'eau s'éloigner peu à peu. Chacune reste une molécule d'eau : c'est un changement physique.",
+      "Passons maintenant à un deuxième exemple, en sciences : changement physique ou changement chimique? Je te laisse nous montrer comment ça fonctionne, Puce.",
+      "Puce : L'élève fait monter la température de la glace et voit les molécules d'eau s'éloigner peu à peu. Chacune reste une molécule d'eau : c'est un changement physique.",
       "Puce : Il lance ensuite la combustion du méthane. Les atomes se réarrangent en nouvelles molécules, et un compteur montre qu'aucun atome ne disparaît.",
       "Puce : Enfin, il répond à une question. En cas d'erreur, un message l'invite à retourner observer les molécules.",
       "Le format rend ainsi visible ce que l'œil ne peut pas voir."
     ],
     [ // 8 Exemple 3 : un objectif, trois parcours
-      "Voyons ensuite un troisième exemple, en anglais : un même objectif, offert en trois parcours. Puce, en quoi ces parcours diffèrent-ils?",
+      "Voyons ensuite un troisième exemple, en anglais : un même objectif, offert en trois parcours.",
       "Puce : Au parcours soutien, une banque de mots et un indice sont visibles dès le départ.",
       "Puce : Au parcours régulier, l'élève répond seul et affiche un indice au besoin.",
       "Puce : Au parcours défi, aucune aide n'est visible. L'élève peut changer de parcours en tout temps.",
@@ -1498,23 +1518,23 @@ const CONTENU = {
       "L'animation rend la règle visible, et l'élève peut la revoir aussi souvent qu'il le souhaite."
     ],
     [ // 10 Imager : l'équation-balance
-      "Poursuivons avec un exemple en mathématiques : une équation représentée par une balance. Puce, que se passe-t-il à l'écran?",
+      "Poursuivons avec un exemple en mathématiques : une équation représentée par une balance. À toi, Puce.",
       "Puce : Si l'élève retire trois unités d'un seul côté, la balance penche : l'erreur saute aux yeux.",
       "Puce : S'il les retire des deux côtés, la balance reste en équilibre. Il partage ensuite chaque côté en deux et trouve la valeur de x.",
       "Puce : À droite, chaque étape de la démarche s'affiche avec son explication, jusqu'à la vérification.",
       "En manipulant la balance, l'élève peut se tromper sans conséquence et voir tout de suite l'effet de chaque geste."
     ],
     [ // 11 Imager : le pont du temps
-      "Voyons maintenant un exemple en anglais : choisir entre deux temps du passé. Puce, comment l'élève s'y prend-il?",
-      "Puce : Il choisit un repère sur la ligne du temps. Avec « en 2015 », un point marque une action terminée, et la phrase s'affiche au temps qui convient.",
+      "Voyons maintenant un exemple en anglais : choisir entre le simple past et le present perfect.",
+      "Puce : L'élève choisit un repère sur la ligne du temps. Avec « en 2015 », un point marque une action terminée, et la phrase s'affiche au temps qui convient.",
       "Puce : Avec « depuis 2015 », un pont relie le passé à aujourd'hui, et le verbe change sous ses yeux.",
       "Puce : Il explore ensuite les autres repères, puis répond à une question pour vérifier sa compréhension.",
       "La différence entre les deux temps devient ainsi visible, au lieu de rester abstraite."
     ],
     [ // 12 Imager : NALDOM
-      "Terminons par un exemple en sciences, qui montre comment un acronyme aide à mémoriser une suite d'étapes. Puce, comment l'élève retient-il les six étapes de l'eutrophisation d'un lac?",
-      "Puce : Il s'appuie sur l'acronyme NALDOM, dont chaque lettre est un bouton. À chaque clic, une étape s'ajoute, et le lac se transforme sous ses yeux.",
-      "Puce : Lettre après lettre, l'élève associe chaque étape à une image.",
+      "Terminons par un exemple en sciences, qui montre comment un acronyme aide à mémoriser une suite d'étapes : l'eutrophisation d'un lac.",
+      "Puce : L'élève s'appuie sur l'acronyme NALDOM, dont chaque lettre est un bouton. À chaque clic, une étape s'ajoute, et le lac se transforme sous ses yeux.",
+      "Puce : Les algues bloquent la lumière, puis les bactéries décomposent les plantes mortes.",
       "Puce : À la dernière lettre, l'animation montre la conséquence : les poissons manquent d'oxygène.",
       "Un acronyme et une animation suffisent ainsi à rendre une suite d'étapes facile à retenir. Voilà la force de ces pages : rendre la matière visible, concrète et mémorable."
     ],
@@ -1738,22 +1758,29 @@ function speakOne(text, v, rate, onboundary, onstart, pitch) {
 const Mascot = {
   el: $id('mascot'),
   st: 'off',
-  off() { this.st = 'off'; this.el.classList.remove('walking', 'leaving'); this.el.classList.add('off'); },
-  out() { this.st = 'out'; this.el.classList.remove('off', 'walking', 'leaving'); },
+  off() { this.st = 'off'; this.el.classList.remove('walking', 'leaving', 'profile', 'face-l', 'face-r'); this.el.classList.add('off'); },
+  out() { this.st = 'out'; this.el.classList.remove('off', 'walking', 'leaving', 'profile', 'face-l', 'face-r'); },
+  // Marche de profil vers la gauche (dir 'l') ou la droite ('r'); turn() le remet de face, vers le public.
+  walkSide(dir) { this.el.classList.remove('face-l', 'face-r'); this.el.classList.add('profile', 'walking', 'face-' + dir); },
+  turn() { const el = this.el; el.classList.remove('profile', 'walking', 'face-l', 'face-r'); el.classList.add('settle'); clearTimeout(el._setT); el._setT = setTimeout(() => el.classList.remove('settle'), 600); },
   async leave(ctx) {
     this.pose('wave');
     if (!await ctx.sleep(1600)) return;
-    this.pose('idle'); this.el.classList.add('walking', 'leaving');
+    this.pose('idle'); this.walkSide('r');
+    if (!await ctx.sleep(450)) return;
+    this.el.classList.add('leaving');
     await ctx.sleep(2400);
     this.off();
   },
   async enter(ctx) {
     if (this.st === 'out') return;
-    this.st = 'out'; this.el.classList.add('walking');
+    this.st = 'out'; this.walkSide('l');
     void this.el.getBoundingClientRect();
     this.el.classList.remove('off');
     if (!await ctx.sleep(2400)) { this.out(); return; }
-    this.el.classList.remove('walking'); this.pose('wave');
+    this.turn();
+    if (!await ctx.sleep(450)) return;
+    this.pose('wave');
     if (!await ctx.sleep(1800)) return;
     this.pose('idle');
   },
@@ -1853,9 +1880,9 @@ const Narr = {
   async say(text, token) {
     let who = Mascot, B = Bubble;
     const tag = /^Puce\s*:\s*/.exec(text);
-    if (tag) { who = Puce; B = PBubble; text = text.slice(tag[0].length); await Puce.popIn(); }
+    if (tag) { who = Puce; text = text.slice(tag[0].length); await Puce.popIn(); }
+    else if (Puce.st === 'on') Puce.popOut(0);
     B.set(text);
-    if (who === Puce) await Puce.bubbleIn();
     try {
       await wait(70);
       for (const ch of splitChunks(text)) {
@@ -1915,7 +1942,7 @@ const Narr = {
         if (!await ctxFor(token).sleep(320)) return false;
       }
       return true;
-    } finally { if (token === Run.token) { who.speaking(false); who.tilt(false); } if (who === Puce) { Puce.bubbleOut(); Puce.popOut(REDUCED ? 0 : 900); } }
+    } finally { if (token === Run.token) { who.speaking(false); who.tilt(false); } if (who === Puce) Puce.popOut(REDUCED ? 0 : 1500); }
   }
 };
 function ctxFor(token) {
@@ -2547,42 +2574,30 @@ const PAUSES = {
 
 /* ---------- Puce : co-animatrice (compléments d'explication) ---------- */
 const Puce = {
-  el: null, talk: false, mt: 0, side: 1, pauseUntil: 0, st: 'off', hideT: 0, clearT: 0,
+  el: null, talk: false, mt: 0, side: 1, pauseUntil: 0, st: 'off', hideT: 0,
   speaking: Mascot.speaking, boundary: Mascot.boundary, tilt: Mascot.tilt, mouthLoop: Mascot.mouthLoop, pose: Mascot.pose,
-  // Séquence : Puce surgit, la bulle s'ouvre, Puce parle, la bulle se ferme, puis Puce se cache.
-  place() {
-    const w = $id('puceWrap');
-    if (window.innerWidth <= 900) { w.classList.remove('side'); w.removeAttribute('style'); return; }
-    // Zone : la bulle de Pixel. La bulle de Puce s'ouvre en haut de cette zone, Puce juste en dessous.
-    const m = $('.main').getBoundingClientRect(), b = $id('bubble').getBoundingClientRect();
-    w.classList.add('side');
-    w.style.left = (b.left - m.left + 6) + 'px'; w.style.width = (b.width - 12) + 'px';
-    w.style.top = (b.top - m.top + 6) + 'px'; w.style.height = (b.height - 12) + 'px'; w.style.bottom = 'auto';
-  },
+  // Séquence : Puce entre de profil par la droite, Pixel se tasse vers la gauche, la carte change de couleur.
+  // À la fin, Puce se tourne et ressort par la droite; Pixel reprend sa place en parlant.
+  sideT: 0,
+  shuffle(el, dir, ms) { el.classList.remove('face-l', 'face-r'); el.classList.add('profile', 'walking', 'face-' + dir);
+    clearTimeout(el._turnT); el._turnT = setTimeout(() => { el.classList.remove('profile', 'walking', 'face-l', 'face-r'); el.classList.add('settle'); setTimeout(() => el.classList.remove('settle'), 600); }, ms); },
   async popIn() {
-    clearTimeout(this.hideT); clearTimeout(this.clearT);
-    this.place();
+    clearTimeout(this.hideT);
     if (this.st === 'on') return;
-    this.st = 'on'; $id('puceWrap').classList.add('on'); $('.main').classList.toggle('puce-on', $id('puceWrap').classList.contains('side'));
-    await wait(REDUCED ? 0 : 650);
+    this.st = 'on'; Bubble.set('');
+    if (!REDUCED) { this.shuffle(this.el, 'l', 1300); if (Mascot.st !== 'off') this.shuffle(Mascot.el, 'l', 1000); }
+    $id('duo').classList.add('with-puce'); $id('bubble').classList.add('puce');
+    await wait(REDUCED ? 0 : 1500);
   },
-  async bubbleIn() {
-    const w = $id('puceWrap');
-    if (w.classList.contains('talk')) return;
-    w.classList.add('talk');
-    await wait(REDUCED ? 0 : 350);
-  },
-  bubbleOut() { $id('puceWrap').classList.remove('talk'); },
   popOut(delay) {
     clearTimeout(this.hideT);
     this.hideT = setTimeout(() => {
-      this.st = 'off'; $id('puceWrap').classList.remove('on', 'talk'); $('.main').classList.remove('puce-on'); this.speaking(false);
-      // Le texte est effacé une fois Puce cachée : à son retour, la bulle s'ouvre sur le nouveau texte.
-      clearTimeout(this.clearT); this.clearT = setTimeout(() => { PBubble.vis.textContent = ''; PBubble.hid.textContent = ''; }, 800);
+      this.st = 'off'; this.speaking(false); $id('bubble').classList.remove('puce');
+      if (!REDUCED) { this.shuffle(this.el, 'r', 1400); if (Mascot.st !== 'off') this.shuffle(Mascot.el, 'r', 1000); }
+      $id('duo').classList.remove('with-puce');
     }, delay || 0);
   }
 };
-const PBubble = Object.assign(Object.create(Bubble), { vis: $id('pBubVis'), hid: $id('pBubHid'), box: $id('puceBubble'), full: '', shown: 0, target: 0, raf: 0 });
 
 /* ---------- Annexe Moodle ---------- */
 const MOODLE = [
@@ -2962,7 +2977,6 @@ window.addEventListener('DOMContentLoaded', () => {
   wire(); Zoom.apply(); refreshVoiceUI();
   RESETS.forEach(r => r()); Prompt.full();
   slides.forEach(s => s.classList.remove('active')); slides[0].classList.add('active');
-  $('.main').appendChild($id('puceWrap')); window.addEventListener('resize', () => { if (Puce.st === 'on') Puce.place(); });
   chrome(); setPlayUI('idle'); Mascot.pose('idle'); Mascot.mouthLoop(); Puce.el = $id('puce'); Puce.mouthLoop(); Bubble.showAll(CONTENU.accueil);
   Guide.reset();
   Intro.prepare();

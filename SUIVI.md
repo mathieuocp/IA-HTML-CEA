@@ -1,6 +1,6 @@
 # Document de suivi — « L'IA et les pages HTML : des alliées pour différencier »
 
-État au 30 novembre 2026 · version **v1.57** · page en ligne : https://claude.ai/artifact/4at6xy5XrX4cmF3o3gzyKy
+État au 30 novembre 2026 · version **v1.59** · page en ligne : https://claude.ai/artifact/4at6xy5XrX4cmF3o3gzyKy
 
 ## Objectif de la présentation
 
@@ -40,8 +40,8 @@ Fenêtres optionnelles (hors présentation principale) :
 
 ## Personnages
 
-- **Pixel** (robot bleu, panneau de droite) : narrateur principal. Voix par défaut dans Edge : Antoine.
-- **Puce** (robot orange) : co-animatrice. Apporte des compléments d'information et présente les exemples (diapos 6 à 12) : Pixel lui pose une question, elle décrit ce qu'on voit pendant la démonstration, puis Pixel conclut sur l'intérêt du format HTML. Sur grand écran, elle surgit dans le panneau de Pixel, par-dessus sa bulle, pour ne rien cacher des activités; sur petit écran, au coin inférieur gauche. Séquence : Puce surgit, sa bulle s'ouvre, elle parle, la bulle se ferme, Puce se cache. Voix par défaut : Thierry, puis Jean.
+- **Pixel** (robot bleu, panneau de droite) : narrateur principal. Entre de profil en marchant, puis pivote vers le public; ressort de profil à la fin. Voix par défaut dans Edge : Antoine.
+- **Puce** (robot orange) : co-animatrice. Apporte des compléments d'information et présente les exemples (diapos 6 à 12) en décrivant ce qu'on voit pendant la démonstration. Elle entre de profil par la droite, se place à côté de Pixel (qui se tasse vers la gauche), pivote vers le public et parle dans la même carte de narration, qui devient orangée; à la fin, elle se tourne et ressort par la droite pendant que Pixel reprend la parole. Voix par défaut : Thierry, puis Jean.
 
 ## Décisions prises (à respecter)
 

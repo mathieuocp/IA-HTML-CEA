@@ -6,7 +6,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 - **Pixel** : Bonjour à tous et à toutes, et bienvenue! La présentation d'aujourd'hui s'intitule « L'IA et les pages HTML : des alliées pour différencier ». Différencier renvoie ici à la différenciation pédagogique : adapter nos interventions aux besoins, au rythme et aux capacités de chaque élève, afin que chacun puisse progresser.
 - **Pixel** : Je m'appelle Pixel et je vous accompagnerai tout au long de la présentation. Ma voix de synthèse manque un peu d'émotion, mais l'important, c'est le contenu que nous allons explorer ensemble.
-- **Pixel** : Grâce à l'intelligence artificielle, nous pouvons maintenant créer des pages web animées, appelées pages HTML. Elles peuvent être utilisées pour expliquer une notion autrement, démontrer une démarche étape par étape ou permettre à l'élève de s'exercer avec un retour immédiat sur ses réponses. Comme on peut les adapter à chaque élève, elles soutiennent la différenciation pédagogique. À la fin de cette présentation, vous pourrez créer les vôtres avec l'IA.
+- **Pixel** : Grâce à l'intelligence artificielle, nous pouvons maintenant créer des pages web animées, appelées pages HTML. Elles peuvent être utilisées pour expliquer une notion autrement, démontrer une démarche étape par étape ou permettre à l'élève de s'exercer avec un retour immédiat sur ses réponses. À la fin de cette présentation, vous pourrez créer les vôtres avec l'IA.
 - **Pixel** : La présentation dure une vingtaine de minutes, et la vitesse de la narration se règle sous ma bulle. Ensuite, Mathieu répondra à vos questions et vous guidera dans la mise en application.
 - **Pixel** : Avant de commencer, une réflexion : pensez à une notion difficile pour l'un de vos élèves. Qu'est-ce qui l'aiderait à la comprendre? Une image, une animation, un jeu-questionnaire, une manipulation?
 - **Pixel** : Gardez cette idée en tête : ce sera peut-être votre première création. Et rassurez-vous, nul besoin de savoir programmer. Vous apportez votre expertise; l'IA s'occupe du code.
@@ -58,15 +58,15 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 7. Exemple 2 : voir les molécules
 
-- **Pixel** : Passons maintenant à un deuxième exemple, en sciences : changement physique ou changement chimique? Puce, qu'observe l'élève?
-- **Puce** : Il fait monter la température de la glace et voit les molécules d'eau s'éloigner peu à peu. Chacune reste une molécule d'eau : c'est un changement physique.
+- **Pixel** : Passons maintenant à un deuxième exemple, en sciences : changement physique ou changement chimique? Je te laisse nous montrer comment ça fonctionne, Puce.
+- **Puce** : L'élève fait monter la température de la glace et voit les molécules d'eau s'éloigner peu à peu. Chacune reste une molécule d'eau : c'est un changement physique.
 - **Puce** : Il lance ensuite la combustion du méthane. Les atomes se réarrangent en nouvelles molécules, et un compteur montre qu'aucun atome ne disparaît.
 - **Puce** : Enfin, il répond à une question. En cas d'erreur, un message l'invite à retourner observer les molécules.
 - **Pixel** : Le format rend ainsi visible ce que l'œil ne peut pas voir.
 
 ## 8. Exemple 3 : un objectif, trois parcours
 
-- **Pixel** : Voyons ensuite un troisième exemple, en anglais : un même objectif, offert en trois parcours. Puce, en quoi ces parcours diffèrent-ils?
+- **Pixel** : Voyons ensuite un troisième exemple, en anglais : un même objectif, offert en trois parcours.
 - **Puce** : Au parcours soutien, une banque de mots et un indice sont visibles dès le départ.
 - **Puce** : Au parcours régulier, l'élève répond seul et affiche un indice au besoin.
 - **Puce** : Au parcours défi, aucune aide n'est visible. L'élève peut changer de parcours en tout temps.
@@ -83,7 +83,7 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 10. Imager : l'équation-balance
 
-- **Pixel** : Poursuivons avec un exemple en mathématiques : une équation représentée par une balance. Puce, que se passe-t-il à l'écran?
+- **Pixel** : Poursuivons avec un exemple en mathématiques : une équation représentée par une balance. À toi, Puce.
 - **Puce** : Si l'élève retire trois unités d'un seul côté, la balance penche : l'erreur saute aux yeux.
 - **Puce** : S'il les retire des deux côtés, la balance reste en équilibre. Il partage ensuite chaque côté en deux et trouve la valeur de x.
 - **Puce** : À droite, chaque étape de la démarche s'affiche avec son explication, jusqu'à la vérification.
@@ -91,17 +91,17 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 11. Imager : le pont du temps
 
-- **Pixel** : Voyons maintenant un exemple en anglais : choisir entre deux temps du passé. Puce, comment l'élève s'y prend-il?
-- **Puce** : Il choisit un repère sur la ligne du temps. Avec « en 2015 », un point marque une action terminée, et la phrase s'affiche au temps qui convient.
+- **Pixel** : Voyons maintenant un exemple en anglais : choisir entre le simple past et le present perfect.
+- **Puce** : L'élève choisit un repère sur la ligne du temps. Avec « en 2015 », un point marque une action terminée, et la phrase s'affiche au temps qui convient.
 - **Puce** : Avec « depuis 2015 », un pont relie le passé à aujourd'hui, et le verbe change sous ses yeux.
 - **Puce** : Il explore ensuite les autres repères, puis répond à une question pour vérifier sa compréhension.
 - **Pixel** : La différence entre les deux temps devient ainsi visible, au lieu de rester abstraite.
 
 ## 12. Imager : NALDOM
 
-- **Pixel** : Terminons par un exemple en sciences, qui montre comment un acronyme aide à mémoriser une suite d'étapes. Puce, comment l'élève retient-il les six étapes de l'eutrophisation d'un lac?
-- **Puce** : Il s'appuie sur l'acronyme NALDOM, dont chaque lettre est un bouton. À chaque clic, une étape s'ajoute, et le lac se transforme sous ses yeux.
-- **Puce** : Lettre après lettre, l'élève associe chaque étape à une image.
+- **Pixel** : Terminons par un exemple en sciences, qui montre comment un acronyme aide à mémoriser une suite d'étapes : l'eutrophisation d'un lac.
+- **Puce** : L'élève s'appuie sur l'acronyme NALDOM, dont chaque lettre est un bouton. À chaque clic, une étape s'ajoute, et le lac se transforme sous ses yeux.
+- **Puce** : Les algues bloquent la lumière, puis les bactéries décomposent les plantes mortes.
 - **Puce** : À la dernière lettre, l'animation montre la conséquence : les poissons manquent d'oxygène.
 - **Pixel** : Un acronyme et une animation suffisent ainsi à rendre une suite d'étapes facile à retenir. Voilà la force de ces pages : rendre la matière visible, concrète et mémorable.
 
