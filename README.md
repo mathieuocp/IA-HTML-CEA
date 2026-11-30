@@ -42,6 +42,7 @@ Tout le texte de la narration se trouve dans l'objet `CONTENU`, au début du scr
 
 Le numéro de version s'affiche en haut à droite de la présentation.
 
+- **v1.50** : révision de la narration et du texte par Mathieu (« demande » plutôt que « requête », « astuce » plutôt que « truc », « CD » plutôt que « COD », diapos 1, 4, 13, 15 et 16 allégées).
 - **v1.49** : diapo 1, « Elles peuvent être utilisées pour… » au lieu de « Elles servent à… ».
 - **v1.48** : « page web » et « page HTML » présentées comme synonymes (diapo 3); diapo 1 emploie « pages HTML ».
 - **v1.47** : diapo 1, présentation de Pixel : « performante, certes, mais… ».

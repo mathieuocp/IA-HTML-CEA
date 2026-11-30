@@ -5,8 +5,8 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 ## 1. Bienvenue
 
 - **Pixel** : Bonjour à tous et à toutes, et bienvenue! La présentation d'aujourd'hui s'intitule « L'IA et les pages HTML : des alliées pour différencier ». Différencier renvoie ici à la différenciation pédagogique : adapter nos interventions aux besoins, au rythme et aux capacités de chaque élève, afin que chacun puisse progresser.
-- **Pixel** : Je m'appelle Pixel et je vous accompagnerai tout au long de la présentation. Je suis une voix de synthèse : performante, certes, mais sans les émotions ni les intonations des voix plus évoluées. Ma voix peut sembler un peu étrange; l'important, c'est le propos. Les voix comme la mienne gagneront certainement en naturel avec le temps.
-- **Pixel** : Grâce à l'intelligence artificielle, nous pouvons maintenant créer des pages HTML animées. Elles peuvent être utilisées pour expliquer une notion autrement, démontrer une démarche étape par étape ou faire pratiquer l'élève, avec une rétroaction immédiate. Comme on peut les adapter à chaque élève, elles soutiennent la différenciation pédagogique. À la fin de cette présentation, vous pourrez créer les vôtres avec l'IA.
+- **Pixel** : Je m'appelle Pixel et je vous accompagnerai tout au long de la présentation. Ma voix de synthèse manque un peu d'émotion, mais l'important, c'est le contenu que nous allons explorer ensemble.
+- **Pixel** : Grâce à l'intelligence artificielle, nous pouvons maintenant créer des pages web animées, appelées pages HTML. Elles peuvent être utilisées pour expliquer une notion autrement, démontrer une démarche étape par étape ou permettre à l'élève de s'exercer avec un retour immédiat sur ses réponses. À la fin de cette présentation, vous pourrez créer les vôtres avec l'IA.
 - **Pixel** : La présentation dure environ vingt-cinq minutes : vingt si je parle vite, une demi-heure si je prends mon temps. Vous pouvez d'ailleurs régler ma vitesse sous ma bulle. Je présenterai le tout d'un trait; ensuite, Mathieu répondra à vos questions et vous guidera dans la mise en application.
 - **Pixel** : Avant de commencer, une réflexion : pensez à une notion difficile pour l'un de vos élèves. Qu'est-ce qui l'aiderait à la comprendre? Une image, une animation, un jeu-questionnaire, une manipulation?
 - **Pixel** : Gardez cette idée en tête : ce sera peut-être votre première création. Et rassurez-vous, nul besoin de savoir programmer. Vous apportez votre expertise; l'IA s'occupe du code.
@@ -30,13 +30,13 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 4. Vous décrivez, l'IA construit
 
-- **Pixel** : Le HTML existe depuis des décennies : il est apparu avec la démocratisation d'Internet et n'a cessé d'évoluer. Pourtant, en enseignement, on s'en servait peu pour créer des documents animés ou des activités, car il fallait savoir programmer. Ce n'était pas notre métier. Aujourd'hui, nous avons l'IA.
+- **Pixel** : Le HTML existe depuis longtemps, mais en enseignement, on s'en servait peu pour créer des documents animés ou des activités, car il fallait savoir programmer. Ce n'était pas notre métier. Aujourd'hui, nous avons l'IA.
 - **Pixel** : L'IA sait programmer en HTML. Vous lui décrivez votre besoin en français, comme à un collègue : la notion à l'étude, l'objectif, le profil de l'élève, les adaptations souhaitées, le format, la consigne et le mode d'emploi.
 - **Pixel** : En quelques secondes, l'IA produit la page. Vous la testez, puis vous demandez des ajustements, toujours en conversation.
 - **Puce** : Attention : l'IA peut se tromper, même avec beaucoup d'assurance. Une erreur dans une activité risque d'être apprise par l'élève. Testez donc toujours la page avant de la donner à vos élèves.
 - **Pixel** : Votre rôle reste essentiel : vous connaissez vos élèves et votre matière, et c'est ce qui rend la demande pertinente.
 - **Pixel** : Par exemple, vous pouvez préciser que l'activité s'adresse à un élève ayant une difficulté d'apprentissage particulière, ou à un élève arrivé d'un autre pays, qui a besoin d'adaptations culturelles ou linguistiques.
-- **Pixel** : Trois conseils pour formuler de bonnes requêtes. Premièrement, ajoutez cette phrase : « Pose-moi des questions si tu en as besoin. » Deuxièmement, demandez à l'IA de rédiger la requête : décrivez votre idée en vrac, puis demandez-lui d'en faire une requête claire et complète. Troisièmement, dictez votre demande à voix haute, avec le microphone de l'IA ou un enregistreur vocal. C'est rapide, et on en dit souvent plus qu'à l'écrit.
+- **Pixel** : Trois conseils pour formuler de bonnes demandes, aussi appelées requêtes. Premièrement, ajoutez cette phrase : « Pose-moi des questions si tu en as besoin. » Deuxièmement, demandez à l'IA de rédiger la demande : décrivez votre idée en vrac, puis demandez-lui d'en faire une demande claire et complète. Troisièmement, dictez-la à voix haute, avec le microphone de l'IA ou un enregistreur vocal. C'est rapide, et on en dit souvent plus qu'à l'écrit.
 
 ## 5. Ce que vos élèves y gagnent
 
@@ -76,11 +76,11 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 - **Pixel** : Passons aux documents explicatifs animés, qui permettent d'imager la matière. D'abord en français, avec une notion qui donne du fil à retordre à bien des élèves : l'accord du participe passé employé avec avoir.
 - **Pixel** : La règle : le participe passé employé avec avoir s'accorde avec le complément direct, mais seulement si celui-ci est placé avant le verbe. Pour trouver le complément direct, on pose la question « qui? » ou « quoi? » après le verbe : j'ai mangé quoi? Les pommes.
-- **Pixel** : Pour retenir la règle, une petite histoire. Quand on écrit une phrase, l'auxiliaire avoir ne connaît que les mots déjà écrits, ceux qui le précèdent. Au moment d'accorder le participe, il regarde donc en arrière : s'il voit le complément direct, il sait avec quoi accorder; sinon, il ne peut pas accorder. D'où le truc : avoir regarde en arrière.
+- **Pixel** : Pour retenir la règle, une petite histoire. Quand on écrit une phrase, l'auxiliaire avoir ne connaît que les mots déjà écrits, ceux qui le précèdent. Au moment d'accorder le participe, il regarde donc en arrière : s'il voit le complément direct, il sait avec quoi accorder; sinon, il ne peut pas accorder. D'où l'astuce : avoir regarde en arrière.
 - **Pixel** : Dans « J'ai mangé les pommes », le complément direct suit le verbe. Avoir regarde en arrière et ne voit rien : mangé reste invariable.
 - **Pixel** : Plaçons maintenant le complément devant : « Les pommes que j'ai mangées ». Avoir regarde en arrière et voit « les pommes », au féminin pluriel : le participe s'accorde, mangées, avec e, s. Prenez un instant pour observer la flèche et la terminaison.
-- **Puce** : Une nuance : avec l'auxiliaire être, le participe passé s'accorde avec le sujet, comme dans « elles sont parties ». Le truc du regard en arrière ne vaut que pour avoir.
-- **Pixel** : L'élève met ensuite le truc en pratique avec une nouvelle phrase. Une explication claire et une image simple valent souvent mieux qu'une longue leçon.
+- **Puce** : Une nuance : avec l'auxiliaire être, le participe passé s'accorde avec le sujet, comme dans « elles sont parties ». L'astuce du regard en arrière ne vaut que pour avoir.
+- **Pixel** : L'élève met ensuite l'astuce en pratique avec une nouvelle phrase. Une explication claire et une image simple valent souvent mieux qu'une longue leçon.
 
 ## 10. Imager : l'équation-balance
 
@@ -88,15 +88,15 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 - **Pixel** : Que se passe-t-il si l'élève retire trois unités d'un seul côté? La balance penche : l'erreur saute aux yeux.
 - **Pixel** : S'il retire plutôt trois unités des deux côtés, la balance reste en équilibre : deux x égale huit. En partageant ensuite chaque côté en deux, il découvre que x vaut quatre.
 - **Puce** : C'est l'essence même d'une équation : le signe égal signifie que les deux côtés ont la même valeur. La balance rend ce signe concret.
-- **Pixel** : À droite, la démarche s'affiche étape par étape, chacune avec son explication, jusqu'à la vérification. Le truc à retenir : ce qu'on fait d'un côté, on le fait de l'autre. L'image de la balance accompagnera l'élève dans tous ses exercices.
+- **Pixel** : À droite, la démarche s'affiche étape par étape, chacune avec son explication, jusqu'à la vérification. L'astuce à retenir : ce qu'on fait d'un côté, on le fait de l'autre. L'image de la balance accompagnera l'élève dans tous ses exercices.
 
 ## 11. Imager : le pont du temps
 
 - **Pixel** : En anglais, choisir entre le simple past et le present perfect est un casse-tête pour bien des francophones, puisqu'en français, on dit « j'ai habité » dans les deux cas.
 - **Pixel** : Sur la ligne du temps, l'élève choisit un repère et observe le résultat. Prenons « in 2015 », c'est-à-dire « en 2015 » : l'action a eu lieu à ce moment précis et elle est terminée, sans lien avec aujourd'hui. On emploie donc le simple past : I lived in Montréal in 2015.
-- **Pixel** : Comparons avec « since 2015 », c'est-à-dire « depuis 2015 » : l'action a commencé en 2015 et dure encore. La phrase devient : I have lived in Rivière-du-Loup since 2015. Le truc : le present perfect est un pont entre le passé et maintenant.
+- **Pixel** : Comparons avec « since 2015 », c'est-à-dire « depuis 2015 » : l'action a commencé en 2015 et dure encore. La phrase devient : I have lived in Rivière-du-Loup since 2015. L'astuce : le present perfect est un pont entre le passé et maintenant.
 - **Puce** : Un repère utile : since, for, ever, never, already et yet accompagnent souvent le present perfect, alors que yesterday, ago, last week ou une date précise annoncent plutôt le simple past.
-- **Pixel** : L'élève explore ensuite les autres repères, puis vérifie sa compréhension. Le truc du pont l'aide à choisir, phrase après phrase.
+- **Pixel** : L'élève explore ensuite les autres repères, puis vérifie sa compréhension. L'astuce du pont l'aide à choisir, phrase après phrase.
 
 ## 12. Imager : NALDOM
 
@@ -109,9 +109,9 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 
 ## 13. Des idées pour chaque matière
 
-- **Pixel** : Toutes les matières peuvent en profiter. En mathématiques : des problèmes de la vie courante, avec des indications étape par étape.
-- **Pixel** : En français : des accords ou des homophones, avec rétroaction immédiate. En anglais : du vocabulaire à associer, avec lecture à voix haute.
-- **Pixel** : En sciences : un laboratoire virtuel où l'on fait varier une donnée. Dans les cours optionnels : des mises en situation concrètes, comme un budget ou une entrevue d'emploi.
+- **Pixel** : Toutes les matières peuvent en profiter. En mathématiques, on peut accompagner la résolution de problèmes par des indications graduelles.
+- **Pixel** : En langues, les activités interactives facilitent la pratique des accords, des homophones ou du vocabulaire, avec rétroaction immédiate et lecture à voix haute.
+- **Pixel** : En sciences, on peut simuler un laboratoire virtuel, et dans les cours optionnels, proposer des mises en situation concrètes comme un budget ou une entrevue d'emploi.
 - **Puce** : Commencez par la notion qui revient le plus souvent dans les questions de vos élèves : c'est là qu'une page bien conçue vous fera gagner le plus de temps.
 - **Pixel** : Repensez maintenant à la notion difficile choisie au début. Quel format aiderait le plus votre élève : une image, une animation, un jeu-questionnaire ou une manipulation? Ce sera votre point de départ.
 
@@ -130,13 +130,13 @@ Texte lu par Pixel (narrateur) et Puce (co-animatrice), diapositive par diaposit
 - **Pixel** : Ensuite, copiez ce code dans le Bloc-notes et enregistrez-le avec l'extension point HTML, par exemple activité, tiret, v1. Un double-clic, et la page s'ouvre dans votre navigateur.
 - **Pixel** : Puis, vérifiez : faites l'activité comme un élève, validez le contenu et les réponses. Quelque chose à changer? Décrivez les modifications à l'IA, puis enregistrez le nouveau code sous une nouvelle version.
 - **Puce** : Soyez précis dans vos demandes de modification. Plutôt que « ce n'est pas beau », dites « agrandis le texte des questions et mets les boutons en vert ». Une demande précise donne plus vite une meilleure version.
-- **Pixel** : Chaque tour donne une version améliorée : v1, v2, v3. Conservez-les toutes pour pouvoir revenir en arrière. C'est ainsi qu'on peaufine une page, une itération à la fois.
+- **Pixel** : Chaque tour donne une version améliorée : v1, v2, v3. Conservez-les toutes pour pouvoir revenir en arrière. C'est ainsi qu'on peaufine une page, une version à la fois.
 
 ## 16. Pour commencer
 
 - **Pixel** : Vous avez maintenant les outils pour créer vos propres explications animées et activités interactives. Pour commencer, quatre étapes : décrivez à l'IA la notion, le besoin et le profil de votre élève; enregistrez le fichier en point HTML; testez-le et ajustez-le; puis enregistrez-le dans OneDrive et partagez-le par Teams.
 - **Pixel** : Gardez quelques réflexes : vérifiez toujours le contenu, n'inscrivez aucun renseignement personnel, respectez les droits d'auteur, et rappelez-vous que l'expertise pédagogique, c'est vous.
 - **Pixel** : Un modèle de demande est prêt à copier, juste ici.
-- **Puce** : Et si vous bloquez, pas de panique : demandez à l'IA d'expliquer son code, ou montrez votre page à un collègue. On apprend aussi ensemble!
+- **Puce** : Et si vous bloquez, pas de panique : décrivez à l'IA ce qui ne fonctionne pas comme prévu, ou montrez votre page à un collègue. On apprend aussi ensemble!
 - **Pixel** : Commencez petit : une notion, une page. Avec bienveillance, pour vos élèves et pour vous-mêmes. Merci de votre attention! Mathieu répondra maintenant à vos questions et vous accompagnera dans la mise en application.
 - **Pixel** : Au revoir, et bonne création!
